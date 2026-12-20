@@ -4,464 +4,837 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STARBASE™</title>
+<title>LUXURY HOTEL™</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+ --gold:#d9b879;
+ --gold2:#f2d9a2;
+ --dark:#090b0e;
+ --panel:rgba(13,16,20,.94);
+ --muted:#a9a69f;
+}
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#030711;color:#eaf6ff;font-family:Inter,Arial}
+body{margin:0;overflow:hidden;background:#090b0e;color:#f5f0e7;font-family:'DM Sans',sans-serif}
 canvas{display:block}
+button{font-family:inherit}
+#startScreen{
+ position:fixed;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at center,#28231b 0%,#11120f 45%,#08090b 100%);
+}
+.startCard{
+ width:min(520px,92vw);padding:48px 40px;text-align:center;
+ background:rgba(13,15,17,.88);
+ border:1px solid rgba(217,184,121,.4);
+ box-shadow:0 25px 100px #000b,0 0 70px #c19a4a12;
+ border-radius:5px;
+}
+.eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);font-weight:700}
+.startCard h1{
+ font-family:'Playfair Display',serif;font-size:clamp(35px,8vw,58px);
+ font-weight:500;letter-spacing:2px;margin:17px 0 7px;
+}
+.startCard .sub{font-size:11px;letter-spacing:4px;color:var(--gold);margin-bottom:25px}
+.startCard p{font-size:13px;line-height:1.9;color:#b9b6ad}
+.goldButton{
+ border:1px solid var(--gold);background:linear-gradient(120deg,#b38a4d,#e3c78d);
+ color:#16120b;font-weight:700;letter-spacing:2px;
+ padding:15px 32px;cursor:pointer;transition:.2s;
+}
+.goldButton:hover{filter:brightness(1.15);transform:translateY(-2px)}
+#playButton{margin-top:23px;width:100%}
+#loadError{font-size:11px;color:#ff9e83;margin-top:14px;line-height:1.6}
 #hud{position:fixed;inset:0;pointer-events:none}
-.topbar{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:3px;font-size:19px;color:#67eaff;text-shadow:0 0 15px #00bfff}
-.stats{display:flex;gap:10px}
-.stat{background:#071526dc;border:1px solid #1b4760;border-radius:12px;padding:10px 15px;font-size:13px;backdrop-filter:blur(12px)}
-.stat b{color:#65eaff;margin-left:5px}
-.panel{position:absolute;top:90px;left:20px;width:210px;background:#071526dd;border:1px solid #1a435c;border-radius:15px;padding:15px;backdrop-filter:blur(12px)}
-.panel h3{font-family:Orbitron;font-size:11px;letter-spacing:2px;color:#62dcff;margin:0 0 13px}
-.objective{font-size:12px;color:#a8c3d6;line-height:1.6}
-.objective strong{color:white}
-.rightpanel{position:absolute;right:20px;top:90px;width:235px;background:#071526ed;border:1px solid #1a435c;border-radius:15px;padding:16px;pointer-events:auto;backdrop-filter:blur(12px)}
-.rightpanel h3{font-family:Orbitron;font-size:12px;letter-spacing:2px;color:#62dcff;margin:0 0 12px}
-.upgrade{border:1px solid #24445b;background:#0b1c2e;border-radius:10px;padding:11px;margin:9px 0}
-.upgrade strong{display:block;font-size:12px;margin-bottom:4px}
-.upgrade small{display:block;color:#89a9bd;font-size:10px;line-height:1.4;margin-bottom:9px}
-.upgrade button{width:100%;border:0;border-radius:7px;padding:8px;background:linear-gradient(100deg,#087dba,#14c8d8);color:white;font-weight:700;cursor:pointer}
-.upgrade button:disabled{background:#263746;color:#71899a;cursor:not-allowed}
-#prompt{position:absolute;bottom:95px;left:50%;transform:translateX(-50%);background:#071526e8;border:1px solid #28718b;border-radius:10px;padding:12px 20px;font-size:13px;display:none}
-#crosshair{position:absolute;top:50%;left:50%;width:7px;height:7px;border:1px solid #8af3ff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 9px #00d9ff}
-#toast{position:absolute;top:75px;left:50%;transform:translateX(-50%);background:#092237;border:1px solid #2387a7;border-radius:10px;padding:12px 20px;font-size:13px;opacity:0;transition:.3s}
-#controls{position:absolute;bottom:18px;left:20px;color:#9bb8c9;font-size:11px;line-height:1.8}
-#start{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#102e49dd,#030711f5 70%)}
-.startbox{text-align:center;width:min(460px,90%);padding:38px;border:1px solid #24617b;background:#071526e8;border-radius:22px;box-shadow:0 0 80px #006a9c33}
-.startbox h1{font-family:Orbitron,sans-serif;font-size:36px;letter-spacing:5px;color:#72eaff;margin:0 0 10px}
-.startbox p{color:#9bb8c9;font-size:13px;line-height:1.7}
-#play{margin-top:20px;padding:15px 40px;border:0;border-radius:10px;background:linear-gradient(100deg,#087dba,#19d2d9);color:white;font-weight:800;letter-spacing:2px;cursor:pointer}
-#play:hover{filter:brightness(1.2)}
-#message{font-size:11px;color:#6d93aa;margin-top:16px}
-@media(max-width:700px){.rightpanel{width:185px;right:8px;top:150px;padding:10px}.panel{left:8px;width:160px;top:80px}.stats{gap:4px}.stat{padding:8px;font-size:10px}.topbar{left:8px;right:8px}.logo{font-size:13px}.upgrade{padding:8px}.upgrade small{font-size:9px}}
+.topbar{
+ position:absolute;top:17px;left:20px;right:20px;
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.brand{font-family:'Playfair Display',serif;font-size:21px;letter-spacing:2px}
+.brand span{color:var(--gold)}
+.topStats{display:flex;gap:9px}
+.stat{
+ background:rgba(12,14,16,.88);border:1px solid #625033;
+ padding:10px 14px;min-width:104px;
+}
+.stat label{display:block;font-size:8px;letter-spacing:2px;color:var(--muted)}
+.stat strong{display:block;font-size:15px;color:var(--gold2);margin-top:4px}
+.panel{
+ position:absolute;top:84px;left:20px;width:220px;
+ background:var(--panel);border:1px solid #665338;
+ padding:16px;backdrop-filter:blur(15px);
+}
+.panelTitle{
+ font-size:9px;letter-spacing:3px;color:var(--gold);
+ font-weight:700;margin-bottom:14px;
+}
+.infoLine{display:flex;justify-content:space-between;font-size:11px;margin:10px 0;color:#c5c0b5}
+.infoLine b{color:#f4e4c3}
+.progressTrack{height:4px;background:#282722;margin-top:12px}
+.progressFill{height:100%;width:0;background:var(--gold);transition:.3s}
+.objective{font-size:11px;color:#bdb8ae;line-height:1.7;margin-top:12px}
+.shop{
+ position:absolute;right:20px;top:84px;width:250px;
+ background:var(--panel);border:1px solid #665338;
+ padding:15px;max-height:calc(100vh - 180px);overflow:auto;
+ pointer-events:auto;backdrop-filter:blur(15px);
+}
+.shop::-webkit-scrollbar{width:4px}
+.shop::-webkit-scrollbar-thumb{background:#7d6540}
+.shopItem{
+ padding:12px 0;border-bottom:1px solid #38342d;
+}
+.shopItem:last-child{border:0}
+.shopItem strong{display:block;font-size:11px;color:#f2e8d7}
+.shopItem small{display:block;font-size:10px;line-height:1.5;color:#a8a397;margin:5px 0 9px}
+.buyButton{
+ width:100%;padding:9px;background:#b9955c;color:#17130d;
+ border:0;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;
+}
+.buyButton:hover{background:#e2c48a}
+.buyButton:disabled{background:#383832;color:#8e8a7f;cursor:not-allowed}
+#interaction{
+ position:absolute;bottom:95px;left:50%;transform:translateX(-50%);
+ padding:12px 20px;background:#11130feF;border:1px solid var(--gold);
+ color:#f3e5c7;font-size:12px;letter-spacing:1px;display:none;
+ white-space:nowrap;
+}
+#crosshair{
+ position:absolute;left:50%;top:50%;width:5px;height:5px;
+ border:1px solid #e6d0a1;border-radius:50%;transform:translate(-50%,-50%);
+}
+#toast{
+ position:absolute;top:70px;left:50%;transform:translateX(-50%);
+ background:#151610;border:1px solid var(--gold);
+ color:#f3dfb8;padding:12px 20px;font-size:12px;
+ opacity:0;transition:.25s;white-space:nowrap;
+}
+#bottomHelp{
+ position:absolute;bottom:16px;left:20px;color:#c1bba9;
+ font-size:10px;line-height:1.9;letter-spacing:.5px;
+}
+#pauseTag{
+ position:absolute;bottom:20px;right:20px;color:#c1bba9;
+ font-size:9px;letter-spacing:2px;
+}
+@media(max-width:750px){
+ .topbar{left:8px;right:8px;top:8px}
+ .brand{font-size:14px}
+ .stat{min-width:auto;padding:7px}
+ .stat label{font-size:7px}
+ .stat strong{font-size:11px}
+ .panel{left:8px;top:65px;width:155px;padding:10px}
+ .shop{right:8px;top:65px;width:180px;padding:10px;max-height:65vh}
+ .shopItem{padding:8px 0}
+ .shopItem small{font-size:9px}
+ .bottomHelp{left:8px}
+}
 </style>
 </head>
 <body>
 
-<div id="start">
- <div class="startbox">
-  <h1>STARBASE™</h1>
-  <p>THE FUTURE IS YOURS.</p>
-  <p>Build your space station. Collect energy. Welcome travelers. Expand into the galaxy.</p>
-  <button id="play">ENTER STATION</button>
-  <div id="message">WASD to move · Mouse to look · E to interact · ESC to pause</div>
+<div id="startScreen">
+ <div class="startCard">
+  <div class="eyebrow">THE ART OF HOSPITALITY</div>
+  <h1>LUXURY HOTEL</h1>
+  <div class="sub">YOUR EMPIRE BEGINS HERE</div>
+  <p>
+   Start with a beautiful hotel lobby.<br>
+   Welcome guests, earn money and build a five-star empire.<br>
+   Every detail is yours to upgrade.
+  </p>
+  <button class="goldButton" id="playButton">OPEN THE HOTEL</button>
+  <div id="loadError"></div>
+  <p style="font-size:10px;color:#817d73;margin-top:24px">
+   WASD MOVE · MOUSE LOOK · E INTERACT · SHIFT SPRINT · ESC PAUSE
+  </p>
  </div>
 </div>
 
 <div id="hud">
  <div class="topbar">
-  <div class="logo">✦ STARBASE</div>
-  <div class="stats">
-   <div class="stat">CREDITS <b id="credits">500</b></div>
-   <div class="stat">ENERGY <b id="energy">0</b></div>
-   <div class="stat">LEVEL <b id="level">1</b></div>
+  <div class="brand">LUXURY <span>HOTEL</span>™</div>
+  <div class="topStats">
+   <div class="stat"><label>HOTEL BALANCE</label><strong id="money">$1,200</strong></div>
+   <div class="stat"><label>REPUTATION</label><strong id="reputation">★ 1.0</strong></div>
+   <div class="stat"><label>GUESTS SERVED</label><strong id="served">0</strong></div>
   </div>
  </div>
 
  <div class="panel">
-  <h3>MISSION CONTROL</h3>
-  <div class="objective">
-   <strong>STATION STATUS</strong><br>
-   Station operational<br>
-   Visitors: <span id="visitors">0</span><br>
-   Modules: <span id="modules">0</span><br><br>
-   <strong>NEXT OBJECTIVE</strong><br>
-   <span id="objective">Collect 10 energy from the reactor.</span>
-  </div>
+  <div class="panelTitle">HOTEL MANAGEMENT</div>
+  <div class="infoLine"><span>Hotel level</span><b id="hotelLevel">1</b></div>
+  <div class="infoLine"><span>Rooms</span><b id="roomCount">5</b></div>
+  <div class="infoLine"><span>Staff</span><b id="staffCount">0</b></div>
+  <div class="infoLine"><span>Waiting guests</span><b id="waitingCount">0</b></div>
+  <div class="progressTrack"><div class="progressFill" id="progressFill"></div></div>
+  <div class="objective" id="objective">Welcome your first guest at reception.</div>
  </div>
 
- <div class="rightpanel">
-  <h3>STATION UPGRADES</h3>
-  <div class="upgrade">
-   <strong>⚡ Solar Generator</strong>
-   <small>Produces extra energy over time.</small>
-   <button id="solarBuy">BUY · 250 CR</button>
+ <div class="shop">
+  <div class="panelTitle">PROPERTY DEVELOPMENT</div>
+  <div class="shopItem">
+   <strong>✦ ROOM RENOVATION</strong>
+   <small>Upgrade your rooms. Guests pay more for every stay.</small>
+   <button class="buyButton" id="roomBuy">RENOVATE · $900</button>
   </div>
-  <div class="upgrade">
-   <strong>🧑‍🚀 Visitor Lounge</strong>
-   <small>Attracts travelers who generate credits.</small>
-   <button id="loungeBuy">BUY · 500 CR</button>
+  <div class="shopItem">
+   <strong>♜ RECEPTION STAFF</strong>
+   <small>Hire a receptionist. More guests arrive over time.</small>
+   <button class="buyButton" id="staffBuy">HIRE · $1,200</button>
   </div>
-  <div class="upgrade">
-   <strong>🛰️ Communications Array</strong>
-   <small>Increases visitor income.</small>
-   <button id="commsBuy">BUY · 900 CR</button>
+  <div class="shopItem">
+   <strong>♨ HOTEL RESTAURANT</strong>
+   <small>Open a restaurant for additional passive income.</small>
+   <button class="buyButton" id="restaurantBuy">BUILD · $1,800</button>
   </div>
-  <div class="upgrade">
-   <strong>🌌 Station Expansion</strong>
-   <small>Unlocks a larger station section.</small>
-   <button id="expandBuy">BUY · 1500 CR</button>
+  <div class="shopItem">
+   <strong>◈ INFINITY POOL</strong>
+   <small>Add a luxury pool and attract premium guests.</small>
+   <button class="buyButton" id="poolBuy">BUILD · $3,000</button>
   </div>
-  <div class="upgrade">
-   <strong>🚀 Galaxy Explorer</strong>
-   <small>Unlocks a new planet destination.</small>
-   <button id="planetBuy">BUY · 2500 CR</button>
+  <div class="shopItem">
+   <strong>⬡ HOTEL EXPANSION</strong>
+   <small>Unlock a new wing and five additional rooms.</small>
+   <button class="buyButton" id="wingBuy">EXPAND · $4,500</button>
   </div>
  </div>
 
  <div id="crosshair"></div>
- <div id="prompt"></div>
+ <div id="interaction"></div>
  <div id="toast"></div>
- <div id="controls">W A S D — MOVE<br>SHIFT — SPRINT<br>E — INTERACT<br>MOUSE — LOOK<br>ESC — PAUSE</div>
+ <div id="bottomHelp">W A S D &nbsp; MOVE<br>SHIFT &nbsp; SPRINT<br>E &nbsp; INTERACT<br>MOUSE &nbsp; LOOK</div>
+ <div id="pauseTag">ESC TO PAUSE</div>
 </div>
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"
+ onerror="document.getElementById('loadError').textContent='3D ENGINE FAILED TO LOAD. Check your internet connection and reload.'">
+</script>
+
+<script>
+(function(){
+'use strict';
 
 const $ = id => document.getElementById(id);
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x030916);
-scene.fog = new THREE.Fog(0x030916, 35, 100);
+const SAVE_KEY = 'luxury_hotel_v1_save';
 
-const camera = new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,200);
-camera.position.set(0,1.7,9);
-
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-document.body.appendChild(renderer.domElement);
-
-scene.add(new THREE.HemisphereLight(0x9bdcff,0x10182d,1.5));
-const light=new THREE.DirectionalLight(0x9bdcff,2);
-light.position.set(4,10,5);
-light.castShadow=true;
-scene.add(light);
-
-const materials={
- floor:new THREE.MeshStandardMaterial({color:0x101e30,metalness:.65,roughness:.4}),
- wall:new THREE.MeshStandardMaterial({color:0x152b40,metalness:.65,roughness:.35}),
- metal:new THREE.MeshStandardMaterial({color:0x344c61,metalness:.85,roughness:.25}),
- blue:new THREE.MeshStandardMaterial({color:0x087da6,emissive:0x06435e,emissiveIntensity:1}),
- glass:new THREE.MeshStandardMaterial({color:0x0b3554,emissive:0x05243d,metalness:.6,roughness:.15}),
- white:new THREE.MeshStandardMaterial({color:0xb8d7e8,metalness:.4,roughness:.4})
+let state = {
+ money:1200,
+ reputation:1,
+ served:0,
+ rooms:5,
+ staff:0,
+ renovations:0,
+ restaurant:0,
+ pool:0,
+ wing:0,
+ level:1
 };
 
-function box(w,h,d,x,y,z,mat,group=scene){
- const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
- m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;
-}
-function cylinder(r1,r2,h,x,y,z,mat,group=scene){
- const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,24),mat);
- m.position.set(x,y,z);m.castShadow=true;group.add(m);return m;
-}
-
-// Main station floor and structure
-box(32,.5,32,0,-.3,0,materials.floor);
-box(32,8,.5,0,4,-16,materials.wall);
-box(.5,8,32,-16,4,0,materials.wall);
-box(.5,8,32,16,4,0,materials.wall);
-box(32,8,.5,0,4,16,materials.wall);
-box(32,.4,32,0,8,0,materials.metal);
-
-// Floor lines
-for(let i=-14;i<=14;i+=4){
- box(.035,.015,30,i,-.035,0,materials.blue);
- box(30,.015,.035,0,-.035,i,materials.blue);
-}
-
-// Windows facing space
-for(let x=-12;x<=12;x+=6){
- box(4,3.8,.12,x,4.2,-15.7,materials.glass);
- box(4.2,.12,.3,x,2.2,-15.5,materials.metal);
- box(4.2,.12,.3,x,6.2,-15.5,materials.metal);
- box(.12,4,.3,x-2,4.2,-15.5,materials.metal);
- box(.12,4,.3,x+2,4.2,-15.5,materials.metal);
-}
-
-// Earth outside
-const earth=new THREE.Mesh(
- new THREE.SphereGeometry(5,32,32),
- new THREE.MeshStandardMaterial({color:0x1762b0,roughness:.8,emissive:0x092c60})
-);
-earth.position.set(0,1,-35);scene.add(earth);
-const cloud=new THREE.Mesh(
- new THREE.SphereGeometry(5.08,32,32),
- new THREE.MeshBasicMaterial({color:0x72d9ff,transparent:true,opacity:.12})
-);
-cloud.position.copy(earth.position);scene.add(cloud);
-
-// Stars
-const starGeometry=new THREE.BufferGeometry();
-const starPositions=[];
-for(let i=0;i<1200;i++){
- starPositions.push((Math.random()-.5)*180,(Math.random()-.5)*100,-45-Math.random()*100);
-}
-starGeometry.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));
-scene.add(new THREE.Points(starGeometry,new THREE.PointsMaterial({color:0xb8eaff,size:.18})));
-
-// Reactor
-const reactor=new THREE.Group();
-reactor.position.set(0,0,-3);
-scene.add(reactor);
-cylinder(2.1,2.1,.35,0,.2,0,materials.metal,reactor);
-cylinder(1.5,1.5,2.4,0,1.5,0,materials.glass,reactor);
-cylinder(.7,.7,2.5,0,1.5,0,materials.blue,reactor);
-cylinder(2.2,2.2,.25,0,2.8,0,materials.metal,reactor);
-const reactorLight=new THREE.PointLight(0x00cfff,4,12);
-reactorLight.position.set(0,2,0);reactor.add(reactorLight);
-for(let i=0;i<8;i++){
- const a=i*Math.PI/4;
- box(.15,2.7,.15,Math.cos(a)*1.8,1.5,Math.sin(a)*1.8,materials.metal,reactor);
-}
-
-// Console
-box(3,1.1,1.2,0,.55,5,materials.metal);
-box(2.6,.08,.8,0,1.13,5,materials.blue);
-box(1.2,.12,.04,0,1.22,4.55,materials.white);
-
-// Decorative lights
-for(let x=-12;x<=12;x+=6){
- box(3,.08,.3,x,7.7,0,materials.blue);
-}
-
-// Doors and signs
-box(5,3,.4,0,1.5,15.6,materials.metal);
-box(4,.15,.15,0,3.2,15.3,materials.blue);
-
-// Second room, initially locked
-let expansionGroup=new THREE.Group();
-expansionGroup.position.set(22,0,0);
-scene.add(expansionGroup);
-box(16,.5,24,0,-.3,0,materials.floor,expansionGroup);
-box(16,8,.5,0,4,-12,materials.wall,expansionGroup);
-box(16,8,.5,0,4,12,materials.wall,expansionGroup);
-box(.5,8,24,-8,4,0,materials.wall,expansionGroup);
-box(.5,8,24,8,4,0,materials.wall,expansionGroup);
-expansionGroup.visible=false;
-
-// Planet decoration
-const planet=new THREE.Mesh(
- new THREE.SphereGeometry(4,32,32),
- new THREE.MeshStandardMaterial({color:0x9b5736,roughness:1})
-);
-planet.position.set(60,4,-20);scene.add(planet);
-planet.visible=false;
-
-// Game state
-const SAVE_KEY='starbase_v1_save';
-let state={credits:500,energy:0,solar:0,lounge:0,comms:0,expansion:0,planet:0,visitors:0,level:1};
 try{
- const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
- if(saved)state={...state,...saved};
+ const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+ if(saved) state = {...state,...saved};
 }catch(e){}
 
-function save(){
- try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}
-}
-function notify(msg){
- const t=$('toast');t.textContent=msg;t.style.opacity=1;
- clearTimeout(notify.timer);
- notify.timer=setTimeout(()=>t.style.opacity=0,2200);
-}
-function refresh(){
- $('credits').textContent=Math.floor(state.credits).toLocaleString();
- $('energy').textContent=Math.floor(state.energy).toLocaleString();
- $('level').textContent=state.level;
- $('visitors').textContent=state.visitors;
- $('modules').textContent=state.solar+state.lounge+state.comms+state.expansion+state.planet;
- $('objective').textContent=state.energy<10?'Collect 10 energy from the reactor.':state.solar===0?'Buy your first solar generator.':state.lounge===0?'Build a visitor lounge.':'Expand your space station!';
- $('solarBuy').textContent=state.solar?'OWNED':'BUY · 250 CR';
- $('loungeBuy').textContent=state.lounge?'OWNED':'BUY · 500 CR';
- $('commsBuy').textContent=state.comms?'OWNED':'BUY · 900 CR';
- $('expandBuy').textContent=state.expansion?'OWNED':'BUY · 1500 CR';
- $('planetBuy').textContent=state.planet?'OWNED':'BUY · 2500 CR';
- for(const id of ['solarBuy','loungeBuy','commsBuy','expandBuy','planetBuy']){
-  $(id).disabled=$(id).textContent==='OWNED';
- }
-}
-function buy(cost,key,success){
- if(state[key])return;
- if(state.credits<cost){notify('Not enough credits!');return;}
- state.credits-=cost;state[key]=1;
- if(key==='expansion'){expansionGroup.visible=true;state.level++;}
- if(key==='planet'){planet.visible=true;state.level++;}
- if(key==='solar')state.level++;
- if(key==='lounge')state.level++;
- if(key==='comms')state.level++;
- notify(success);refresh();save();
-}
-$('solarBuy').onclick=()=>buy(250,'solar','Solar generator installed!');
-$('loungeBuy').onclick=()=>buy(500,'lounge','Visitor lounge opened!');
-$('commsBuy').onclick=()=>buy(900,'comms','Communications array online!');
-$('expandBuy').onclick=()=>buy(1500,'expansion','New station section unlocked!');
-$('planetBuy').onclick=()=>buy(2500,'planet','New planet discovered!');
-
-// Solar generator visual
-const solarVisual=new THREE.Group();
-solarVisual.position.set(-10,0,-7);scene.add(solarVisual);
-box(2,.3,2,-10,.2,-7,materials.metal,solarVisual);
-for(let i=0;i<3;i++){
- const p=box(1.4,.08,1.4,-10,.7,-7+i*1.6,materials.blue,solarVisual);
- p.rotation.x=-.25;
-}
-solarVisual.visible=!!state.solar;
-if(state.expansion)expansionGroup.visible=true;
-if(state.planet)planet.visible=true;
-
-// Visitor characters
-const visitors=[];
-function createVisitor(){
- if(!state.lounge)return;
- if(visitors.length>=8)return;
- const group=new THREE.Group();
- const shirt=new THREE.MeshStandardMaterial({color:[0x21a8d1,0x8c65db,0x45b78b,0xd18c45][Math.floor(Math.random()*4)]});
- const body=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.65,4,8),shirt);
- body.position.y=.75;group.add(body);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,12),materials.white);
- head.position.y=1.35;group.add(head);
- group.position.set(13,0,12);
- scene.add(group);
- visitors.push({group,age:0,target:new THREE.Vector3(5,0,-5)});
- state.visitors=visitors.length;
- refresh();
-}
-
-// Input and pointer lock
+let scene,camera,renderer,clock;
 let started=false,locked=false;
 let yaw=0,pitch=0;
 const keys={};
-const velocity=new THREE.Vector3();
-const direction=new THREE.Vector3();
-const clock=new THREE.Clock();
-const startScreen=$('start');
+const guests=[];
+const decorative=[];
+let spawnTimer=0;
+let passiveTimer=0;
+let lastInteract=0;
+let toastTimer;
+let expansionGroup;
+let restaurantGroup;
+let poolGroup;
+let reception;
 
-$('play').addEventListener('click',()=>{
+const mats={};
+
+function material(color,metalness=0,roughness=.6,emissive=0){
+ return new THREE.MeshStandardMaterial({
+  color,metalness,roughness,emissive,emissiveIntensity:emissive?0.35:0
+ });
+}
+
+function setupMaterials(){
+ mats.floor=material(0x28251f,.35,.3);
+ mats.dark=material(0x151719,.65,.3);
+ mats.wall=material(0x38332b,.3,.5);
+ mats.gold=material(0xc7a365,.75,.25);
+ mats.goldGlow=material(0xe4c58a,.4,.3,0x76511c);
+ mats.white=material(0xd8d1c2,.1,.4);
+ mats.marble=material(0xaaa49a,.35,.25);
+ mats.glass=new THREE.MeshStandardMaterial({
+  color:0x34576a,metalness:.6,roughness:.12,
+  transparent:true,opacity:.48
+ });
+ mats.green=material(0x31543d,.1,.9);
+ mats.leaf=material(0x426b43,.05,.8);
+ mats.blue=material(0x315d79,.35,.2);
+ mats.water=new THREE.MeshStandardMaterial({
+  color:0x3f9cb4,metalness:.25,roughness:.15,
+  transparent:true,opacity:.8
+ });
+}
+
+function box(w,h,d,x,y,z,mat,parent=scene){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+function cylinder(r1,r2,h,x,y,z,mat,parent=scene){
+ const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),mat);
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+function sphere(r,x,y,z,mat,parent=scene){
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),mat);
+ mesh.position.set(x,y,z);
+ parent.add(mesh);
+ return mesh;
+}
+
+function addLamp(x,z){
+ cylinder(.08,.08,3.8,x,6.1,z,mats.gold);
+ cylinder(.48,.3,.18,x,4.1,z,mats.goldGlow);
+ const light=new THREE.PointLight(0xffdca0,1.5,12);
+ light.position.set(x,3.8,z);
+ scene.add(light);
+}
+
+function addPlant(x,z){
+ const group=new THREE.Group();
+ group.position.set(x,0,z);
+ scene.add(group);
+ cylinder(.48,.55,.65,0,.32,0,mats.dark,group);
+ cylinder(.3,.4,.1,0,.68,0,mats.gold,group);
+ cylinder(.09,.1,1.7,0,1.5,0,mats.wall,group);
+ for(let i=0;i<7;i++){
+  const a=i*Math.PI*2/7;
+  const leaf=sphere(.32,Math.cos(a)*.35,1.9,Math.sin(a)*.35,mats.leaf,group);
+  leaf.scale.set(.65,1.7,.7);
+ }
+ decorative.push(group);
+}
+
+function addSofa(x,z,rotation=0){
+ const group=new THREE.Group();
+ group.position.set(x,0,z);
+ group.rotation.y=rotation;
+ scene.add(group);
+ box(3,.45,1.15,0,.45,0,mats.dark,group);
+ box(3,.95,.25,0,.95,-.48,mats.dark,group);
+ box(.22,.65,1.1,-1.38,.75,0,mats.gold,group);
+ box(.22,.65,1.1,1.38,.75,0,mats.gold,group);
+ box(2.5,.18,.9,0,.72,.05,mats.wall,group);
+ decorative.push(group);
+}
+
+function createWorld(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x15191d);
+ scene.fog=new THREE.Fog(0x15191d,42,100);
+
+ camera=new THREE.PerspectiveCamera(74,innerWidth/innerHeight,.1,150);
+ camera.position.set(0,1.7,10);
+ camera.rotation.order='YXZ';
+
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputEncoding=THREE.sRGBEncoding;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.1;
+ document.body.appendChild(renderer.domElement);
+
+ clock=new THREE.Clock();
+
+ scene.add(new THREE.HemisphereLight(0xffe6c1,0x24252a,1.2));
+
+ const mainLight=new THREE.DirectionalLight(0xffe1ad,2);
+ mainLight.position.set(-5,12,8);
+ mainLight.castShadow=true;
+ mainLight.shadow.mapSize.set(1024,1024);
+ scene.add(mainLight);
+
+ const fill=new THREE.DirectionalLight(0xb9cde0,.7);
+ fill.position.set(8,7,-10);
+ scene.add(fill);
+
+ buildHotel();
+}
+
+function buildHotel(){
+ // Main lobby
+ box(40,.6,40,0,-.35,0,mats.floor);
+ box(40,.4,40,0,9.3,0,mats.dark);
+
+ // Walls
+ box(40,9,.5,0,4.5,-20,mats.wall);
+ box(.5,9,40,-20,4.5,0,mats.wall);
+ box(.5,9,40,20,4.5,0,mats.wall);
+
+ // Front entrance and glass
+ for(let x=-15;x<=15;x+=5){
+  box(4.8,7,.16,x,4.2,19.65,mats.glass);
+  box(4.9,.12,.25,x,7.75,19.5,mats.gold);
+  box(.1,7,.2,x-2.45,4.2,19.5,mats.gold);
+ }
+ box(1,8,.6,-17,4,19.2,mats.gold);
+ box(1,8,.6,17,4,19.2,mats.gold);
+
+ // Marble floor panels
+ for(let x=-16;x<=16;x+=4){
+  box(.035,.015,37,x,-.035,0,mats.gold);
+ }
+ for(let z=-16;z<=16;z+=4){
+  box(37,.015,.035,0,-.03,z,mats.gold);
+ }
+
+ // Ceiling lights
+ for(let x=-12;x<=12;x+=8){
+  for(let z=-12;z<=12;z+=8){
+   box(2.5,.08,2.5,x,9,z,mats.goldGlow);
+   addLamp(x,z);
+  }
+ }
+
+ // Reception counter
+ reception=new THREE.Group();
+ reception.position.set(0,0,-2);
+ scene.add(reception);
+ box(11,1.35,1.5,0,.68,0,mats.dark,reception);
+ box(11,.12,1.55,0,1.4,0,mats.gold,reception);
+ box(10,.25,.15,0,.7,.83,mats.gold,reception);
+ box(10,.08,1.2,0,1.51,0,mats.marble,reception);
+ for(let x=-4;x<=4;x+=2){
+  box(.04,.65,.04,x,.65,.78,mats.gold,reception);
+ }
+
+ // Reception sign
+ box(6,.7,.18,0,3,-2,mats.dark);
+ box(5.5,.08,.2,0,3.4,-1.88,mats.gold);
+ box(5.5,.04,.2,0,2.6,-1.88,mats.gold);
+
+ // Back corridor
+ box(10,.25,9,0,-.1,-14,mats.dark);
+ for(let x=-4;x<=4;x+=4){
+  box(2.5,4,.2,x,2,-19.5,mats.dark);
+  box(2.2,3.7,.08,x,2,-19.35,mats.wall);
+  box(2.3,.09,.13,x,4,-19.1,mats.gold);
+ }
+
+ // Sofas and tables
+ addSofa(-9,5,0);
+ addSofa(9,5,Math.PI);
+ cylinder(.85,.85,.25,-9,.45,2,mats.gold);
+ cylinder(.75,.75,.25,-9,.59,2,mats.marble);
+ cylinder(.85,.85,.25,9,.45,2,mats.gold);
+ cylinder(.75,.75,.25,9,.59,2,mats.marble);
+
+ // Plants
+ addPlant(-16,14);
+ addPlant(16,14);
+ addPlant(-16,-11);
+ addPlant(16,-11);
+ addPlant(-12,-4);
+ addPlant(12,-4);
+
+ // Wall decoration
+ for(let x=-14;x<=14;x+=7){
+  box(3,2,.15,x,5,-19.65,mats.dark);
+  box(2.7,.08,.17,x,6,-19.5,mats.gold);
+  box(2.7,.08,.17,x,4,-19.5,mats.gold);
+  box(.08,1.9,.17,x-1.4,5,-19.5,mats.gold);
+  box(.08,1.9,.17,x+1.4,5,-19.5,mats.gold);
+ }
+
+ // Restaurant area (locked until purchase)
+ restaurantGroup=new THREE.Group();
+ restaurantGroup.position.set(13,0,-9);
+ scene.add(restaurantGroup);
+ box(9,.4,10,0,.05,0,mats.dark,restaurantGroup);
+ box(8,.8,1,0,.5,-4,mats.gold,restaurantGroup);
+ for(let x=-2;x<=2;x+=2){
+  cylinder(.8,.8,.2,x,.9,0,mats.gold,restaurantGroup);
+  cylinder(.08,.08,.9,x,.45,0,mats.dark,restaurantGroup);
+ }
+ restaurantGroup.visible=!!state.restaurant;
+
+ // Pool area
+ poolGroup=new THREE.Group();
+ poolGroup.position.set(-13,0,-10);
+ scene.add(poolGroup);
+ box(11,.5,9,0,.1,0,mats.marble,poolGroup);
+ box(9,.25,7,0,.45,0,mats.water,poolGroup);
+ for(let x=-5;x<=5;x+=10){
+  box(.3,.8,9,x,.55,0,mats.gold,poolGroup);
+ }
+ poolGroup.visible=!!state.pool;
+
+ // Hotel wing
+ expansionGroup=new THREE.Group();
+ expansionGroup.position.set(26,0,0);
+ scene.add(expansionGroup);
+ box(16,.5,40,0,-.3,0,mats.floor,expansionGroup);
+ box(16,8,.5,0,4,-20,mats.wall,expansionGroup);
+ box(16,8,.5,0,4,20,mats.wall,expansionGroup);
+ box(.5,8,40,8,4,0,mats.wall,expansionGroup);
+ for(let z=-14;z<=14;z+=7){
+  box(3,3,.2,0,1.5,z,mats.dark,expansionGroup);
+  box(2.8,.08,.15,0,3,z,mats.gold,expansionGroup);
+ }
+ expansionGroup.visible=!!state.wing;
+}
+
+function createGuest(){
+ if(guests.length>=8)return;
+
+ const group=new THREE.Group();
+ const colors=[0x304c67,0x65513e,0x53604c,0x6a5267,0x414c5b];
+ const shirt=material(colors[Math.floor(Math.random()*colors.length)]);
+ const skin=material(0xc99c79);
+
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.24,.3,.9,10),shirt);
+ body.position.y=1.05;
+ group.add(body);
+
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),skin);
+ head.position.y=1.68;
+ group.add(head);
+
+ const legMat=material(0x242832);
+ const leftLeg=box(.13,.5,.16,-.14,.35,0,legMat,group);
+ const rightLeg=box(.13,.5,.16,.14,.35,0,legMat,group);
+
+ const startX=(Math.random()-.5)*8;
+ group.position.set(startX,0,17);
+ scene.add(group);
+
+ guests.push({
+  group,
+  phase:'arriving',
+  timer:0,
+  target:new THREE.Vector3(startX*.4,0,3),
+  leftLeg,rightLeg
+ });
+ updateHUD();
+}
+
+function removeGuest(index){
+ scene.remove(guests[index].group);
+ guests.splice(index,1);
+ updateHUD();
+}
+
+function guestMovement(dt){
+ for(let i=guests.length-1;i>=0;i--){
+  const g=guests[i];
+  g.timer+=dt;
+
+  if(g.phase==='arriving'){
+   const queueIndex=guests.filter((other,j)=>j<i&&other.phase==='arriving').length;
+   g.target.set((queueIndex-1)*1.1,0,3.5+queueIndex*.9);
+  }
+
+  if(g.phase==='leaving'){
+   g.target.set((i%3-1)*2,0,-15);
+  }
+
+  const dx=g.target.x-g.group.position.x;
+  const dz=g.target.z-g.group.position.z;
+  const dist=Math.sqrt(dx*dx+dz*dz);
+
+  if(dist>.12){
+   const speed=g.phase==='arriving'?1.5:2.1;
+   g.group.position.x+=(dx/dist)*speed*dt;
+   g.group.position.z+=(dz/dist)*speed*dt;
+   g.group.rotation.y=Math.atan2(dx,dz);
+   g.leftLeg.rotation.x=Math.sin(g.timer*7)*.4;
+   g.rightLeg.rotation.x=-Math.sin(g.timer*7)*.4;
+  }else if(g.phase==='leaving'){
+   removeGuest(i);
+  }
+ }
+}
+
+function showToast(message){
+ const el=$('toast');
+ el.textContent=message;
+ el.style.opacity='1';
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.style.opacity='0',2300);
+}
+
+function save(){
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}
+ catch(e){}
+}
+
+function updateHUD(){
+ $('money').textContent='$'+Math.floor(state.money).toLocaleString();
+ $('reputation').textContent='★ '+state.reputation.toFixed(1);
+ $('served').textContent=state.served;
+ $('hotelLevel').textContent=state.level;
+ $('roomCount').textContent=state.rooms;
+ $('staffCount').textContent=state.staff;
+ $('waitingCount').textContent=guests.filter(g=>g.phase==='arriving').length;
+
+ const goal=state.served>=10?100:state.served*10;
+ $('progressFill').style.width=goal+'%';
+
+ if(state.served<1){
+  $('objective').textContent='Welcome your first guest at the reception desk.';
+ }else if(state.served<5){
+  $('objective').textContent='Keep welcoming guests. Reach 5 successful check-ins.';
+ }else if(!state.renovations){
+  $('objective').textContent='Renovate your rooms to increase guest income.';
+ }else if(!state.restaurant){
+  $('objective').textContent='Build a restaurant to earn passive income.';
+ }else{
+  $('objective').textContent='Keep growing your five-star hotel empire!';
+ }
+
+ $('roomBuy').textContent=state.renovations?'RENOVATED':'RENOVATE · $900';
+ $('staffBuy').textContent=state.staff?'HIRED':'HIRE · $1,200';
+ $('restaurantBuy').textContent=state.restaurant?'OPEN':'BUILD · $1,800';
+ $('poolBuy').textContent=state.pool?'BUILT':'BUILD · $3,000';
+ $('wingBuy').textContent=state.wing?'BUILT':'EXPAND · $4,500';
+
+ $('roomBuy').disabled=!!state.renovations;
+ $('staffBuy').disabled=!!state.staff;
+ $('restaurantBuy').disabled=!!state.restaurant;
+ $('poolBuy').disabled=!!state.pool;
+ $('wingBuy').disabled=!!state.wing;
+}
+
+function purchase(cost,key,message){
+ if(state[key])return;
+ if(state.money<cost){
+  showToast('NOT ENOUGH MONEY');
+  return;
+ }
+
+ state.money-=cost;
+ state[key]=1;
+ state.level++;
+
+ if(key==='renovations'){
+  state.reputation+=.5;
+ }
+ if(key==='restaurant'){
+  restaurantGroup.visible=true;
+  state.reputation+=.3;
+ }
+ if(key==='pool'){
+  poolGroup.visible=true;
+  state.reputation+=.5;
+ }
+ if(key==='wing'){
+  expansionGroup.visible=true;
+  state.rooms+=5;
+  state.reputation+=.7;
+ }
+
+ showToast(message);
+ updateHUD();
+ save();
+}
+
+$('roomBuy').onclick=()=>purchase(900,'renovations','ROOMS RENOVATED · PREMIUM RATES UNLOCKED');
+$('staffBuy').onclick=()=>{
+ if(state.staff)return;
+ if(state.money<1200){showToast('NOT ENOUGH MONEY');return;}
+ state.money-=1200;state.staff=1;state.level++;
+ showToast('RECEPTIONIST HIRED · MORE GUESTS ARRIVING');
+ updateHUD();save();
+};
+$('restaurantBuy').onclick=()=>purchase(1800,'restaurant','RESTAURANT NOW OPEN');
+$('poolBuy').onclick=()=>purchase(3000,'pool','INFINITY POOL COMPLETED');
+$('wingBuy').onclick=()=>purchase(4500,'wing','NEW HOTEL WING UNLOCKED');
+
+function interact(){
+ if(!started||!locked)return;
+
+ const now=performance.now();
+ if(now-lastInteract<350)return;
+ lastInteract=now;
+
+ const dist=camera.position.distanceTo(new THREE.Vector3(0,1.7,-2));
+ if(dist<5.5){
+  const guest=guests.find(g=>g.phase==='arriving'&&g.group.position.z<6);
+
+  if(!guest){
+   showToast('NO GUEST READY FOR CHECK-IN');
+   return;
+  }
+
+  guest.phase='leaving';
+  guest.timer=0;
+  state.served++;
+  const reward=state.renovations?450:250;
+  state.money+=reward;
+  state.reputation=Math.min(5,state.reputation+.05);
+  showToast('GUEST CHECKED IN · +$'+reward);
+  updateHUD();
+  save();
+  return;
+ }
+
+ showToast('VISIT THE RECEPTION DESK TO CHECK IN GUESTS');
+}
+
+function updatePrompt(){
+ const dist=camera.position.distanceTo(new THREE.Vector3(0,1.7,-2));
+ const waiting=guests.some(g=>g.phase==='arriving'&&g.group.position.z<6);
+ const prompt=$('interaction');
+
+ if(dist<5.5){
+  prompt.textContent=waiting?'[ E ] CHECK IN GUEST · EARN MONEY':'[ E ] RECEPTION DESK';
+  prompt.style.display='block';
+ }else{
+  prompt.style.display='none';
+ }
+}
+
+// Input
+function startGame(){
+ if(typeof THREE==='undefined'){
+  $('loadError').textContent='The 3D engine did not load. Check your internet connection, then reload the page.';
+  return;
+ }
+ if(!renderer){
+  try{
+   setupMaterials();
+   createWorld();
+  }catch(error){
+   $('loadError').textContent='Game initialization error: '+error.message;
+   return;
+  }
+ }
+
  started=true;
- startScreen.style.display='none';
- renderer.domElement.requestPointerLock?.();
-});
+ $('startScreen').style.display='none';
+
+ if(renderer.domElement.requestPointerLock){
+  renderer.domElement.requestPointerLock();
+ }
+}
+
+$('playButton').addEventListener('click',startGame);
+
 document.addEventListener('pointerlockchange',()=>{
- locked=document.pointerLockElement===renderer.domElement;
- if(!locked&&started){
-  startScreen.style.display='flex';
-  $('play').textContent='RESUME STATION';
+ locked=document.pointerLockElement===renderer?.domElement;
+
+ if(started&&!locked){
+  $('startScreen').style.display='flex';
+  $('playButton').textContent='RESUME HOTEL';
  }
 });
+
 document.addEventListener('mousemove',e=>{
  if(!locked)return;
  yaw-=e.movementX*.002;
  pitch-=e.movementY*.002;
- pitch=Math.max(-1.45,Math.min(1.45,pitch));
- camera.rotation.order='YXZ';
+ pitch=Math.max(-1.35,Math.min(1.35,pitch));
  camera.rotation.set(pitch,yaw,0);
 });
+
 document.addEventListener('keydown',e=>{
  keys[e.code]=true;
  if(e.code==='KeyE'&&!e.repeat)interact();
 });
 document.addEventListener('keyup',e=>keys[e.code]=false);
 
-// Interaction
-let lastCollect=0;
-function interact(){
- if(!started)return;
- const p=camera.position;
- const reactorDistance=p.distanceTo(new THREE.Vector3(0,1,-3));
- const consoleDistance=p.distanceTo(new THREE.Vector3(0,1,5));
- if(reactorDistance<4.5){
-  const now=performance.now();
-  if(now-lastCollect<600)return;
-  lastCollect=now;
-  state.energy+=5;
-  state.credits+=15;
-  notify('+5 ENERGY · +15 CREDITS');
-  refresh();save();
- }else if(consoleDistance<4){
-  notify('STATION CONSOLE · Use the upgrade panel to build!');
- }else if(state.planet&&p.distanceTo(new THREE.Vector3(0,1,12))<5){
-  notify('Planet explorer unlocked! Your new destination is ready.');
- }else{
-  notify('Explore the station to find something to interact with.');
+function updateMovement(dt){
+ if(!locked)return;
+
+ const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+ const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+ const movement=new THREE.Vector3();
+
+ if(keys.KeyW)movement.add(forward);
+ if(keys.KeyS)movement.sub(forward);
+ if(keys.KeyD)movement.add(right);
+ if(keys.KeyA)movement.sub(right);
+
+ if(movement.lengthSq()>0){
+  movement.normalize();
+  const speed=(keys.ShiftLeft||keys.ShiftRight)?9:5.5;
+  camera.position.addScaledVector(movement,speed*dt);
  }
+
+ camera.position.x=Math.max(-18,Math.min(18,camera.position.x));
+ camera.position.z=Math.max(-18.5,Math.min(18.5,camera.position.z));
+ camera.position.y=1.7;
 }
 
-// HUD prompt
-function updatePrompt(){
- const p=camera.position;
- const d=p.distanceTo(new THREE.Vector3(0,1,-3));
- const c=p.distanceTo(new THREE.Vector3(0,1,5));
- if(d<4.5)$('prompt').textContent='[ E ] Collect reactor energy';
- else if(c<4)$('prompt').textContent='[ E ] Access station console';
- else $('prompt').textContent='';
- $('prompt').style.display=$('prompt').textContent?'block':'none';
-}
-
-// Economy
-let economyTimer=0,visitorTimer=0;
 function economy(dt){
- economyTimer+=dt;
- visitorTimer+=dt;
- if(economyTimer>=3){
-  economyTimer=0;
-  if(state.solar){
-   state.energy+=2;
-   solarVisual.visible=true;
-  }
-  if(state.lounge){
-   state.credits+=state.comms?45:20;
-  }
-  refresh();save();
+ spawnTimer+=dt;
+ passiveTimer+=dt;
+
+ const interval=state.staff?5.5:9;
+
+ if(spawnTimer>=interval){
+  spawnTimer=0;
+  createGuest();
  }
- if(visitorTimer>=12){
-  visitorTimer=0;
-  if(state.lounge)createVisitor();
+
+ if(passiveTimer>=5){
+  passiveTimer=0;
+  let income=0;
+  if(state.restaurant)income+=40;
+  if(state.pool)income+=25;
+  if(state.wing)income+=15;
+  if(income){
+   state.money+=income;
+   updateHUD();
+   save();
+  }
  }
 }
 
-// Main game loop
 function animate(){
  requestAnimationFrame(animate);
+ if(!renderer)return;
+
  const dt=Math.min(clock.getDelta(),.05);
- earth.rotation.y+=dt*.025;
- cloud.rotation.y-=dt*.012;
- reactor.rotation.y+=dt*.25;
+
  if(started){
-  if(locked){
-   direction.set(0,0,0);
-   if(keys.KeyW)direction.z-=1;
-   if(keys.KeyS)direction.z+=1;
-   if(keys.KeyA)direction.x-=1;
-   if(keys.KeyD)direction.x+=1;
-   direction.normalize();
-   const speed=keys.ShiftLeft||keys.ShiftRight?11:6;
-   const move=new THREE.Vector3(direction.x,0,direction.z);
-   move.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
-   camera.position.addScaledVector(move,speed*dt);
-   camera.position.x=Math.max(-14,Math.min(14,camera.position.x));
-   camera.position.z=Math.max(-14,Math.min(14,camera.position.z));
-   camera.position.y=1.7;
-  }
+  updateMovement(dt);
+  guestMovement(dt);
   economy(dt);
-  for(let i=visitors.length-1;i>=0;i--){
-   const v=visitors[i];
-   v.age+=dt;
-   v.group.position.lerp(v.target,dt*.35);
-   if(v.age>24){
-    scene.remove(v.group);visitors.splice(i,1);
-    state.visitors=visitors.length;
-    refresh();
-   }
-  }
   updatePrompt();
  }
  renderer.render(scene,camera);
 }
-refresh();
-animate();
 
-addEventListener('resize',()=>{
+function resize(){
+ if(!camera||!renderer)return;
  camera.aspect=innerWidth/innerHeight;
  camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
-});
+}
+window.addEventListener('resize',resize);
+
+updateHUD();
+if(typeof THREE!=='undefined'){
+ // Initialize the 3D game only when the player presses the start button.
+}
+animate();
+
+})();
 </script>
 </body>
 </html>
-
