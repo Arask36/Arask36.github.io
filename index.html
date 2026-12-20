@@ -1,339 +1,181 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CLIPLAB — Your Clipboard Space</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONVERTLY — File Converter</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
-
-:root{
- --bg:#0d0e14;--panel:#161821;--panel2:#1d202c;
- --border:#2b2e3b;--purple:#a78bfa;--text:#f4f3fa;
- --muted:#9295a6;--green:#73e0ae;
-}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:'DM Sans',Arial,sans-serif;
- min-height:100vh;
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{
- height:75px;border-bottom:1px solid var(--border);
- display:flex;align-items:center;justify-content:space-between;
- padding:0 5%;background:#11121a;
-}
-.logo{font-size:23px;font-weight:700;letter-spacing:2px}
-.logo span{color:var(--purple)}
-.header-right{color:var(--muted);font-size:13px}
-.layout{
- max-width:1250px;margin:auto;padding:35px 25px;
- display:grid;grid-template-columns:260px 1fr;gap:25px;
-}
-.sidebar,.main{
- background:var(--panel);border:1px solid var(--border);
- border-radius:17px;padding:22px;
-}
-.sidebar h3{margin-top:5px}
-.nav{
- width:100%;padding:13px;text-align:left;
- border:0;background:transparent;color:var(--muted);
- border-radius:9px;margin:4px 0;
-}
-.nav.active,.nav:hover{background:#29243c;color:var(--purple)}
-.stats{
- margin-top:30px;padding:15px;background:var(--panel2);
- border-radius:12px;color:var(--muted);font-size:13px;
-}
-.stats strong{color:white;font-size:23px;display:block;margin-top:5px}
-.top{
- display:flex;justify-content:space-between;align-items:center;
- gap:15px;flex-wrap:wrap;
-}
-h1{font-size:27px;margin:0}
-.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
-.primary{
- background:var(--purple);color:#171323;border:0;
- padding:12px 18px;border-radius:9px;font-weight:700;
-}
-.search{
- margin:25px 0 20px;width:100%;padding:14px 16px;
- background:var(--panel2);border:1px solid var(--border);
- border-radius:10px;color:white;outline:none;
-}
-.search:focus,.field:focus{border-color:var(--purple)}
-.snippets{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
- gap:15px;
-}
-.snippet{
- background:var(--panel2);border:1px solid var(--border);
- padding:17px;border-radius:13px;min-width:0;
-}
-.snippet:hover{border-color:#65518c}
-.snippet-title{font-weight:700;display:flex;justify-content:space-between;gap:8px}
-.tag{color:var(--purple);font-size:11px;margin:12px 0}
-.preview{
- color:var(--muted);font-size:13px;line-height:1.6;
- white-space:pre-wrap;overflow-wrap:anywhere;
- max-height:90px;overflow:hidden;
-}
-.actions{display:flex;gap:7px;margin-top:15px;flex-wrap:wrap}
-.action{
- background:#303144;color:#eee;border:0;
- border-radius:7px;padding:8px 10px;font-size:12px;
-}
-.action:hover{background:#51446f}
-.empty{
- text-align:center;color:var(--muted);padding:75px 10px;
- grid-column:1/-1;
-}
-.empty div{font-size:42px;margin-bottom:12px}
-.modal{
- display:none;position:fixed;inset:0;background:#000b;
- z-index:5;align-items:center;justify-content:center;padding:15px;
-}
-.modal.show{display:flex}
-.dialog{
- width:100%;max-width:520px;background:var(--panel);
- border:1px solid var(--border);border-radius:17px;padding:25px;
-}
-.dialog h2{margin-top:0}
-.field{
- display:block;width:100%;padding:12px;margin:9px 0 17px;
- background:var(--panel2);border:1px solid var(--border);
- border-radius:9px;color:white;outline:none;
-}
-textarea.field{resize:vertical;min-height:150px}
-.dialog-buttons{display:flex;gap:10px;justify-content:flex-end}
-.secondary{
- padding:12px 16px;background:#303144;color:white;
- border:0;border-radius:9px;
-}
-.toast{
- position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
- background:var(--green);color:#10251c;padding:12px 20px;
- border-radius:9px;font-weight:bold;display:none;z-index:10;
-}
-footer{text-align:center;padding:25px;color:#666;font-size:12px}
-@media(max-width:700px){
- .layout{grid-template-columns:1fr;padding:15px}
- .sidebar{display:flex;flex-wrap:wrap;gap:5px}
- .sidebar h3,.stats{display:none}
- .nav{width:auto}
-}
+body{margin:0;background:#0b0c12;color:#f5f5fa;font-family:Arial,sans-serif}
+header{height:76px;border-bottom:1px solid #252631;display:flex;align-items:center;justify-content:space-between;padding:0 8%;background:#101119}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#9875ff}
+.tag{color:#aaa;font-size:13px}
+main{max-width:850px;margin:65px auto;padding:20px}
+h1{text-align:center;font-size:42px;margin-bottom:12px}
+.sub{text-align:center;color:#9697a8;margin-bottom:38px}
+.panel{background:#151620;border:1px solid #292a38;border-radius:20px;padding:30px}
+.drop{border:2px dashed #49405f;border-radius:15px;padding:48px 15px;text-align:center;background:#191925;cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:#a487ff;background:#211d32}
+.upload-icon{font-size:42px}
+.drop h3{margin:15px 0 8px}
+.drop p{color:#999;font-size:13px}
+button,select{background:#262334;color:white;border:1px solid #49405f;border-radius:9px;padding:12px 17px;cursor:pointer}
+button:hover{background:#443568}
+.primary{background:#805cf4;border:0;font-weight:bold}
+.primary:hover{background:#956fff}
+#fileInput{display:none}
+.file{display:none;margin-top:20px;padding:15px;background:#20212d;border-radius:12px;align-items:center;justify-content:space-between;gap:12px}
+.file-info{overflow:hidden}
+#fileName{font-weight:bold;overflow-wrap:anywhere}
+#fileSize{color:#999;font-size:12px;margin-top:5px}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.controls label{color:#aaa;font-size:13px}
+#format{flex:1;min-width:120px}
+#convert{width:100%;margin-top:20px;padding:15px;font-size:15px}
+#status{text-align:center;color:#aaa;margin-top:16px;font-size:13px;min-height:18px}
+.note{text-align:center;color:#777;font-size:12px;margin-top:28px;line-height:1.6}
+footer{text-align:center;color:#555;padding:30px;font-size:12px}
+@media(max-width:600px){main{margin:35px auto;padding:14px}h1{font-size:32px}.panel{padding:18px}.tag{display:none}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">CLIP<span>LAB</span> 📋</div>
- <div class="header-right">YOUR PERSONAL SNIPPET SPACE</div>
+ <div class="logo">CONVERT<span>LY.</span></div>
+ <div class="tag">SIMPLE FILE CONVERSION</div>
 </header>
 
-<div class="layout">
- <aside class="sidebar">
-  <h3>WORKSPACE</h3>
-  <button class="nav active" onclick="setFilter('all',this)">▦ All snippets</button>
-  <button class="nav" onclick="setFilter('pinned',this)">★ Pinned</button>
-  <button class="nav" onclick="setFilter('Code',this)">⌘ Code</button>
-  <button class="nav" onclick="setFilter('Text',this)">≡ Text</button>
-  <button class="nav" onclick="setFilter('Links',this)">↗ Links</button>
+<main>
+ <h1>Convert your files.</h1>
+ <p class="sub">Fast, simple and free. Your files stay on your device.</p>
 
-  <div class="stats">
-   TOTAL SNIPPETS
-   <strong id="total">0</strong>
+ <div class="panel">
+  <div class="drop" id="drop">
+   <div class="upload-icon">📁</div>
+   <h3>Drop your file here</h3>
+   <p>or click below to browse your device</p>
+   <button class="primary" id="browse">Choose a file</button>
+   <input type="file" id="fileInput">
   </div>
-  <div style="margin-top:20px">
-   <button class="nav" onclick="exportData()">↓ Export backup</button>
-   <button class="nav" onclick="document.getElementById('importFile').click()">↑ Import backup</button>
-   <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)">
-  </div>
- </aside>
 
- <main class="main">
-  <div class="top">
-   <div>
-    <h1 id="heading">All snippets</h1>
-    <div class="subtitle">Keep your useful things in one place.</div>
+  <div class="file" id="fileBox">
+   <div class="file-info">
+    <div id="fileName"></div>
+    <div id="fileSize"></div>
    </div>
-   <button class="primary" onclick="openModal()">+ New snippet</button>
+   <button id="remove">✕</button>
   </div>
 
-  <input class="search" id="search" placeholder="🔍 Search your snippets..." oninput="render()">
-  <div class="snippets" id="snippets"></div>
- </main>
-</div>
-
-<footer>CLIPLAB · YOUR DATA STAYS IN YOUR BROWSER</footer>
-
-<div class="modal" id="modal">
- <div class="dialog">
-  <h2 id="modalTitle">New snippet</h2>
-  <label>Title</label>
-  <input class="field" id="title" placeholder="My awesome snippet">
-  <label>Content</label>
-  <textarea class="field" id="content" placeholder="Paste your text here..."></textarea>
-  <label>Category</label>
-  <select class="field" id="category">
-   <option>Text</option><option>Code</option><option>Links</option><option>Other</option>
-  </select>
-  <div class="dialog-buttons">
-   <button class="secondary" onclick="closeModal()">Cancel</button>
-   <button class="primary" onclick="saveSnippet()">Save snippet</button>
+  <div class="controls">
+   <label for="format">Convert to:</label>
+   <select id="format">
+    <option value="png">PNG</option>
+    <option value="jpg">JPG</option>
+    <option value="webp">WebP</option>
+    <option value="json">JSON</option>
+    <option value="csv">CSV</option>
+    <option value="html">HTML</option>
+    <option value="txt">TXT</option>
+   </select>
   </div>
+
+  <button class="primary" id="convert">Convert file →</button>
+  <div id="status">Choose a file to get started.</div>
  </div>
-</div>
 
-<div class="toast" id="toast"></div>
+ <p class="note">CONVERTLY processes supported files in your browser.<br>Files are not uploaded to a server.</p>
+</main>
+
+<footer>© 2026 CONVERTLY. Made for simplicity.</footer>
 
 <script>
-const KEY="cliplab_snippets_v1";
-let snippets=[];
-let filter="all";
-let editing=null;
+const input=document.getElementById("fileInput");
+const drop=document.getElementById("drop");
+const fileBox=document.getElementById("fileBox");
+const status=document.getElementById("status");
+let selectedFile=null;
 
-function load(){
- try{
-  const data=JSON.parse(localStorage.getItem(KEY)||"[]");
-  if(Array.isArray(data)){
-   snippets=data.filter(s=>
-    s && typeof s.id==="string" &&
-    typeof s.title==="string" &&
-    typeof s.content==="string" &&
-    typeof s.category==="string" &&
-    typeof s.pinned==="boolean"
-   );
-  }
- }catch(e){snippets=[]}
+document.getElementById("browse").onclick=()=>input.click();
+drop.onclick=e=>{if(e.target.id!=="browse")input.click()};
+input.onchange=()=>loadFile(input.files[0]);
+
+function loadFile(file){
+ if(!file)return;
+ selectedFile=file;
+ document.getElementById("fileName").textContent=file.name;
+ document.getElementById("fileSize").textContent=(file.size/1024).toFixed(1)+" KB";
+ fileBox.style.display="flex";
+ status.textContent="Ready to convert.";
 }
-function persist(){
- try{
-  localStorage.setItem(KEY,JSON.stringify(snippets));
- }catch(e){notify("Could not save. Browser storage may be full.");}
-}
-function notify(message){
- const t=document.getElementById("toast");
- t.textContent=message;t.style.display="block";
- setTimeout(()=>t.style.display="none",2000);
-}
-function setFilter(value,button){
- filter=value;
- document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- const names={all:"All snippets",pinned:"Pinned snippets",Code:"Code snippets",Text:"Text snippets",Links:"Links"};
- document.getElementById("heading").textContent=names[value];
- render();
-}
-function render(){
- const query=document.getElementById("search").value.toLowerCase();
- let list=snippets.filter(s=>{
-  const matchesFilter=filter==="all"||
-   (filter==="pinned"?s.pinned:s.category===filter);
-  return matchesFilter&&(s.title+" "+s.content+" "+s.category).toLowerCase().includes(query);
- });
- document.getElementById("total").textContent=snippets.length;
- const container=document.getElementById("snippets");
- if(!list.length){
-  container.innerHTML='<div class="empty"><div>📋</div><b>No snippets found</b><p>Create your first snippet to get started.</p></div>';
-  return;
- }
- container.innerHTML=list.map(s=>`
-  <article class="snippet">
-   <div class="snippet-title">
-    <span>${escapeHTML(s.title)}</span>
-    <span>${s.pinned?"★":""}</span>
-   </div>
-   <div class="tag">${escapeHTML(s.category.toUpperCase())}</div>
-   <div class="preview">${escapeHTML(s.content)}</div>
-   <div class="actions">
-    <button class="action" onclick="copySnippet('${s.id}')">📋 Copy</button>
-    <button class="action" onclick="editSnippet('${s.id}')">✎ Edit</button>
-    <button class="action" onclick="togglePin('${s.id}')">${s.pinned?"★ Unpin":"☆ Pin"}</button>
-    <button class="action" onclick="deleteSnippet('${s.id}')">✕</button>
-   </div>
-  </article>
- `).join("");
-}
-function escapeHTML(value){
- return value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function openModal(id=null){
- editing=id;
- const s=snippets.find(x=>x.id===id);
- document.getElementById("modalTitle").textContent=s?"Edit snippet":"New snippet";
- document.getElementById("title").value=s?s.title:"";
- document.getElementById("content").value=s?s.content:"";
- document.getElementById("category").value=s?s.category:"Text";
- document.getElementById("modal").classList.add("show");
-}
-function closeModal(){document.getElementById("modal").classList.remove("show")}
-function saveSnippet(){
- const title=document.getElementById("title").value.trim();
- const content=document.getElementById("content").value;
- const category=document.getElementById("category").value;
- if(!title||!content.trim()){notify("Please add a title and content.");return}
- if(editing){
-  const s=snippets.find(x=>x.id===editing);
-  if(s)Object.assign(s,{title,content,category});
- }else{
-  snippets.unshift({id:crypto.randomUUID(),title,content,category,pinned:false});
- }
- persist();closeModal();render();notify("Snippet saved!");
-}
-async function copySnippet(id){
- const s=snippets.find(x=>x.id===id);
- if(!s)return;
- try{
-  await navigator.clipboard.writeText(s.content);
-  notify("Copied to clipboard!");
- }catch(e){notify("Clipboard access unavailable.")}
-}
-function editSnippet(id){openModal(id)}
-function togglePin(id){
- const s=snippets.find(x=>x.id===id);
- if(s){s.pinned=!s.pinned;persist();render();notify(s.pinned?"Pinned!":"Unpinned!")}
-}
-function deleteSnippet(id){
- if(!confirm("Delete this snippet?"))return;
- snippets=snippets.filter(s=>s.id!==id);
- persist();render();notify("Snippet deleted.");
-}
-function exportData(){
- const blob=new Blob([JSON.stringify(snippets,null,2)],{type:"application/json"});
+document.getElementById("remove").onclick=()=>{
+ selectedFile=null;input.value="";fileBox.style.display="none";
+ status.textContent="Choose a file to get started.";
+};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};
+drop.ondragleave=()=>drop.classList.remove("over");
+drop.ondrop=e=>{
+ e.preventDefault();drop.classList.remove("over");
+ loadFile(e.dataTransfer.files[0]);
+};
+
+function download(blob,name){
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
- a.href=url;a.download="cliplab-backup.json";a.click();
- URL.revokeObjectURL(url);
- notify("Backup exported!");
+ a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function importData(event){
- const file=event.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const data=JSON.parse(reader.result);
-   if(!Array.isArray(data)||!data.every(s=>
-    s&&typeof s.title==="string"&&typeof s.content==="string"&&
-    typeof s.category==="string"&&typeof s.pinned==="boolean"
-   ))throw Error();
-   const imported=data.map(s=>({
-    id:crypto.randomUUID(),title:s.title,content:s.content,
-    category:["Text","Code","Links","Other"].includes(s.category)?s.category:"Other",
-    pinned:s.pinned
-   }));
-   snippets=[...imported,...snippets];
-   persist();render();notify("Backup imported!");
-  }catch(e){notify("Invalid backup file.")}
-  event.target.value="";
- };
- reader.readAsText(file);
-}
-load();render();
+
+document.getElementById("convert").onclick=async()=>{
+ if(!selectedFile){status.textContent="Please choose a file first.";return}
+ const target=document.getElementById("format").value;
+ const original=selectedFile.name.split(".").pop().toLowerCase();
+ const base=selectedFile.name.replace(/\.[^.]+$/,"");
+ status.textContent="Converting...";
+ try{
+  let blob;
+
+  if(["png","jpg","webp"].includes(target)){
+   if(!selectedFile.type.startsWith("image/"))throw Error("Choose an image file for this format.");
+   const bitmap=await createImageBitmap(selectedFile);
+   const canvas=document.createElement("canvas");
+   canvas.width=bitmap.width;canvas.height=bitmap.height;
+   const ctx=canvas.getContext("2d");
+   if(target==="jpg"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height)}
+   ctx.drawImage(bitmap,0,0);
+   blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/"+(target==="jpg"?"jpeg":target),0.92));
+   if(!blob)throw Error("Image conversion failed.");
+  }
+  else if(target==="json"&&original==="csv"){
+   const text=await selectedFile.text();
+   const rows=text.trim().split(/\r?\n/).map(line=>line.split(","));
+   const headers=rows.shift();
+   const data=rows.map(row=>Object.fromEntries(headers.map((h,i)=>[h,row[i]||""])));
+   blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  }
+  else if(target==="csv"&&original==="json"){
+   const data=JSON.parse(await selectedFile.text());
+   if(!Array.isArray(data)||!data.length)throw Error("JSON must contain a non-empty array of objects.");
+   const headers=[...new Set(data.flatMap(Object.keys))];
+   const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+   const csv=[headers.map(quote).join(","),...data.map(row=>headers.map(h=>quote(row[h])).join(","))].join("\r\n");
+   blob=new Blob([csv],{type:"text/csv"});
+  }
+  else if(target==="txt"&&original==="html"){
+   const doc=new DOMParser().parseFromString(await selectedFile.text(),"text/html");
+   blob=new Blob([doc.body.innerText],{type:"text/plain"});
+  }
+  else if(target==="html"&&original==="txt"){
+   const escaped=(await selectedFile.text()).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+   blob=new Blob(["<!DOCTYPE html><html><body><pre>"+escaped+"</pre></body></html>"],{type:"text/html"});
+  }
+  else throw Error("This conversion isn't supported yet. Try PNG/JPG/WebP, CSV/JSON or TXT/HTML.");
+
+  download(blob,base+"."+target);
+  status.textContent="Conversion complete! Your download should start now.";
+ }catch(err){status.textContent=err.message||"Something went wrong."}
+};
 </script>
 </body>
 </html>
