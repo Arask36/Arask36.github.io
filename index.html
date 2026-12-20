@@ -1,497 +1,459 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIRPORT TYCOON™ V2</title>
-
+<title>STARBASE™</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap');
 *{box-sizing:border-box}
-body{margin:0;background:#101820;color:white;font-family:Inter,Arial;overflow:hidden}
-button{font-family:inherit;cursor:pointer}
-#game{position:fixed;inset:0}
-#game canvas{display:block;width:100%;height:100%}
-
-.topbar{
-position:absolute;top:15px;left:15px;right:15px;height:68px;
-padding:0 20px;display:flex;align-items:center;justify-content:space-between;
-background:#0c151fe8;border:1px solid #ffffff20;border-radius:14px;
-backdrop-filter:blur(16px);z-index:3
-}
-.brand{font-size:18px;font-weight:900;letter-spacing:1px}
-.brand span,.start-logo span{color:#55d9a5}
-.stats{display:flex;gap:25px}
-.stat{font-size:9px;color:#93a5b6;letter-spacing:1px}
-.stat strong{display:block;color:white;font-size:17px;margin-top:5px}
-
-.mission{
-position:absolute;top:98px;left:15px;width:220px;padding:15px;
-background:#0c151fe8;border:1px solid #ffffff20;border-radius:12px;z-index:3
-}
-.eyebrow{font-size:9px;color:#55d9a5;letter-spacing:1.5px;font-weight:800}
-#objective{font-size:11px;margin:10px 0}
-.progress{height:4px;background:#ffffff20;border-radius:5px}
-#progressFill{height:100%;width:0;background:#55d9a5}
-
-.upgrade-panel{
-position:absolute;top:98px;right:15px;width:260px;padding:17px;
-background:#0c151fee;border:1px solid #ffffff20;border-radius:14px;z-index:3
-}
-.panel-heading{display:flex;justify-content:space-between;margin-bottom:12px}
-.panel-heading h2{font-size:19px;margin:5px 0}
-.upgrade-icon{color:#55d9a5;font-size:22px}
-.upgrade{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #ffffff15;gap:8px}
-.upgrade-info{display:flex;align-items:center;gap:9px}
-.upgrade-info b{font-size:11px;display:block}
-.upgrade-info small{font-size:9px;color:#8da0b2;display:block;margin-top:4px}
-.upgrade-emoji{font-size:20px}
-.buy{padding:9px;border-radius:8px;border:1px solid #55d9a55a;background:#173c31;color:#65e6b2;font-size:10px;font-weight:800}
-.buy:disabled{opacity:.35;cursor:not-allowed}
-.save-note{font-size:9px;color:#778a9c;margin-top:10px}
-
-.crosshair{position:absolute;left:50%;top:50%;width:7px;height:7px;border:1px solid white;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-.interaction{display:none;position:absolute;top:58%;left:50%;transform:translateX(-50%);align-items:center;gap:10px;padding:10px 15px;background:#101a25ed;border:1px solid #ffffff33;border-radius:9px;font-size:11px;z-index:5}
-.interaction.visible{display:flex}
-kbd{background:#55d9a5;color:#09251b;border-radius:5px;padding:5px 8px;font-weight:900}
-
-.bottom-left{position:absolute;bottom:18px;left:18px;display:flex;gap:10px;align-items:center;padding:12px 15px;background:#101a25e8;border:1px solid #ffffff20;border-radius:10px}
-.location-dot{width:8px;height:8px;background:#55d9a5;border-radius:50%}
-.bottom-left b{display:block;font-size:10px}
-.bottom-left small{display:block;font-size:9px;color:#8294a5;margin-top:4px}
-.controls-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:9px;color:#d5e0e9;background:#101a25d9;padding:10px 15px;border-radius:9px;white-space:nowrap}
-.controls-hint span{color:#8294a5}
-.toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:13px 20px;background:#173c31;border:1px solid #55d9a5;border-radius:10px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:10}
-.toast.show{opacity:1}
-
-.start-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(120deg,#0b131eeb,#101d28d9);backdrop-filter:blur(12px)}
-.start-card{width:min(440px,90vw);padding:35px;background:#111e2a;border:1px solid #ffffff20;border-radius:22px;box-shadow:0 25px 100px #0008}
-.start-logo{font-size:17px;font-weight:900;letter-spacing:1px}
-.start-tag{font-size:9px;color:#55d9a5;letter-spacing:2px;margin-top:28px}
-.start-card h1{font-size:39px;line-height:1.08;margin:13px 0}
-.start-card h1 span{color:#55d9a5}
-.start-card p{font-size:12px;line-height:1.8;color:#9eafbf;margin-bottom:25px}
-#startButton{width:100%;padding:16px;border:0;border-radius:10px;background:#55d9a5;color:#09251b;font-size:11px;font-weight:900;letter-spacing:1px}
-#startButton span{float:right;font-size:16px}
-.start-card>small{display:block;text-align:center;margin-top:16px;color:#718396;font-size:9px}
-
-@media(max-width:700px){
-.topbar{left:6px;right:6px;top:6px;padding:0 8px;height:55px}
-.brand{font-size:11px}.stats{gap:8px}.stat{font-size:7px}.stat strong{font-size:12px}
-.mission{top:72px;left:6px;width:165px;padding:10px}
-.upgrade-panel{top:72px;right:6px;width:185px;padding:10px}
-.upgrade-info{gap:5px}.upgrade-info b{font-size:9px}.upgrade-info small{font-size:8px}
-.buy{font-size:9px;padding:7px 5px}
-.controls-hint{bottom:7px;font-size:7px}
-}
+body{margin:0;overflow:hidden;background:#030711;color:#eaf6ff;font-family:Inter,Arial}
+canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+.topbar{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:3px;font-size:19px;color:#67eaff;text-shadow:0 0 15px #00bfff}
+.stats{display:flex;gap:10px}
+.stat{background:#071526dc;border:1px solid #1b4760;border-radius:12px;padding:10px 15px;font-size:13px;backdrop-filter:blur(12px)}
+.stat b{color:#65eaff;margin-left:5px}
+.panel{position:absolute;top:90px;left:20px;width:210px;background:#071526dd;border:1px solid #1a435c;border-radius:15px;padding:15px;backdrop-filter:blur(12px)}
+.panel h3{font-family:Orbitron;font-size:11px;letter-spacing:2px;color:#62dcff;margin:0 0 13px}
+.objective{font-size:12px;color:#a8c3d6;line-height:1.6}
+.objective strong{color:white}
+.rightpanel{position:absolute;right:20px;top:90px;width:235px;background:#071526ed;border:1px solid #1a435c;border-radius:15px;padding:16px;pointer-events:auto;backdrop-filter:blur(12px)}
+.rightpanel h3{font-family:Orbitron;font-size:12px;letter-spacing:2px;color:#62dcff;margin:0 0 12px}
+.upgrade{border:1px solid #24445b;background:#0b1c2e;border-radius:10px;padding:11px;margin:9px 0}
+.upgrade strong{display:block;font-size:12px;margin-bottom:4px}
+.upgrade small{display:block;color:#89a9bd;font-size:10px;line-height:1.4;margin-bottom:9px}
+.upgrade button{width:100%;border:0;border-radius:7px;padding:8px;background:linear-gradient(100deg,#087dba,#14c8d8);color:white;font-weight:700;cursor:pointer}
+.upgrade button:disabled{background:#263746;color:#71899a;cursor:not-allowed}
+#prompt{position:absolute;bottom:95px;left:50%;transform:translateX(-50%);background:#071526e8;border:1px solid #28718b;border-radius:10px;padding:12px 20px;font-size:13px;display:none}
+#crosshair{position:absolute;top:50%;left:50%;width:7px;height:7px;border:1px solid #8af3ff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 9px #00d9ff}
+#toast{position:absolute;top:75px;left:50%;transform:translateX(-50%);background:#092237;border:1px solid #2387a7;border-radius:10px;padding:12px 20px;font-size:13px;opacity:0;transition:.3s}
+#controls{position:absolute;bottom:18px;left:20px;color:#9bb8c9;font-size:11px;line-height:1.8}
+#start{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#102e49dd,#030711f5 70%)}
+.startbox{text-align:center;width:min(460px,90%);padding:38px;border:1px solid #24617b;background:#071526e8;border-radius:22px;box-shadow:0 0 80px #006a9c33}
+.startbox h1{font-family:Orbitron,sans-serif;font-size:36px;letter-spacing:5px;color:#72eaff;margin:0 0 10px}
+.startbox p{color:#9bb8c9;font-size:13px;line-height:1.7}
+#play{margin-top:20px;padding:15px 40px;border:0;border-radius:10px;background:linear-gradient(100deg,#087dba,#19d2d9);color:white;font-weight:800;letter-spacing:2px;cursor:pointer}
+#play:hover{filter:brightness(1.2)}
+#message{font-size:11px;color:#6d93aa;margin-top:16px}
+@media(max-width:700px){.rightpanel{width:185px;right:8px;top:150px;padding:10px}.panel{left:8px;width:160px;top:80px}.stats{gap:4px}.stat{padding:8px;font-size:10px}.topbar{left:8px;right:8px}.logo{font-size:13px}.upgrade{padding:8px}.upgrade small{font-size:9px}}
 </style>
 </head>
-
 <body>
-<div id="game"></div>
 
-<header class="topbar">
-<div class="brand">AIRPORT<span> TYCOON</span>™</div>
-<div class="stats">
-<div class="stat">CASH<strong id="cash">$500</strong></div>
-<div class="stat">SERVED<strong id="served">0</strong></div>
-<div class="stat">BOARDED<strong id="boarded">0</strong></div>
-<div class="stat">WAITING<strong id="waiting">0</strong></div>
-</div>
-</header>
-
-<section class="mission">
-<div class="eyebrow">YOUR AIRPORT</div>
-<div id="objective">Check in your first passenger.</div>
-<div class="progress"><div id="progressFill"></div></div>
-</section>
-
-<aside class="upgrade-panel">
-<div class="panel-heading">
-<div><div class="eyebrow">AIRPORT MANAGEMENT</div><h2>Upgrades</h2></div>
-<div class="upgrade-icon">↗</div>
+<div id="start">
+ <div class="startbox">
+  <h1>STARBASE™</h1>
+  <p>THE FUTURE IS YOURS.</p>
+  <p>Build your space station. Collect energy. Welcome travelers. Expand into the galaxy.</p>
+  <button id="play">ENTER STATION</button>
+  <div id="message">WASD to move · Mouse to look · E to interact · ESC to pause</div>
+ </div>
 </div>
 
-<div class="upgrade">
-<div class="upgrade-info"><span class="upgrade-emoji">⚡</span><div><b>Fast check-in</b><small>More passengers arrive</small></div></div>
-<button class="buy" id="buyFast">$1,200</button>
-</div>
-<div class="upgrade">
-<div class="upgrade-info"><span class="upgrade-emoji">💳</span><div><b>VIP service</b><small>More cash per check-in</small></div></div>
-<button class="buy" id="buyVIP">$1,800</button>
-</div>
-<div class="upgrade">
-<div class="upgrade-info"><span class="upgrade-emoji">🚪</span><div><b>Second gate</b><small>More boarding capacity</small></div></div>
-<button class="buy" id="buyGate">$3,000</button>
-</div>
-<div class="upgrade">
-<div class="upgrade-info"><span class="upgrade-emoji">🏢</span><div><b>Terminal expansion</b><small>More passenger space</small></div></div>
-<button class="buy" id="buyTerminal">$5,000</button>
-</div>
-<div class="save-note">Progress saves automatically on this device.</div>
-</aside>
+<div id="hud">
+ <div class="topbar">
+  <div class="logo">✦ STARBASE</div>
+  <div class="stats">
+   <div class="stat">CREDITS <b id="credits">500</b></div>
+   <div class="stat">ENERGY <b id="energy">0</b></div>
+   <div class="stat">LEVEL <b id="level">1</b></div>
+  </div>
+ </div>
 
-<div class="crosshair"></div>
-<div class="interaction" id="interaction"><kbd>E</kbd><span id="interactionText">Check in passenger</span></div>
+ <div class="panel">
+  <h3>MISSION CONTROL</h3>
+  <div class="objective">
+   <strong>STATION STATUS</strong><br>
+   Station operational<br>
+   Visitors: <span id="visitors">0</span><br>
+   Modules: <span id="modules">0</span><br><br>
+   <strong>NEXT OBJECTIVE</strong><br>
+   <span id="objective">Collect 10 energy from the reactor.</span>
+  </div>
+ </div>
 
-<div class="bottom-left">
-<div class="location-dot"></div>
-<div><b>TERMINAL 01</b><small>CHECK-IN HALL</small></div>
-</div>
+ <div class="rightpanel">
+  <h3>STATION UPGRADES</h3>
+  <div class="upgrade">
+   <strong>⚡ Solar Generator</strong>
+   <small>Produces extra energy over time.</small>
+   <button id="solarBuy">BUY · 250 CR</button>
+  </div>
+  <div class="upgrade">
+   <strong>🧑‍🚀 Visitor Lounge</strong>
+   <small>Attracts travelers who generate credits.</small>
+   <button id="loungeBuy">BUY · 500 CR</button>
+  </div>
+  <div class="upgrade">
+   <strong>🛰️ Communications Array</strong>
+   <small>Increases visitor income.</small>
+   <button id="commsBuy">BUY · 900 CR</button>
+  </div>
+  <div class="upgrade">
+   <strong>🌌 Station Expansion</strong>
+   <small>Unlocks a larger station section.</small>
+   <button id="expandBuy">BUY · 1500 CR</button>
+  </div>
+  <div class="upgrade">
+   <strong>🚀 Galaxy Explorer</strong>
+   <small>Unlocks a new planet destination.</small>
+   <button id="planetBuy">BUY · 2500 CR</button>
+  </div>
+ </div>
 
-<div class="controls-hint">WASD <span>Move</span> &nbsp; SHIFT <span>Sprint</span> &nbsp; E <span>Interact</span> &nbsp; ESC <span>Pause</span></div>
-<div class="toast" id="toast"></div>
-
-<div class="start-screen" id="startScreen">
-<div class="start-card">
-<div class="start-logo">AIRPORT<span> TYCOON</span>™</div>
-<div class="start-tag">YOUR AIRPORT. YOUR EMPIRE.</div>
-<h1>Build your<br><span>aviation empire.</span></h1>
-<p>Serve passengers, manage your terminal and turn your small airport into an international hub.</p>
-<button id="startButton">ENTER AIRPORT <span>→</span></button>
-<small>WASD to move · Mouse to look · E to interact</small>
-</div>
+ <div id="crosshair"></div>
+ <div id="prompt"></div>
+ <div id="toast"></div>
+ <div id="controls">W A S D — MOVE<br>SHIFT — SPRINT<br>E — INTERACT<br>MOUSE — LOOK<br>ESC — PAUSE</div>
 </div>
 
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import {PointerLockControls} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/PointerLockControls.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-// SCENE
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9bb7c8);
-scene.fog=new THREE.Fog(0x9bb7c8,35,90);
+const $ = id => document.getElementById(id);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x030916);
+scene.fog = new THREE.Fog(0x030916, 35, 100);
 
-const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,150);
-camera.position.set(0,1.7,7);
+const camera = new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,200);
+camera.position.set(0,1.7,9);
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-document.getElementById('game').appendChild(renderer.domElement);
+document.body.appendChild(renderer.domElement);
 
-const controls=new PointerLockControls(camera,renderer.domElement);
-const clock=new THREE.Clock();
+scene.add(new THREE.HemisphereLight(0x9bdcff,0x10182d,1.5));
+const light=new THREE.DirectionalLight(0x9bdcff,2);
+light.position.set(4,10,5);
+light.castShadow=true;
+scene.add(light);
 
-scene.add(new THREE.HemisphereLight(0xe5f4ff,0x536273,2));
-const sunlight=new THREE.DirectionalLight(0xffffff,2.2);
-sunlight.position.set(-12,25,10);
-sunlight.castShadow=true;
-scene.add(sunlight);
+const materials={
+ floor:new THREE.MeshStandardMaterial({color:0x101e30,metalness:.65,roughness:.4}),
+ wall:new THREE.MeshStandardMaterial({color:0x152b40,metalness:.65,roughness:.35}),
+ metal:new THREE.MeshStandardMaterial({color:0x344c61,metalness:.85,roughness:.25}),
+ blue:new THREE.MeshStandardMaterial({color:0x087da6,emissive:0x06435e,emissiveIntensity:1}),
+ glass:new THREE.MeshStandardMaterial({color:0x0b3554,emissive:0x05243d,metalness:.6,roughness:.15}),
+ white:new THREE.MeshStandardMaterial({color:0xb8d7e8,metalness:.4,roughness:.4})
+};
 
-const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const floorMat=mat(0x858e98),wallMat=mat(0xdce5eb),darkMat=mat(0x263645);
-const glassMat=new THREE.MeshStandardMaterial({color:0x78b8d5,roughness:.2,transparent:true,opacity:.48});
-const greenMat=mat(0x2d9c70),whiteMat=mat(0xffffff),goldMat=mat(0xe6b84e);
-
-function box(parent,x,y,z,w,h,d,m){
- const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
- o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
+function box(w,h,d,x,y,z,mat,group=scene){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;
+}
+function cylinder(r1,r2,h,x,y,z,mat,group=scene){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,24),mat);
+ m.position.set(x,y,z);m.castShadow=true;group.add(m);return m;
 }
 
-function textSprite(text,color='#ffffff'){
- const c=document.createElement('canvas');c.width=512;c.height=128;
- const ctx=c.getContext('2d');
- ctx.fillStyle='rgba(14,26,38,.9)';ctx.fillRect(0,0,512,128);
- ctx.fillStyle=color;ctx.font='bold 43px Arial';ctx.textAlign='center';
- ctx.fillText(text,256,80);
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));
- s.scale.set(3.2,.8,1);return s;
+// Main station floor and structure
+box(32,.5,32,0,-.3,0,materials.floor);
+box(32,8,.5,0,4,-16,materials.wall);
+box(.5,8,32,-16,4,0,materials.wall);
+box(.5,8,32,16,4,0,materials.wall);
+box(32,8,.5,0,4,16,materials.wall);
+box(32,.4,32,0,8,0,materials.metal);
+
+// Floor lines
+for(let i=-14;i<=14;i+=4){
+ box(.035,.015,30,i,-.035,0,materials.blue);
+ box(30,.015,.035,0,-.035,i,materials.blue);
 }
 
-// AIRPORT BUILDING
-box(scene,0,-.3,0,40,.5,42,floorMat);
-box(scene,0,5.2,-2,40,.4,38,darkMat);
-box(scene,0,2.5,-20,40,5,.5,wallMat);
-box(scene,-20,2.5,0,.5,5,40,wallMat);
-box(scene,20,2.5,0,.5,5,40,wallMat);
-
-for(let x=-17;x<=17;x+=5){
- box(scene,x,3,-19.68,4,2.8,.08,glassMat);
- box(scene,x,1.55,-19.65,4,.12,.15,darkMat);
-}
-for(let x=-18;x<=18;x+=6)box(scene,x,-.02,0,.035,.02,37,whiteMat);
-for(let x=-15;x<=15;x+=10){
- const l=new THREE.PointLight(0xffffff,65,13);
- l.position.set(x,4.7,0);scene.add(l);
- box(scene,x,4.92,0,2,.08,3,whiteMat);
-}
-for(let x=-16;x<=16;x+=8)box(scene,x,2.4,-5,.65,4.8,.65,whiteMat);
-
-const checkSign=textSprite('CHECK-IN');
-checkSign.position.set(0,3.6,-3);scene.add(checkSign);
-const gateSign=textSprite('BOARDING GATES →','#62e8b3');
-gateSign.position.set(12,3.6,-9);scene.add(gateSign);
-
-// CHECK-IN COUNTER
-const counter=new THREE.Group();
-counter.position.set(0,0,-1.7);scene.add(counter);
-box(counter,0,.65,0,7,1.3,1.1,darkMat);
-box(counter,0,1.32,0,7.1,.12,1.2,whiteMat);
-for(const x of [-2.2,0,2.2]){
- box(counter,x,1.85,-.15,.85,.9,.12,darkMat);
- box(counter,x,1.85,-.075,.7,.7,.025,greenMat);
-}
-const label=textSprite('STAFF CHECK-IN','#65e6b2');
-label.position.set(0,2.8,-1.7);scene.add(label);
-
-for(let i=0;i<5;i++){
- const marker=new THREE.Mesh(new THREE.CircleGeometry(.35,20),new THREE.MeshBasicMaterial({color:0x55d9a5,transparent:true,opacity:.3}));
- marker.rotation.x=-Math.PI/2;marker.position.set((i-2)*1.4,.015,1.5);scene.add(marker);
+// Windows facing space
+for(let x=-12;x<=12;x+=6){
+ box(4,3.8,.12,x,4.2,-15.7,materials.glass);
+ box(4.2,.12,.3,x,2.2,-15.5,materials.metal);
+ box(4.2,.12,.3,x,6.2,-15.5,materials.metal);
+ box(.12,4,.3,x-2,4.2,-15.5,materials.metal);
+ box(.12,4,.3,x+2,4.2,-15.5,materials.metal);
 }
 
-// GATE
-const gate=new THREE.Group();gate.position.set(11,0,-10);scene.add(gate);
-box(gate,0,.6,0,5,1.2,2,darkMat);
-box(gate,0,1.5,-.8,4,1.1,.15,glassMat);
-box(gate,0,2.15,-.8,4.2,.12,.3,goldMat);
-const gateLabel=textSprite('GATE 01');
-gateLabel.position.set(11,3,-10.8);scene.add(gateLabel);
+// Earth outside
+const earth=new THREE.Mesh(
+ new THREE.SphereGeometry(5,32,32),
+ new THREE.MeshStandardMaterial({color:0x1762b0,roughness:.8,emissive:0x092c60})
+);
+earth.position.set(0,1,-35);scene.add(earth);
+const cloud=new THREE.Mesh(
+ new THREE.SphereGeometry(5.08,32,32),
+ new THREE.MeshBasicMaterial({color:0x72d9ff,transparent:true,opacity:.12})
+);
+cloud.position.copy(earth.position);scene.add(cloud);
 
-// ENTRANCE
-for(let x=-4;x<=4;x+=2)box(scene,x,1.8,19.65,1.7,3.6,.1,glassMat);
+// Stars
+const starGeometry=new THREE.BufferGeometry();
+const starPositions=[];
+for(let i=0;i<1200;i++){
+ starPositions.push((Math.random()-.5)*180,(Math.random()-.5)*100,-45-Math.random()*100);
+}
+starGeometry.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));
+scene.add(new THREE.Points(starGeometry,new THREE.PointsMaterial({color:0xb8eaff,size:.18})));
 
-// OUTSIDE APRON + PLANE
-box(scene,0,-.28,-29,65,.3,20,mat(0x505c67));
-const plane=new THREE.Group();plane.position.set(-10,0,-31);scene.add(plane);
-box(plane,0,1.5,0,2,1.6,12,whiteMat);
-box(plane,0,1.5,-1,16,.25,3,mat(0xc5d5e0));
-box(plane,0,2.1,5,4,.15,2,greenMat);
-box(plane,0,2.2,-5,.25,1.2,2,whiteMat);
+// Reactor
+const reactor=new THREE.Group();
+reactor.position.set(0,0,-3);
+scene.add(reactor);
+cylinder(2.1,2.1,.35,0,.2,0,materials.metal,reactor);
+cylinder(1.5,1.5,2.4,0,1.5,0,materials.glass,reactor);
+cylinder(.7,.7,2.5,0,1.5,0,materials.blue,reactor);
+cylinder(2.2,2.2,.25,0,2.8,0,materials.metal,reactor);
+const reactorLight=new THREE.PointLight(0x00cfff,4,12);
+reactorLight.position.set(0,2,0);reactor.add(reactorLight);
+for(let i=0;i<8;i++){
+ const a=i*Math.PI/4;
+ box(.15,2.7,.15,Math.cos(a)*1.8,1.5,Math.sin(a)*1.8,materials.metal,reactor);
+}
 
-// GAME DATA
-let cash=500,served=0,boarded=0;
-let fastLevel=0,vipLevel=0,gateLevel=0,terminalLevel=0;
-const passengers=[];
-const keys={};
-let spawnTimer=0;
-let messageTimer;
-const prices={fast:1200,vip:1800,gate:3000,terminal:5000};
-const $=id=>document.getElementById(id);
+// Console
+box(3,1.1,1.2,0,.55,5,materials.metal);
+box(2.6,.08,.8,0,1.13,5,materials.blue);
+box(1.2,.12,.04,0,1.22,4.55,materials.white);
 
+// Decorative lights
+for(let x=-12;x<=12;x+=6){
+ box(3,.08,.3,x,7.7,0,materials.blue);
+}
+
+// Doors and signs
+box(5,3,.4,0,1.5,15.6,materials.metal);
+box(4,.15,.15,0,3.2,15.3,materials.blue);
+
+// Second room, initially locked
+let expansionGroup=new THREE.Group();
+expansionGroup.position.set(22,0,0);
+scene.add(expansionGroup);
+box(16,.5,24,0,-.3,0,materials.floor,expansionGroup);
+box(16,8,.5,0,4,-12,materials.wall,expansionGroup);
+box(16,8,.5,0,4,12,materials.wall,expansionGroup);
+box(.5,8,24,-8,4,0,materials.wall,expansionGroup);
+box(.5,8,24,8,4,0,materials.wall,expansionGroup);
+expansionGroup.visible=false;
+
+// Planet decoration
+const planet=new THREE.Mesh(
+ new THREE.SphereGeometry(4,32,32),
+ new THREE.MeshStandardMaterial({color:0x9b5736,roughness:1})
+);
+planet.position.set(60,4,-20);scene.add(planet);
+planet.visible=false;
+
+// Game state
+const SAVE_KEY='starbase_v1_save';
+let state={credits:500,energy:0,solar:0,lounge:0,comms:0,expansion:0,planet:0,visitors:0,level:1};
 try{
- const s=JSON.parse(localStorage.getItem('airportTycoonV2')||'null');
- if(s){
- cash=Math.max(0,Number(s.cash)||500);
- served=Math.max(0,Number(s.served)||0);
- boarded=Math.max(0,Number(s.boarded)||0);
- fastLevel=Number(s.fastLevel)||0;
- vipLevel=Number(s.vipLevel)||0;
- gateLevel=Number(s.gateLevel)||0;
- terminalLevel=Number(s.terminalLevel)||0;
- }
-}catch(e){console.warn('Save could not be loaded',e)}
+ const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
+ if(saved)state={...state,...saved};
+}catch(e){}
 
 function save(){
- try{
- localStorage.setItem('airportTycoonV2',JSON.stringify({
- cash,served,boarded,fastLevel,vipLevel,gateLevel,terminalLevel
- }));
- }catch(e){console.warn('Save failed',e)}
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}
 }
-
-function toast(msg){
- const el=$('toast');el.textContent=msg;el.classList.add('show');
- clearTimeout(messageTimer);
- messageTimer=setTimeout(()=>el.classList.remove('show'),2200);
+function notify(msg){
+ const t=$('toast');t.textContent=msg;t.style.opacity=1;
+ clearTimeout(notify.timer);
+ notify.timer=setTimeout(()=>t.style.opacity=0,2200);
 }
-
-function updateHUD(){
- $('cash').textContent='$'+cash.toLocaleString();
- $('served').textContent=served;
- $('boarded').textContent=boarded;
- $('waiting').textContent=passengers.filter(p=>p.state==='waiting').length;
- $('buyFast').textContent=fastLevel?'OWNED':'$1,200';
- $('buyVIP').textContent=vipLevel?'OWNED':'$1,800';
- $('buyGate').textContent=gateLevel?'OWNED':'$3,000';
- $('buyTerminal').textContent=terminalLevel?'OWNED':'$5,000';
- $('buyFast').disabled=!!fastLevel;
- $('buyVIP').disabled=!!vipLevel;
- $('buyGate').disabled=!!gateLevel;
- $('buyTerminal').disabled=!!terminalLevel;
- $('progressFill').style.width=Math.min(100,served/10*100)+'%';
- $('objective').textContent=served<10?
- `Check in ${10-served} more passengers.`:
- boarded<5?`Get ${5-boarded} more passengers onto flights.`:
- 'Your airport is growing. Keep serving passengers!';
-}
-
-function addSecondGate(){
- const g=new THREE.Group();g.position.set(16,0,-10);scene.add(g);
- box(g,0,.6,0,4,1.2,2,darkMat);
- box(g,0,1.5,-.8,3.5,1.1,.15,glassMat);
- box(g,0,2.15,-.8,3.7,.12,.3,goldMat);
- const sign=textSprite('GATE 02','#65e6b2');
- sign.position.set(16,3,-10.8);scene.add(sign);
-}
-
-function addTerminalExpansion(){
- box(scene,-12,1.6,-8,7,3.2,7,wallMat);
- box(scene,-12,3.3,-8,7.2,.2,7.2,darkMat);
- for(let x=-14;x<=-10;x+=2)box(scene,x,1.7,-4.45,1.1,2.3,.08,glassMat);
-}
-
-if(gateLevel)addSecondGate();
-if(terminalLevel)addTerminalExpansion();
-
-function buyUpgrade(type){
- const levels={fast:fastLevel,vip:vipLevel,gate:gateLevel,terminal:terminalLevel};
- if(levels[type])return;
- if(cash<prices[type]){toast('Not enough cash!');return}
- cash-=prices[type];
- if(type==='fast'){fastLevel=1;toast('FAST CHECK-IN UNLOCKED!')}
- if(type==='vip'){vipLevel=1;toast('VIP SERVICE UNLOCKED!')}
- if(type==='gate'){gateLevel=1;addSecondGate();toast('SECOND GATE OPENED!')}
- if(type==='terminal'){terminalLevel=1;addTerminalExpansion();toast('TERMINAL EXPANDED!')}
- updateHUD();save();
-}
-
-$('buyFast').onclick=()=>buyUpgrade('fast');
-$('buyVIP').onclick=()=>buyUpgrade('vip');
-$('buyGate').onclick=()=>buyUpgrade('gate');
-$('buyTerminal').onclick=()=>buyUpgrade('terminal');
-
-// PASSENGERS
-const colors=[0x4c79a5,0xb76c54,0x596c86,0x9670a5,0x3f8874,0xc18a3d];
-
-function updateQueue(){
- let index=0;
- for(const p of passengers){
- if(p.state!=='waiting')continue;
- p.target.set((index%5-2)*1.4,0,1.5+Math.floor(index/5)*1.4);
- index++;
+function refresh(){
+ $('credits').textContent=Math.floor(state.credits).toLocaleString();
+ $('energy').textContent=Math.floor(state.energy).toLocaleString();
+ $('level').textContent=state.level;
+ $('visitors').textContent=state.visitors;
+ $('modules').textContent=state.solar+state.lounge+state.comms+state.expansion+state.planet;
+ $('objective').textContent=state.energy<10?'Collect 10 energy from the reactor.':state.solar===0?'Buy your first solar generator.':state.lounge===0?'Build a visitor lounge.':'Expand your space station!';
+ $('solarBuy').textContent=state.solar?'OWNED':'BUY · 250 CR';
+ $('loungeBuy').textContent=state.lounge?'OWNED':'BUY · 500 CR';
+ $('commsBuy').textContent=state.comms?'OWNED':'BUY · 900 CR';
+ $('expandBuy').textContent=state.expansion?'OWNED':'BUY · 1500 CR';
+ $('planetBuy').textContent=state.planet?'OWNED':'BUY · 2500 CR';
+ for(const id of ['solarBuy','loungeBuy','commsBuy','expandBuy','planetBuy']){
+  $(id).disabled=$(id).textContent==='OWNED';
  }
 }
+function buy(cost,key,success){
+ if(state[key])return;
+ if(state.credits<cost){notify('Not enough credits!');return;}
+ state.credits-=cost;state[key]=1;
+ if(key==='expansion'){expansionGroup.visible=true;state.level++;}
+ if(key==='planet'){planet.visible=true;state.level++;}
+ if(key==='solar')state.level++;
+ if(key==='lounge')state.level++;
+ if(key==='comms')state.level++;
+ notify(success);refresh();save();
+}
+$('solarBuy').onclick=()=>buy(250,'solar','Solar generator installed!');
+$('loungeBuy').onclick=()=>buy(500,'lounge','Visitor lounge opened!');
+$('commsBuy').onclick=()=>buy(900,'comms','Communications array online!');
+$('expandBuy').onclick=()=>buy(1500,'expansion','New station section unlocked!');
+$('planetBuy').onclick=()=>buy(2500,'planet','New planet discovered!');
 
-function createPassenger(){
- const g=new THREE.Group();
- const clothing=mat(colors[Math.floor(Math.random()*colors.length)]);
- const body=new THREE.Mesh(new THREE.CapsuleGeometry(.27,.7,4,8),clothing);
- body.position.y=.85;body.castShadow=true;g.add(body);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),mat(0xd8a57e));
- head.position.y=1.48;g.add(head);
- box(g,.42,.3,.05,.3,.55,.25,goldMat);
- g.position.set((Math.random()-.5)*10,0,16);
- scene.add(g);
- const n=passengers.filter(p=>p.state==='waiting').length;
- passengers.push({
- group:g,state:'arriving',
- target:new THREE.Vector3((n%5-2)*1.4,0,1.5+Math.floor(n/5)*1.4),
- speed:1.5+Math.random()*.35,
- bob:Math.random()*5,
- gate:gateLevel&&Math.random()>.5?2:1
- });
+// Solar generator visual
+const solarVisual=new THREE.Group();
+solarVisual.position.set(-10,0,-7);scene.add(solarVisual);
+box(2,.3,2,-10,.2,-7,materials.metal,solarVisual);
+for(let i=0;i<3;i++){
+ const p=box(1.4,.08,1.4,-10,.7,-7+i*1.6,materials.blue,solarVisual);
+ p.rotation.x=-.25;
+}
+solarVisual.visible=!!state.solar;
+if(state.expansion)expansionGroup.visible=true;
+if(state.planet)planet.visible=true;
+
+// Visitor characters
+const visitors=[];
+function createVisitor(){
+ if(!state.lounge)return;
+ if(visitors.length>=8)return;
+ const group=new THREE.Group();
+ const shirt=new THREE.MeshStandardMaterial({color:[0x21a8d1,0x8c65db,0x45b78b,0xd18c45][Math.floor(Math.random()*4)]});
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.65,4,8),shirt);
+ body.position.y=.75;group.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,12),materials.white);
+ head.position.y=1.35;group.add(head);
+ group.position.set(13,0,12);
+ scene.add(group);
+ visitors.push({group,age:0,target:new THREE.Vector3(5,0,-5)});
+ state.visitors=visitors.length;
+ refresh();
 }
 
-function updatePassengers(delta){
- for(let i=passengers.length-1;i>=0;i--){
- const p=passengers[i];
- if(p.state==='waiting')continue;
- const pos=p.group.position;
- const dx=p.target.x-pos.x,dz=p.target.z-pos.z;
- const d=Math.sqrt(dx*dx+dz*dz);
- if(d>.12){
- const step=Math.min(d,p.speed*delta);
- pos.x+=dx/d*step;pos.z+=dz/d*step;
- p.group.rotation.y=Math.atan2(dx,dz);
- pos.y=Math.sin(clock.elapsedTime*6+p.bob)*.04;
- }else{
- pos.y=0;
- if(p.state==='arriving'){
- p.state='waiting';updateQueue();updateHUD();
- }else if(p.state==='boarding'){
- boarded++;cash+=150;
- toast('PASSENGER BOARDED! +$150');
- scene.remove(p.group);passengers.splice(i,1);
- updateQueue();updateHUD();save();
+// Input and pointer lock
+let started=false,locked=false;
+let yaw=0,pitch=0;
+const keys={};
+const velocity=new THREE.Vector3();
+const direction=new THREE.Vector3();
+const clock=new THREE.Clock();
+const startScreen=$('start');
+
+$('play').addEventListener('click',()=>{
+ started=true;
+ startScreen.style.display='none';
+ renderer.domElement.requestPointerLock?.();
+});
+document.addEventListener('pointerlockchange',()=>{
+ locked=document.pointerLockElement===renderer.domElement;
+ if(!locked&&started){
+  startScreen.style.display='flex';
+  $('play').textContent='RESUME STATION';
  }
- }
- }
-}
-
-// INTERACTION
-function nearestPassenger(){
- let nearest=null,best=Infinity;
- for(const p of passengers){
- if(p.state!=='waiting')continue;
- const d=camera.position.distanceTo(p.group.position);
- if(d<best){best=d;nearest=p}
- }
- return best<4.2?nearest:null;
-}
-
-function interact(){
- if(!controls.isLocked)return;
- const p=nearestPassenger();
- if(!p){toast('No passenger nearby.');return}
- p.state='boarding';
- p.target.set(p.gate===2?16:11,0,-10);
- served++;
- const reward=vipLevel?200:100;
- cash+=reward;
- toast(`CHECK-IN COMPLETE! +$${reward}`);
- updateQueue();updateHUD();save();
-}
-
-function findInteractable(){
- const p=nearestPassenger();
- const ui=$('interaction');
- if(controls.isLocked&&p){
- ui.classList.add('visible');
- $('interactionText').textContent='Check in passenger';
- }else ui.classList.remove('visible');
-}
-
-// PLAYER
-$('startButton').onclick=()=>controls.lock();
-controls.addEventListener('lock',()=>{$('startScreen').style.display='none'});
-controls.addEventListener('unlock',()=>{$('startScreen').style.display='grid'});
-
-addEventListener('keydown',e=>{
+});
+document.addEventListener('mousemove',e=>{
+ if(!locked)return;
+ yaw-=e.movementX*.002;
+ pitch-=e.movementY*.002;
+ pitch=Math.max(-1.45,Math.min(1.45,pitch));
+ camera.rotation.order='YXZ';
+ camera.rotation.set(pitch,yaw,0);
+});
+document.addEventListener('keydown',e=>{
  keys[e.code]=true;
  if(e.code==='KeyE'&&!e.repeat)interact();
 });
-addEventListener('keyup',e=>keys[e.code]=false);
+document.addEventListener('keyup',e=>keys[e.code]=false);
 
-function movePlayer(delta){
- if(!controls.isLocked)return;
- const sprint=keys.ShiftLeft||keys.ShiftRight;
- const speed=sprint?9:5.5;
- let forward=0,side=0;
- if(keys.KeyW||keys.ArrowUp)forward++;
- if(keys.KeyS||keys.ArrowDown)forward--;
- if(keys.KeyD||keys.ArrowRight)side++;
- if(keys.KeyA||keys.ArrowLeft)side--;
- if(forward&&side){forward*=.707;side*=.707}
- controls.moveForward(forward*speed*delta);
- controls.moveRight(side*speed*delta);
- camera.position.x=THREE.MathUtils.clamp(camera.position.x,-18.5,18.5);
- camera.position.z=THREE.MathUtils.clamp(camera.position.z,-18.5,18.5);
- camera.position.y=1.7;
+// Interaction
+let lastCollect=0;
+function interact(){
+ if(!started)return;
+ const p=camera.position;
+ const reactorDistance=p.distanceTo(new THREE.Vector3(0,1,-3));
+ const consoleDistance=p.distanceTo(new THREE.Vector3(0,1,5));
+ if(reactorDistance<4.5){
+  const now=performance.now();
+  if(now-lastCollect<600)return;
+  lastCollect=now;
+  state.energy+=5;
+  state.credits+=15;
+  notify('+5 ENERGY · +15 CREDITS');
+  refresh();save();
+ }else if(consoleDistance<4){
+  notify('STATION CONSOLE · Use the upgrade panel to build!');
+ }else if(state.planet&&p.distanceTo(new THREE.Vector3(0,1,12))<5){
+  notify('Planet explorer unlocked! Your new destination is ready.');
+ }else{
+  notify('Explore the station to find something to interact with.');
+ }
 }
 
-// GAME LOOP
-let lastHUD=0;
+// HUD prompt
+function updatePrompt(){
+ const p=camera.position;
+ const d=p.distanceTo(new THREE.Vector3(0,1,-3));
+ const c=p.distanceTo(new THREE.Vector3(0,1,5));
+ if(d<4.5)$('prompt').textContent='[ E ] Collect reactor energy';
+ else if(c<4)$('prompt').textContent='[ E ] Access station console';
+ else $('prompt').textContent='';
+ $('prompt').style.display=$('prompt').textContent?'block':'none';
+}
+
+// Economy
+let economyTimer=0,visitorTimer=0;
+function economy(dt){
+ economyTimer+=dt;
+ visitorTimer+=dt;
+ if(economyTimer>=3){
+  economyTimer=0;
+  if(state.solar){
+   state.energy+=2;
+   solarVisual.visible=true;
+  }
+  if(state.lounge){
+   state.credits+=state.comms?45:20;
+  }
+  refresh();save();
+ }
+ if(visitorTimer>=12){
+  visitorTimer=0;
+  if(state.lounge)createVisitor();
+ }
+}
+
+// Main game loop
 function animate(){
  requestAnimationFrame(animate);
- const delta=Math.min(clock.getDelta(),.05);
- movePlayer(delta);
- spawnTimer+=delta;
- if(spawnTimer>=(fastLevel?5:10)&&passengers.length<(terminalLevel?16:10)){
- spawnTimer=0;createPassenger();
+ const dt=Math.min(clock.getDelta(),.05);
+ earth.rotation.y+=dt*.025;
+ cloud.rotation.y-=dt*.012;
+ reactor.rotation.y+=dt*.25;
+ if(started){
+  if(locked){
+   direction.set(0,0,0);
+   if(keys.KeyW)direction.z-=1;
+   if(keys.KeyS)direction.z+=1;
+   if(keys.KeyA)direction.x-=1;
+   if(keys.KeyD)direction.x+=1;
+   direction.normalize();
+   const speed=keys.ShiftLeft||keys.ShiftRight?11:6;
+   const move=new THREE.Vector3(direction.x,0,direction.z);
+   move.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
+   camera.position.addScaledVector(move,speed*dt);
+   camera.position.x=Math.max(-14,Math.min(14,camera.position.x));
+   camera.position.z=Math.max(-14,Math.min(14,camera.position.z));
+   camera.position.y=1.7;
+  }
+  economy(dt);
+  for(let i=visitors.length-1;i>=0;i--){
+   const v=visitors[i];
+   v.age+=dt;
+   v.group.position.lerp(v.target,dt*.35);
+   if(v.age>24){
+    scene.remove(v.group);visitors.splice(i,1);
+    state.visitors=visitors.length;
+    refresh();
+   }
+  }
+  updatePrompt();
  }
- updatePassengers(delta);
- findInteractable();
- plane.position.y=Math.sin(clock.elapsedTime*.5)*.04;
- if(clock.elapsedTime-lastHUD>1){updateHUD();lastHUD=clock.elapsedTime}
  renderer.render(scene,camera);
 }
-
-updateHUD();
+refresh();
 animate();
 
 addEventListener('resize',()=>{
@@ -502,3 +464,4 @@ addEventListener('resize',()=>{
 </script>
 </body>
 </html>
+
