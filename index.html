@@ -3,64 +3,57 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BUILDVERSE™ — Modern City Builder</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEGAMART™ — Supermarket Simulator</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap');
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#101b27;color:white;font-family:Inter,sans-serif}
+body{margin:0;overflow:hidden;background:#101a22;color:white;font-family:Inter,sans-serif}
 canvas{display:block}
-#ui{position:fixed;inset:0;pointer-events:none}
-.panel{background:#0b1828dc;border:1px solid #9edbff35;backdrop-filter:blur(16px);border-radius:12px;box-shadow:0 10px 40px #0003}
-.topbar{position:absolute;top:15px;left:15px;right:15px;height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;pointer-events:auto}
-.logo{font:800 19px Orbitron;letter-spacing:3px}
-.logo span{color:#61e5ff}
-.money{font:700 19px Orbitron;color:#8effc5}
-.topright{display:flex;gap:12px;align-items:center}
-.ui-btn{background:#16304a;border:1px solid #6bdfff66;color:white;padding:10px 14px;border-radius:7px;cursor:pointer;font:600 10px Orbitron;letter-spacing:1px}
-.ui-btn:hover{background:#245272}
-.sidebar{position:absolute;top:95px;left:15px;bottom:15px;width:245px;padding:17px;pointer-events:auto;overflow-y:auto}
-.section-title{font:11px Orbitron;letter-spacing:2px;color:#75dfff;margin:5px 0 14px}
-.category{font-size:10px;color:#7f9bb2;text-transform:uppercase;letter-spacing:2px;margin:17px 0 8px}
-.build-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.build-item{background:#13263a;border:1px solid #304b64;border-radius:8px;padding:10px 5px;color:white;cursor:pointer;text-align:center;transition:.15s}
-.build-item:hover{background:#203c55}
-.build-item.selected{border:2px solid #55dcff;background:#183c50}
-.build-item .emoji{font-size:24px;display:block;margin-bottom:6px}
-.build-item strong{display:block;font-size:10px}
-.build-item small{display:block;color:#a0b7c8;font-size:9px;margin-top:4px}
-.toolrow{display:flex;gap:7px;margin-top:15px}
-.toolrow button{flex:1}
-.rightpanel{position:absolute;top:95px;right:15px;width:205px;padding:16px;pointer-events:auto}
-.info-label{font-size:9px;color:#85a9bf;letter-spacing:2px;margin-top:13px}
-.info-value{font:600 14px Orbitron;margin-top:5px}
-#toast{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#0a2136e8;border:1px solid #65dfff66;border-radius:8px;font-size:12px;opacity:0;transition:.2s}
-#help{position:absolute;bottom:18px;left:280px;color:#b1c8d8;font-size:10px;text-shadow:0 1px 5px #000}
-#startscreen{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(140deg,#081522f5,#17354beF)}
-.startbox{width:min(540px,92vw);padding:30px}
-.startlogo{font:900 clamp(40px,9vw,70px) Orbitron;letter-spacing:4px}
-.startlogo span{color:#65e8ff}
-.subtitle{font:10px Orbitron;letter-spacing:4px;color:#65dfff;margin:12px 0 25px}
-.desc{font-size:13px;line-height:2;color:#b2c9d9}
-.startbtn{margin-top:24px;padding:16px 35px;background:#65e6fa;color:#061722;border:0;border-radius:7px;font:700 12px Orbitron;letter-spacing:2px;cursor:pointer}
-#modal{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:#050e19bb}
-.modalbox{width:min(400px,90vw);padding:25px;text-align:center}
-.modalbox h2{font:700 21px Orbitron;color:#6ce4ff}
-.modalbox p{color:#afc4d5;font-size:12px;line-height:1.8}
-#mobile{display:none;position:fixed;bottom:12px;right:12px;z-index:5;pointer-events:none}
-#mobile button{pointer-events:auto;background:#102b42dd;border:1px solid #80dfff;color:white;border-radius:8px;padding:13px}
-@media(max-width:750px){
- .sidebar{width:180px;top:90px;bottom:85px;padding:11px}
- .rightpanel{width:150px;top:90px;padding:10px}
- .topbar{padding:0 10px}.logo{font-size:14px}
- #help{left:10px;bottom:12px;font-size:8px}
- .build-grid{gap:5px}
-}
-@media(max-width:500px){
- .rightpanel{display:none}
- .sidebar{width:160px}
- .money{font-size:14px}
- .topright .ui-btn{padding:8px}
+#hud{position:fixed;inset:0;pointer-events:none}
+.top{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel{background:#101d2be8;border:1px solid #ffffff20;border-radius:12px;backdrop-filter:blur(14px);box-shadow:0 10px 35px #0005}
+.brand{padding:13px 18px;font:800 16px Orbitron;letter-spacing:2px}
+.brand span{color:#65e8b0}
+.stats{display:flex;gap:8px}
+.stat{padding:12px 15px;min-width:105px}
+.stat small{display:block;color:#9bb2c3;font-size:9px;letter-spacing:1px}
+.stat strong{display:block;font:700 15px Orbitron;margin-top:5px;color:#75efb3}
+#crosshair{position:absolute;left:50%;top:50%;width:7px;height:7px;border:1px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 6px #000}
+#prompt{position:absolute;left:50%;top:58%;transform:translateX(-50%);padding:11px 18px;background:#101d2be8;border:1px solid #ffffff30;border-radius:8px;font-size:12px;display:none}
+#toast{position:absolute;bottom:85px;left:50%;transform:translateX(-50%);padding:12px 18px;background:#101d2beF;border:1px solid #65e8b080;border-radius:8px;font-size:12px;opacity:0;transition:.2s}
+#bottom{position:absolute;bottom:15px;left:15px;padding:12px 15px;color:#a9bdca;font-size:10px;line-height:1.9}
+#bottom b{color:white}
+#inventory{position:absolute;bottom:15px;right:15px;padding:13px 17px;min-width:170px}
+#inventory small{color:#91a9b9;font-size:9px;letter-spacing:1px}
+#inventory strong{display:block;margin-top:6px;font-size:12px}
+#computer,#welcome,#register{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:#030a10bb;pointer-events:auto}
+.window{width:min(650px,94vw);max-height:85vh;overflow:auto;padding:24px}
+.window h1{font:800 24px Orbitron;margin:0 0 7px}
+.sub{font-size:11px;color:#9eb4c3;margin-bottom:22px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.product{padding:14px;background:#172b3b;border:1px solid #ffffff1b;border-radius:10px}
+.product .emoji{font-size:27px}
+.product h3{font-size:12px;margin:9px 0 5px}
+.product p{font-size:10px;color:#a9bdca;margin:0 0 12px}
+button{border:0;border-radius:7px;padding:10px 13px;background:#56dfa2;color:#082116;font-weight:800;font-size:10px;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.close{background:#263b4d;color:white}
+.windowfoot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+#orders{font-size:11px;color:#a9bdca;line-height:1.8}
+#startscreen{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0b1821,#193d36);text-align:center}
+.startbox{width:min(550px,92vw);padding:35px}
+.biglogo{font:900 clamp(35px,8vw,65px) Orbitron;letter-spacing:3px}
+.biglogo span{color:#65e8b0}
+.tag{color:#65e8b0;font:10px Orbitron;letter-spacing:4px;margin:12px}
+.description{font-size:13px;color:#b8cbd3;line-height:2;margin:25px 0}
+.startbtn{padding:16px 30px;font:800 11px Orbitron;letter-spacing:2px}
+#registerList{font-size:12px;line-height:2;color:#c5d5df}
+@media(max-width:650px){
+ .stats{gap:4px}.stat{min-width:0;padding:9px}.stat strong{font-size:11px}
+ .brand{font-size:11px;padding:11px}
+ .products{grid-template-columns:1fr 1fr}
+ #bottom{font-size:8px}
 }
 </style>
 </head>
@@ -68,107 +61,118 @@ canvas{display:block}
 
 <div id="startscreen">
  <div class="startbox">
-  <div class="startlogo">BUILD<span>VERSE</span></div>
-  <div class="subtitle">YOUR CITY. YOUR RULES.</div>
-  <p class="desc">
-   Start with an empty plot.<br>
-   Build houses, skyscrapers, shops and parks.<br>
-   Create your own modern city.
+  <div class="biglogo">MEGA<span>MART</span></div>
+  <div class="tag">SUPERMARKET SIMULATOR</div>
+  <p class="description">
+   Your supermarket. Your business.<br>
+   Order products, stock shelves, serve customers<br>
+   and build your retail empire.
   </p>
-  <button class="startbtn" id="start">ENTER BUILDVERSE →</button>
-  <p class="desc" style="font-size:10px;margin-top:22px">A 3D CITY BUILDING SANDBOX</p>
+  <button class="startbtn" id="start">OPEN YOUR STORE →</button>
+  <p style="color:#799b91;font-size:10px;margin-top:25px">MEGAMART™ — VERSION 1.0</p>
  </div>
 </div>
 
-<div id="ui" style="display:none">
- <div class="topbar panel">
-  <div class="logo">BUILD<span>VERSE</span>™</div>
-  <div class="topright">
-   <div class="money">$<span id="money">250000</span></div>
-   <button class="ui-btn" id="save">SAVE</button>
-   <button class="ui-btn" id="load">LOAD</button>
+<div id="hud">
+ <div class="top">
+  <div class="panel brand">MEGA<span>MART</span>™</div>
+  <div class="stats">
+   <div class="panel stat"><small>BALANCE</small><strong id="cash">$2,500</strong></div>
+   <div class="panel stat"><small>SALES</small><strong id="sales">0</strong></div>
+   <div class="panel stat"><small>CUSTOMERS</small><strong id="customers">0</strong></div>
   </div>
  </div>
-
- <div class="sidebar panel">
-  <div class="section-title">CONSTRUCTION</div>
-  <div class="category">Residential</div>
-  <div class="build-grid">
-   <button class="build-item" data-type="house"><span class="emoji">🏠</span><strong>House</strong><small>$5,000</small></button>
-   <button class="build-item" data-type="apartment"><span class="emoji">🏢</span><strong>Apartment</strong><small>$18,000</small></button>
-  </div>
-  <div class="category">Commercial</div>
-  <div class="build-grid">
-   <button class="build-item" data-type="shop"><span class="emoji">🏬</span><strong>Shop</strong><small>$12,000</small></button>
-   <button class="build-item" data-type="office"><span class="emoji">🏙️</span><strong>Office</strong><small>$30,000</small></button>
-  </div>
-  <div class="category">Landmarks</div>
-  <div class="build-grid">
-   <button class="build-item" data-type="tower"><span class="emoji">🌆</span><strong>Skyscraper</strong><small>$65,000</small></button>
-   <button class="build-item" data-type="hotel"><span class="emoji">🏨</span><strong>Hotel</strong><small>$40,000</small></button>
-  </div>
-  <div class="category">Infrastructure</div>
-  <div class="build-grid">
-   <button class="build-item" data-type="road"><span class="emoji">🛣️</span><strong>Road</strong><small>$1,000</small></button>
-   <button class="build-item" data-type="park"><span class="emoji">🌳</span><strong>Park</strong><small>$3,000</small></button>
-   <button class="build-item" data-type="tree"><span class="emoji">🌲</span><strong>Tree</strong><small>$500</small></button>
-   <button class="build-item" data-type="plaza"><span class="emoji">⛲</span><strong>Plaza</strong><small>$8,000</small></button>
-  </div>
-  <div class="toolrow">
-   <button class="ui-btn" id="rotate">ROTATE Q/E</button>
-   <button class="ui-btn" id="delete">DELETE</button>
-  </div>
-  <div class="toolrow">
-   <button class="ui-btn" id="cancel">CANCEL</button>
-  </div>
- </div>
-
- <div class="rightpanel panel">
-  <div class="section-title">CITY OVERVIEW</div>
-  <div class="info-label">BUILDINGS</div>
-  <div class="info-value" id="count">0</div>
-  <div class="info-label">CITY LEVEL</div>
-  <div class="info-value" id="level">1</div>
-  <div class="info-label">SELECTED OBJECT</div>
-  <div class="info-value" id="selected">NONE</div>
-  <div class="info-label">PLOT SIZE</div>
-  <div class="info-value">100 × 100</div>
-  <div class="info-label">INSTRUCTIONS</div>
-  <p style="font-size:10px;color:#9eb8ca;line-height:1.8">
-   Click ground to build.<br>
-   Click a building to select.<br>
-   Q / E to rotate.<br>
-   Right-click drag to orbit.<br>
-   Scroll to zoom.
-  </p>
- </div>
- <div id="help">WASD: MOVE CAMERA · RIGHT CLICK + DRAG: ROTATE · SCROLL: ZOOM</div>
+ <div id="crosshair"></div>
+ <div id="prompt">E — INTERACT</div>
  <div id="toast"></div>
-</div>
-
-<div id="modal">
- <div class="modalbox panel">
-  <h2>BUILDVERSE</h2>
-  <p id="modalText"></p>
-  <button class="ui-btn" onclick="closeModal()">CLOSE</button>
+ <div id="bottom" class="panel">
+  <b>WASD</b> Move &nbsp; <b>MOUSE</b> Look<br>
+  <b>E</b> Interact &nbsp; <b>SHIFT</b> Sprint<br>
+  <b>ESC</b> Release mouse
+ </div>
+ <div id="inventory" class="panel">
+  <small>YOUR HANDS</small>
+  <strong id="carried">Empty</strong>
  </div>
 </div>
 
-<div id="mobile">
- <button id="up">▲</button>
- <button id="down">▼</button>
+<div id="computer">
+ <div class="window panel">
+  <h1>STORE MANAGEMENT</h1>
+  <div class="sub">MEGAMART SUPPLY TERMINAL · ORDER INVENTORY</div>
+  <div class="products">
+   <div class="product">
+    <div class="emoji">🥤</div>
+    <h3>Soft Drinks</h3>
+    <p>10 units · $100</p>
+    <button onclick="orderStock('drinks')">ORDER CRATE</button>
+   </div>
+   <div class="product">
+    <div class="emoji">🍞</div>
+    <h3>Bread</h3>
+    <p>10 units · $80</p>
+    <button onclick="orderStock('bread')">ORDER CRATE</button>
+   </div>
+   <div class="product">
+    <div class="emoji">🍫</div>
+    <h3>Snacks</h3>
+    <p>10 units · $120</p>
+    <button onclick="orderStock('snacks')">ORDER CRATE</button>
+   </div>
+  </div>
+  <div class="windowfoot">
+   <div id="orders">Your orders will appear in the stockroom.</div>
+   <button class="close" onclick="closeComputer()">CLOSE [ESC]</button>
+  </div>
+ </div>
+</div>
+
+<div id="register">
+ <div class="window panel" style="max-width:430px">
+  <h1>CHECKOUT</h1>
+  <div class="sub">CUSTOMER SERVICE TERMINAL</div>
+  <div id="registerList">No customers waiting.</div>
+  <div class="windowfoot">
+   <button class="close" onclick="closeRegister()">CLOSE</button>
+   <button onclick="serveCustomer()">PROCESS CUSTOMER</button>
+  </div>
+ </div>
 </div>
 
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-// Scene
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9bc7df);
-scene.fog=new THREE.Fog(0x9bc7df,100,230);
+// ---------- GAME STATE ----------
+let cash=2500;
+let totalSales=0;
+let customerCount=0;
+let served=0;
+let playing=false;
+let locked=false;
+let carried=null;
+let orders=[];
+let customers=[];
+let crates=[];
+let shelves=[];
+let selectedTarget=null;
+let currentPanel=null;
+let customerSpawnTimer=5;
+let customerLimit=8;
 
-const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,1000);
-camera.position.set(65,65,75);
+const productInfo={
+ drinks:{name:'Soft Drinks',emoji:'🥤',price:100,sale:22,color:0x40b8e9},
+ bread:{name:'Bread',emoji:'🍞',price:80,sale:18,color:0xc79554},
+ snacks:{name:'Snacks',emoji:'🍫',price:120,sale:28,color:0xc67c3c}
+};
+const stock={drinks:0,bread:0,snacks:0};
+
+// ---------- THREE.JS ----------
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9bb7c4);
+scene.fog=new THREE.Fog(0x9bb7c4,35,90);
+
+const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,150);
+camera.position.set(0,1.7,12);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
@@ -178,455 +182,457 @@ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xe4f6ff,0x66765e,2));
-const sun=new THREE.DirectionalLight(0xffffff,2);
-sun.position.set(-50,100,50);
-sun.castShadow=true;
-scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xe5f5ff,0x69745c,2));
+const light=new THREE.DirectionalLight(0xffffff,2);
+light.position.set(-10,18,8);
+light.castShadow=true;
+scene.add(light);
 
-const mat=(color,metalness=0,roughness=.7)=>{
- return new THREE.MeshStandardMaterial({color,metalness,roughness});
-};
+// ---------- MATERIALS ----------
+const material=(color,roughness=.7,metalness=0)=>
+ new THREE.MeshStandardMaterial({color,roughness,metalness});
 
-// Ground
-const groundMat=mat(0x719b70);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(110,110),groundMat);
-ground.rotation.x=-Math.PI/2;
-ground.position.y=-.3;
-ground.receiveShadow=true;
-ground.userData.ground=true;
-scene.add(ground);
-
-// Grid
-const grid=new THREE.GridHelper(100,50,0x385d54,0x9ebd9b);
-grid.position.y=.02;
-scene.add(grid);
-
-// City boundary
-const borderMat=mat(0x385a60);
-for(const [x,z,rx,rz] of [[0,-50,100,.5],[0,50,100,.5],[-50,0,.5,100],[50,0,.5,100]]){
- const b=new THREE.Mesh(new THREE.BoxGeometry(rx,.6,rz),borderMat);
- b.position.set(x,.2,z);
- scene.add(b);
-}
-
-// Ground decoration: distant skyline
-for(let i=0;i<38;i++){
- const h=12+Math.random()*40;
- const building=new THREE.Mesh(
-  new THREE.BoxGeometry(7,h,7),
-  mat([0x748b9a,0x526b7c,0x8194a0][i%3])
- );
- const angle=i/38*Math.PI*2;
- building.position.set(Math.sin(angle)*95,h/2-1,Math.cos(angle)*95);
- scene.add(building);
-}
-
-// Construction types
-const prices={
- house:5000,apartment:18000,shop:12000,office:30000,
- tower:65000,hotel:40000,road:1000,park:3000,tree:500,plaza:8000
-};
-
-const names={
- house:'House',apartment:'Apartment',shop:'Shop',office:'Office',
- tower:'Skyscraper',hotel:'Hotel',road:'Road',park:'Park',tree:'Tree',plaza:'Plaza'
-};
-
-let money=250000;
-let selectedType=null;
-let selectedObject=null;
-let rotation=0;
-let placed=[];
-let preview=null;
-let deleteMode=false;
-let mouse=new THREE.Vector2();
-let raycaster=new THREE.Raycaster();
-let cameraTarget=new THREE.Vector3(0,0,0);
-let cameraRadius=95;
-let cameraAngle=Math.PI/4;
-let cameraHeight=65;
-let keys={};
-let dragging=false;
-let lastPointer={x:0,y:0};
-let playing=false;
-
-function showToast(message){
- const t=document.getElementById('toast');
- t.textContent=message;
- t.style.opacity=1;
- clearTimeout(showToast.timer);
- showToast.timer=setTimeout(()=>t.style.opacity=0,1800);
-}
-
-function updateUI(){
- document.getElementById('money').textContent=money.toLocaleString();
- document.getElementById('count').textContent=placed.length;
- document.getElementById('level').textContent=1+Math.floor(placed.length/5);
- document.getElementById('selected').textContent=selectedObject?names[selectedObject.userData.type].toUpperCase():'NONE';
-}
-
-function buildingMaterial(color){
- return mat(color,.35,.3);
-}
-
-function makeBuilding(type){
- const group=new THREE.Group();
- group.userData.type=type;
-
- const white=buildingMaterial(0xe5e8ec);
- const concrete=buildingMaterial(0x9caab5);
- const glass=buildingMaterial(0x3b829c);
- const roof=buildingMaterial(0x35485b);
- const green=buildingMaterial(0x36894b);
- const brown=buildingMaterial(0x80563b);
- const gold=buildingMaterial(0xd4ae5e);
-
- function box(w,h,d,material,x,y,z){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
-  m.position.set(x,y,z);
-  m.castShadow=true;
-  m.receiveShadow=true;
-  group.add(m);
-  return m;
- }
-
- if(type==='house'){
-  box(9,6,9,white,0,3,0);
-  box(10,1,10,roof,0,6.5,0);
-  box(2.5,3,.2,glass,0,2.7,-4.6);
-  box(2.5,2,.2,glass,-2.5,4.2,-4.6);
-  box(2.5,2,.2,glass,2.5,4.2,-4.6);
-  box(2.3,4,.3,brown,0,2,-4.7);
- }else if(type==='apartment'){
-  box(10,23,10,concrete,0,11.5,0);
-  for(let y=3;y<23;y+=4){
-   for(let x of [-3,0,3]){
-    box(1.7,2,.15,glass,x,y,-5.08);
-   }
-  }
-  box(11,1,11,roof,0,23.5,0);
- }else if(type==='shop'){
-  box(12,7,9,white,0,3.5,0);
-  box(12.1,2,.25,glass,0,4.7,-4.6);
-  box(12.4,.4,.5,gold,0,7.2,-4.6);
-  box(2,2,.2,roof,0,2,-4.7);
-  box(12,1,9,roof,0,.3,0);
- }else if(type==='office'){
-  box(12,30,12,glass,0,15,0);
-  for(let y=4;y<30;y+=4){
-   box(12.1,.35,12.1,roof,0,y,0);
-  }
-  box(13,1,13,roof,0,30.5,0);
-  box(5,3,5,glass,0,32.5,0);
- }else if(type==='tower'){
-  box(13,48,13,glass,0,24,0);
-  for(let y=5;y<48;y+=5){
-   box(13.1,.3,13.1,gold,0,y,0);
-  }
-  box(14,1,14,roof,0,48.5,0);
-  box(5,12,5,glass,0,55,0);
-  box(.4,12,.4,gold,0,65,0);
- }else if(type==='hotel'){
-  box(13,32,12,white,0,16,0);
-  for(let y=4;y<31;y+=4){
-   for(let x of [-4,0,4])box(2,2,.15,glass,x,y,-6.1);
-  }
-  box(14,1,13,roof,0,32.5,0);
-  box(5,3,.3,gold,0,28,-6.2);
- }else if(type==='road'){
-  box(10,.25,10,mat(0x343b43),0,.05,0);
-  box(.2,.08,9,mat(0xf1df9a),0,.22,0);
- }else if(type==='park'){
-  box(10,.3,10,green,0,.1,0);
-  for(let x of [-3,3]){
-   for(let z of [-3,3]){
-    makeTree(group,x,z);
-   }
-  }
- }else if(type==='tree'){
-  makeTree(group,0,0);
- }else if(type==='plaza'){
-  box(11,.5,11,mat(0x9cabb7),0,.2,0);
-  const fountain=new THREE.Mesh(new THREE.CylinderGeometry(2.5,3,.7,24),glass);
-  fountain.position.y=.7;group.add(fountain);
-  const water=new THREE.Mesh(new THREE.CylinderGeometry(2,2,.15,24),mat(0x40b8e4,.5,.2));
-  water.position.y=1.1;group.add(water);
- }
-
- group.traverse(o=>{
-  if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}
- });
- return group;
-}
-
-function makeTree(group,x,z){
- const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.35,.5,3,8),mat(0x79502f));
- trunk.position.set(x,1.5,z);
- group.add(trunk);
- const leaves=new THREE.Mesh(new THREE.SphereGeometry(2.5,10,8),mat(0x348b4d));
- leaves.position.set(x,4,z);
- leaves.scale.y=1.25;
- group.add(leaves);
-}
-
-function setSelection(type){
- selectedType=type;
- deleteMode=false;
- selectedObject=null;
- document.querySelectorAll('.build-item').forEach(b=>{
-  b.classList.toggle('selected',b.dataset.type===type);
- });
- document.getElementById('selected').textContent=names[type].toUpperCase();
- if(preview)scene.remove(preview);
- preview=makeBuilding(type);
- preview.traverse(o=>{
-  if(o.isMesh){
-   o.material=o.material.clone();
-   o.material.transparent=true;
-   o.material.opacity=.5;
-   o.material.depthWrite=false;
-   o.castShadow=false;
-  }
- });
- scene.add(preview);
- showToast(names[type]+' selected');
-}
-
-document.querySelectorAll('.build-item').forEach(b=>{
- b.addEventListener('click',()=>setSelection(b.dataset.type));
+const floorMat=material(0xd0d5d4);
+const wallMat=material(0xe8eceb);
+const darkMat=material(0x263b4c);
+const woodMat=material(0x98724d);
+const metalMat=material(0x82949c,.4,.7);
+const screenMat=new THREE.MeshStandardMaterial({
+ color:0x163c45,emissive:0x164a52,emissiveIntensity:.8
 });
 
-function clearSelection(){
- selectedType=null;
- deleteMode=false;
- if(preview){scene.remove(preview);preview=null;}
- document.querySelectorAll('.build-item').forEach(b=>b.classList.remove('selected'));
+function box(w,h,d,x,y,z,mat,parent=scene){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ parent.add(mesh);
+ return mesh;
 }
 
-function snap(v){return Math.round(v/5)*5}
-
-function getGroundPoint(event){
- const rect=renderer.domElement.getBoundingClientRect();
- mouse.x=(event.clientX-rect.left)/rect.width*2-1;
- mouse.y=-(event.clientY-rect.top)/rect.height*2+1;
- raycaster.setFromCamera(mouse,camera);
- const hits=raycaster.intersectObject(ground);
- return hits.length?hits[0].point:null;
+function textPlane(label,x,y,z,color=0xffffff){
+ const canvas=document.createElement('canvas');
+ canvas.width=512;canvas.height=128;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#102d32';
+ ctx.fillRect(0,0,512,128);
+ ctx.fillStyle='#'+color.toString(16).padStart(6,'0');
+ ctx.font='bold 44px Arial';
+ ctx.textAlign='center';
+ ctx.fillText(label,256,80);
+ const tex=new THREE.CanvasTexture(canvas);
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(5,1.25),new THREE.MeshBasicMaterial({map:tex}));
+ mesh.position.set(x,y,z);
+ scene.add(mesh);
+ return mesh;
 }
 
-function placeBuilding(point){
- if(!selectedType||!point)return;
- const x=snap(point.x),z=snap(point.z);
- if(Math.abs(x)>45||Math.abs(z)>45){
-  showToast('Outside city boundary!');
-  return;
- }
- const price=prices[selectedType];
- if(money<price){
-  showToast('Not enough money!');
-  return;
- }
+// ---------- STORE ----------
+box(40,.4,32,0,-.3,0,floorMat);
+box(40,8,.5,0,4,-16,wallMat);
+box(.5,8,32,-20,4,0,wallMat);
+box(.5,8,32,20,4,0,wallMat);
+box(40,8,.5,0,4,16,wallMat);
 
- // Prevent overlapping buildings
- const tooClose=placed.some(o=>{
-  const dx=o.position.x-x,dz=o.position.z-z;
-  return Math.abs(dx)<7&&Math.abs(dz)<7;
- });
- if(tooClose&&selectedType!=='road'){
-  showToast('There is already a building here!');
-  return;
- }
+// Roof
+box(40,.5,32,0,8,0,material(0xd9e2e4));
 
- const object=makeBuilding(selectedType);
- object.position.set(x,0,z);
- object.rotation.y=rotation;
- scene.add(object);
- placed.push(object);
- money-=price;
- updateUI();
- showToast(names[selectedType]+' constructed!');
-}
+// Entrance opening decoration
+box(8,0.3,.5,0,0,15.7,darkMat);
+box(8,.3,.5,0,5,15.7,material(0x56bda2));
 
-function selectObject(object){
- selectedObject=object;
- updateUI();
- if(preview){scene.remove(preview);preview=null;}
- selectedType=null;
- document.querySelectorAll('.build-item').forEach(b=>b.classList.remove('selected'));
-}
-
-function removeSelected(){
- if(!selectedObject){showToast('Select a building first');return;}
- const index=placed.indexOf(selectedObject);
- if(index>=0){
-  scene.remove(selectedObject);
-  placed.splice(index,1);
-  money+=Math.floor(prices[selectedObject.userData.type]*.5);
-  selectedObject=null;
-  updateUI();
-  showToast('Building demolished. 50% refunded.');
+// Ceiling lights
+for(let x=-15;x<=15;x+=10){
+ for(let z=-10;z<=10;z+=10){
+  box(4,.15,1,x,7.7,z,material(0xffffff,.2));
+  const l=new THREE.PointLight(0xffffff,25,18);
+  l.position.set(x,7,z);
+  scene.add(l);
  }
 }
 
-document.getElementById('delete').onclick=()=>{
- deleteMode=true;
- clearSelection();
- showToast('Click a building to demolish it');
+// Store signs
+textPlane('MEGAMART',0,6,-15.65,0x65e8b0);
+textPlane('DRINKS',-9,3.8,-7,0x65cfff);
+textPlane('BAKERY',0,3.8,-7,0xffd18c);
+textPlane('SNACKS',9,3.8,-7,0xffa66c);
+
+// ---------- SHELVES ----------
+function createShelf(type,x,z){
+ const group=new THREE.Group();
+ group.position.set(x,0,z);
+ scene.add(group);
+
+ const shelfMat=material(0x526674,.5);
+ box(6,.3,2,0,.4,0,shelfMat,group);
+ box(6,.25,2,0,1.6,0,shelfMat,group);
+ box(6,.25,2,0,2.8,0,shelfMat,group);
+ for(let xx of [-2.9,2.9]){
+  box(.25,3,.25,xx,1.5,0,metalMat,group);
+ }
+ box(6,.3,.2,0,3.1,-.8,darkMat,group);
+
+ const labelMat=material(productInfo[type].color);
+ box(1,.3,.08,0,3.3,-.93,labelMat,group);
+
+ const display=[];
+ const productMat=material(productInfo[type].color);
+ for(let row=0;row<3;row++){
+  for(let col=0;col<5;col++){
+   const p=box(.6,.65,.65,-2.35+col*1.15,.85+row*1.2,.0,productMat,group);
+   p.userData.product=true;
+   display.push(p);
+  }
+ }
+ const shelf={type,x,z,group,display,visualStock:0};
+ shelves.push(shelf);
+ return shelf;
+}
+
+createShelf('drinks',-9,-3);
+createShelf('bread',0,-3);
+createShelf('snacks',9,-3);
+
+// ---------- COMPUTER OFFICE ----------
+const desk=box(4,.5,2,-15,.9,-11,woodMat);
+box(1.6,.9,.15,-15,1.55,-11,darkMat);
+box(1.5,.75,.06,-15,1.65,-11.08,screenMat);
+box(1.5,.12,.8,-15,1.2,-11,metalMat);
+box(.4,.1,.4,-13.6,1.25,-11,material(0xdddddd));
+const computer={position:new THREE.Vector3(-15,0,-11),type:'computer'};
+
+// ---------- CHECKOUT ----------
+box(5,1.2,1.6,0,.6,-12,woodMat);
+box(1.4,.15,.9,-1.3,1.28,-12,metalMat);
+box(1.2,.8,.12,-1.3,1.65,-12,darkMat);
+box(1.1,.65,.06,-1.3,1.7,-12.08,screenMat);
+box(.5,.2,.4,1.3,1.35,-12,material(0x2a3238));
+const register={position:new THREE.Vector3(0,0,-12),type:'register'};
+
+// Stockroom sign and area
+box(7,3,.3,-14,1.5,-15.4,darkMat);
+textPlane('STOCKROOM',-14,3,-15.65,0x65e8b0);
+
+// ---------- PLAYER ----------
+const player={
+ position:new THREE.Vector3(0,1.7,12),
+ yaw:0,pitch:0,speed:5
 };
-document.getElementById('cancel').onclick=()=>{
- clearSelection();
- selectedObject=null;
- updateUI();
-};
-document.getElementById('rotate').onclick=()=>{
- rotation+=Math.PI/2;
- if(preview)preview.rotation.y=rotation;
-};
+camera.position.copy(player.position);
+
+const keys={};
+let raycaster=new THREE.Raycaster();
+const center=new THREE.Vector2(0,0);
+let lastInteract=0;
+
+function updatePlayer(dt){
+ const forward=new THREE.Vector3(-Math.sin(player.yaw),0,-Math.cos(player.yaw));
+ const right=new THREE.Vector3(Math.cos(player.yaw),0,-Math.sin(player.yaw));
+ const move=new THREE.Vector3();
+ if(keys.w||keys.arrowup)move.add(forward);
+ if(keys.s||keys.arrowdown)move.sub(forward);
+ if(keys.d||keys.arrowright)move.add(right);
+ if(keys.a||keys.arrowleft)move.sub(right);
+ if(move.lengthSq()>0){
+  move.normalize();
+  const speed=keys.shift?8:5;
+  player.position.addScaledVector(move,speed*dt);
+ }
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-18.5,18.5);
+ player.position.z=THREE.MathUtils.clamp(player.position.z,-14.5,14.5);
+ camera.position.copy(player.position);
+ camera.rotation.order='YXZ';
+ camera.rotation.y=player.yaw;
+ camera.rotation.x=player.pitch;
+}
+
+// Mouse controls
+renderer.domElement.addEventListener('click',()=>{
+ if(playing&&!currentPanel&&!locked)renderer.domElement.requestPointerLock();
+});
+document.addEventListener('pointerlockchange',()=>{
+ locked=document.pointerLockElement===renderer.domElement;
+});
+document.addEventListener('mousemove',e=>{
+ if(!locked)return;
+ player.yaw-=e.movementX*.002;
+ player.pitch-=e.movementY*.002;
+ player.pitch=THREE.MathUtils.clamp(player.pitch,-1.35,1.35);
+});
 
 window.addEventListener('keydown',e=>{
  keys[e.key.toLowerCase()]=true;
- if(e.key.toLowerCase()==='q')rotation-=Math.PI/2;
- if(e.key.toLowerCase()==='e')rotation+=Math.PI/2;
- if(e.key==='Escape')clearSelection();
+ if(e.key.toLowerCase()==='e')interact();
+ if(e.key==='Escape'&&currentPanel)closePanels();
 });
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
-// Mouse interaction
-renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
-renderer.domElement.addEventListener('pointerdown',e=>{
- if(e.button===2){
-  dragging=true;
-  lastPointer={x:e.clientX,y:e.clientY};
- }
-});
-window.addEventListener('pointerup',e=>{
- if(e.button===2)dragging=false;
-});
-window.addEventListener('pointermove',e=>{
- if(!dragging)return;
- cameraAngle-=(e.clientX-lastPointer.x)*.006;
- cameraHeight=THREE.MathUtils.clamp(cameraHeight+(e.clientY-lastPointer.y)*.3,20,110);
- lastPointer={x:e.clientX,y:e.clientY};
-});
+// ---------- DELIVERY CRATES ----------
+function makeCrate(type){
+ const info=productInfo[type];
+ const group=new THREE.Group();
+ const crateMat=material(0x9a7046);
+ box(1.4,1.1,1.4,0,.55,0,crateMat,group);
+ box(1.45,.12,1.45,0,1.1,0,material(0x684a2d),group);
+ const stripe=box(.18,1.12,1.42,0,.55,0,material(info.color),group);
+ group.position.set(-14+Math.random()*2,0,-8+Math.random()*2);
+ group.userData={type,units:10,kind:'crate'};
+ scene.add(group);
+ crates.push(group);
+ return group;
+}
 
-renderer.domElement.addEventListener('click',e=>{
- if(!playing||dragging)return;
- const rect=renderer.domElement.getBoundingClientRect();
- mouse.x=(e.clientX-rect.left)/rect.width*2-1;
- mouse.y=-(e.clientY-rect.top)/rect.height*2+1;
- raycaster.setFromCamera(mouse,camera);
- const objects=placed.flatMap(o=>o.children);
- const hits=raycaster.intersectObjects(objects,true);
- if(hits.length){
-  let object=hits[0].object;
-  while(object.parent&&!placed.includes(object))object=object.parent;
-  if(placed.includes(object)){
-   if(deleteMode){
-    scene.remove(object);
-    placed.splice(placed.indexOf(object),1);
-    money+=Math.floor(prices[object.userData.type]*.5);
-    selectedObject=null;
-    updateUI();
-    showToast('Demolished! 50% refunded.');
-   }else selectObject(object);
-   return;
+function orderStock(type){
+ const info=productInfo[type];
+ if(cash<info.price){
+  toast('Not enough money!');
+  return;
+ }
+ cash-=info.price;
+ makeCrate(type);
+ orders.push(type);
+ updateHUD();
+ document.getElementById('orders').textContent=
+  'Order placed: '+info.name+'. Your crate is waiting in the stockroom.';
+ toast(info.name+' ordered! Collect it in the stockroom.');
+}
+
+// ---------- STOCK DISPLAY ----------
+function updateShelfVisual(shelf){
+ const amount=stock[shelf.type];
+ const visible=Math.min(15,Math.ceil(amount/2));
+ shelf.display.forEach((p,i)=>{
+  p.visible=i<visible;
+ });
+ shelf.visualStock=amount;
+}
+
+// ---------- CUSTOMERS ----------
+function createCustomer(){
+ const group=new THREE.Group();
+ const shirtColors=[0x3c7fbb,0xb65a52,0x6a9c68,0x9c75ba,0xc28b4d];
+ const shirt=material(shirtColors[Math.floor(Math.random()*shirtColors.length)]);
+ const skin=material(0xd5a47d);
+ const pants=material(0x28384c);
+ const body= new THREE.Mesh(new THREE.CylinderGeometry(.32,.4,1.05,10),shirt);
+ body.position.y=1.05;group.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.27,12,10),skin);
+ head.position.y=1.8;group.add(head);
+ const legs=[];
+ for(let x of [-.16,.16]){
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(.2,.8,.23),pants);
+  leg.position.set(x,.4,0);group.add(leg);legs.push(leg);
+ }
+ group.position.set(-3+Math.random()*6,0,14);
+ scene.add(group);
+
+ const available=shelves.filter(s=>stock[s.type]>0);
+ let targetShelf=available.length?available[Math.floor(Math.random()*available.length)]:null;
+ const customer={
+  group,legs,target:targetShelf,phase:targetShelf?'shopping':'leaving',
+  wait:Math.random()*2+1,walkTime:0
+ };
+ if(targetShelf)customer.destination=new THREE.Vector3(targetShelf.x,0,targetShelf.z+2.5);
+ else customer.destination=new THREE.Vector3(3,0,-10);
+ customers.push(customer);
+ customerCount++;
+ updateHUD();
+}
+
+function moveCustomer(c,dt){
+ const pos=c.group.position;
+ const destination=c.destination;
+ if(!destination)return;
+ const direction=new THREE.Vector3(destination.x-pos.x,0,destination.z-pos.z);
+ const distance=direction.length();
+ if(distance>.25){
+  direction.normalize();
+  pos.addScaledVector(direction,dt*2.1);
+  c.group.rotation.y=Math.atan2(direction.x,direction.z);
+  c.walkTime+=dt*8;
+  c.legs.forEach((leg,i)=>leg.rotation.x=Math.sin(c.walkTime+i*Math.PI)*.5);
+  return;
+ }
+
+ if(c.phase==='shopping'){
+  if(c.wait>0){c.wait-=dt;return;}
+  if(c.target&&stock[c.target.type]>0){
+   stock[c.target.type]--;
+   updateShelfVisual(c.target);
+   c.phase='queue';
+   c.destination=new THREE.Vector3(2.5+customers.filter(x=>x.phase==='queue').length*.9,0,-10);
+   c.wait=0;
+  }else{
+   c.phase='leaving';
+   c.destination=new THREE.Vector3(3,0,15);
+  }
+ }else if(c.phase==='queue'){
+  // Wait for cashier
+ }else if(c.phase==='leaving'){
+  scene.remove(c.group);
+  customers=customers.filter(x=>x!==c);
+ }
+}
+
+// ---------- INTERACTION ----------
+function nearestTarget(){
+ let p=player.position;
+ const candidates=[
+  {object:computer,position:computer.position,label:'E — OPEN STORE COMPUTER',type:'computer'},
+  {object:register,position:register.position,label:'E — OPEN CHECKOUT',type:'register'}
+ ];
+ crates.forEach(c=>candidates.push({
+  object:c,position:c.position,label:'E — PICK UP '+productInfo[c.userData.type].name.toUpperCase()+' CRATE',type:'crate'
+ }));
+ shelves.forEach(s=>candidates.push({
+  object:s,position:new THREE.Vector3(s.x,0,s.z),label:carried?'E — RESTOCK '+productInfo[s.type].name.toUpperCase():'E — VIEW SHELF STOCK',type:'shelf'
+ }));
+ let best=null,dist=3.2;
+ candidates.forEach(c=>{
+  const d=p.distanceTo(c.position);
+  if(d<dist){dist=d;best=c;}
+ });
+ return best;
+}
+
+function interact(){
+ if(!playing||currentPanel||!locked)return;
+ if(Date.now()-lastInteract<300)return;
+ lastInteract=Date.now();
+ const target=nearestTarget();
+ if(!target){toast('Nothing nearby to interact with');return;}
+
+ if(target.type==='computer'){
+  openComputer();
+ }else if(target.type==='register'){
+  openRegister();
+ }else if(target.type==='crate'){
+  if(carried){toast('Your hands are already full!');return;}
+  carried=target.object.userData.type;
+  scene.remove(target.object);
+  crates=crates.filter(c=>c!==target.object);
+  updateHUD();
+  toast('Picked up '+productInfo[carried].name+' crate');
+ }else if(target.type==='shelf'){
+  const shelf=target.object;
+  if(carried){
+   if(carried!==shelf.type){
+    toast('This crate contains '+productInfo[carried].name+'!');
+    return;
+   }
+   stock[carried]+=10;
+   updateShelfVisual(shelf);
+   toast('Restocked '+productInfo[carried].name+'! +10 units');
+   carried=null;
+   updateHUD();
+  }else{
+   toast(productInfo[shelf.type].name+': '+stock[shelf.type]+' units in stock');
   }
  }
- if(selectedType){
-  placeBuilding(getGroundPoint(e));
- }else{
-  selectedObject=null;
-  updateUI();
+}
+
+function openComputer(){
+ currentPanel='computer';
+ document.exitPointerLock();
+ document.getElementById('computer').style.display='flex';
+ document.getElementById('orders').textContent='Your orders will appear in the stockroom.';
+}
+function openRegister(){
+ currentPanel='register';
+ document.exitPointerLock();
+ document.getElementById('register').style.display='flex';
+ updateRegister();
+}
+function closePanels(){
+ document.getElementById('computer').style.display='none';
+ document.getElementById('register').style.display='none';
+ currentPanel=null;
+}
+window.closeComputer=closePanels;
+window.closeRegister=closePanels;
+
+function serveCustomer(){
+ const c=customers.find(x=>x.phase==='queue');
+ if(!c){
+  toast('No customer waiting at checkout');
+  return;
  }
-});
+ const shelfType=c.target.type;
+ const earned=productInfo[shelfType].sale;
+ cash+=earned;
+ totalSales+=1;
+ served++;
+ c.phase='leaving';
+ c.destination=new THREE.Vector3(3,0,15);
+ c.wait=0;
+ updateHUD();
+ updateRegister();
+ toast('Sale completed! +$'+earned);
+}
 
-// Zoom
-renderer.domElement.addEventListener('wheel',e=>{
- cameraRadius=THREE.MathUtils.clamp(cameraRadius+e.deltaY*.06,30,150);
-});
+function updateRegister(){
+ const waiting=customers.filter(c=>c.phase==='queue').length;
+ document.getElementById('registerList').innerHTML=
+  waiting
+  ?'<b>'+waiting+' customer(s) waiting.</b><br>Process the first customer to complete a sale.'
+  :'No customers waiting.<br>Keep the shelves stocked to attract shoppers.';
+}
 
-// Save/load
-document.getElementById('save').onclick=()=>{
- const data={
-  money,
-  buildings:placed.map(o=>({
-   type:o.userData.type,
-   x:o.position.x,
-   z:o.position.z,
-   rotation:o.rotation.y
-  }))
- };
- localStorage.setItem('buildverse_save',JSON.stringify(data));
- showToast('City saved in this browser!');
-};
-document.getElementById('load').onclick=()=>{
- const raw=localStorage.getItem('buildverse_save');
- if(!raw){showToast('No saved city found');return;}
- try{
-  const data=JSON.parse(raw);
-  placed.forEach(o=>scene.remove(o));
-  placed=[];
-  data.buildings.forEach(b=>{
-   const o=makeBuilding(b.type);
-   o.position.set(b.x,0,b.z);
-   o.rotation.y=b.rotation;
-   scene.add(o);
-   placed.push(o);
-  });
-  money=data.money;
-  selectedObject=null;
-  updateUI();
-  showToast('City loaded!');
- }catch(e){showToast('Save could not be loaded');}
-};
+// ---------- HUD ----------
+function updateHUD(){
+ document.getElementById('cash').textContent='$'+cash.toLocaleString();
+ document.getElementById('sales').textContent=totalSales;
+ document.getElementById('customers').textContent=served;
+ document.getElementById('carried').textContent=
+  carried?productInfo[carried].emoji+' '+productInfo[carried].name+' crate':'Empty';
+}
+let toastTimer;
+function toast(msg){
+ const el=document.getElementById('toast');
+ el.textContent=msg;
+ el.style.opacity=1;
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.style.opacity=0,2200);
+}
 
-window.closeModal=()=>document.getElementById('modal').style.display='none';
-
+// ---------- START ----------
 document.getElementById('start').onclick=()=>{
  playing=true;
  document.getElementById('startscreen').style.display='none';
- document.getElementById('ui').style.display='block';
- updateUI();
+ updateHUD();
+ renderer.domElement.requestPointerLock();
+ toast('Welcome! Go to the computer to order your first stock.');
 };
 
-// Camera movement
-let lastTime=performance.now();
+// ---------- GAME LOOP ----------
+let last=performance.now();
 function animate(now){
  requestAnimationFrame(animate);
- const dt=Math.min((now-lastTime)/1000,.05);
- lastTime=now;
+ const dt=Math.min((now-last)/1000,.04);
+ last=now;
 
- if(playing){
-  const movement=35*dt;
-  const forward=new THREE.Vector3(-Math.sin(cameraAngle),0,-Math.cos(cameraAngle));
-  const right=new THREE.Vector3(Math.cos(cameraAngle),0,-Math.sin(cameraAngle));
-  if(keys.w||keys.arrowup)cameraTarget.addScaledVector(forward,movement);
-  if(keys.s||keys.arrowdown)cameraTarget.addScaledVector(forward,-movement);
-  if(keys.a||keys.arrowleft)cameraTarget.addScaledVector(right,-movement);
-  if(keys.d||keys.arrowright)cameraTarget.addScaledVector(right,movement);
+ if(playing&&!currentPanel){
+  updatePlayer(dt);
 
-  cameraTarget.x=THREE.MathUtils.clamp(cameraTarget.x,-35,35);
-  cameraTarget.z=THREE.MathUtils.clamp(cameraTarget.z,-35,35);
-
-  camera.position.set(
-   cameraTarget.x+Math.sin(cameraAngle)*cameraRadius,
-   cameraHeight,
-   cameraTarget.z+Math.cos(cameraAngle)*cameraRadius
-  );
-  camera.lookAt(cameraTarget);
-
-  if(preview){
-   const point=new THREE.Vector3();
-   raycaster.setFromCamera(mouse,camera);
-   const hits=raycaster.intersectObject(ground);
-   if(hits.length){
-    point.copy(hits[0].point);
-    preview.position.set(snap(point.x),0,snap(point.z));
-    preview.rotation.y=rotation;
-    preview.visible=Math.abs(point.x)<45&&Math.abs(point.z)<45;
-   }else preview.visible=false;
+  customerSpawnTimer-=dt;
+  if(customerSpawnTimer<=0){
+   if(customers.length<customerLimit)createCustomer();
+   customerSpawnTimer=12+Math.random()*7;
   }
+
+  customers.slice().forEach(c=>moveCustomer(c,dt));
+
+  const target=locked?nearestTarget():null;
+  const prompt=document.getElementById('prompt');
+  if(target){
+   prompt.textContent=target.label;
+   prompt.style.display='block';
+  }else prompt.style.display='none';
+
+  // Keep the customer checkout queue near the register
+  customers.filter(c=>c.phase==='queue').forEach((c,i)=>{
+   c.destination.set(2.5+i*.9,0,-10);
+  });
  }
  renderer.render(scene,camera);
 }
@@ -637,6 +643,7 @@ addEventListener('resize',()=>{
  camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 });
+updateHUD();
 </script>
 </body>
 </html>
