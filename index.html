@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLIPLAB — Your Clipboard Space</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+ --bg:#0d0e14;--panel:#161821;--panel2:#1d202c;
+ --border:#2b2e3b;--purple:#a78bfa;--text:#f4f3fa;
+ --muted:#9295a6;--green:#73e0ae;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'DM Sans',Arial,sans-serif;
+ min-height:100vh;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+ height:75px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 5%;background:#11121a;
+}
+.logo{font-size:23px;font-weight:700;letter-spacing:2px}
+.logo span{color:var(--purple)}
+.header-right{color:var(--muted);font-size:13px}
+.layout{
+ max-width:1250px;margin:auto;padding:35px 25px;
+ display:grid;grid-template-columns:260px 1fr;gap:25px;
+}
+.sidebar,.main{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:17px;padding:22px;
+}
+.sidebar h3{margin-top:5px}
+.nav{
+ width:100%;padding:13px;text-align:left;
+ border:0;background:transparent;color:var(--muted);
+ border-radius:9px;margin:4px 0;
+}
+.nav.active,.nav:hover{background:#29243c;color:var(--purple)}
+.stats{
+ margin-top:30px;padding:15px;background:var(--panel2);
+ border-radius:12px;color:var(--muted);font-size:13px;
+}
+.stats strong{color:white;font-size:23px;display:block;margin-top:5px}
+.top{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;flex-wrap:wrap;
+}
+h1{font-size:27px;margin:0}
+.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
+.primary{
+ background:var(--purple);color:#171323;border:0;
+ padding:12px 18px;border-radius:9px;font-weight:700;
+}
+.search{
+ margin:25px 0 20px;width:100%;padding:14px 16px;
+ background:var(--panel2);border:1px solid var(--border);
+ border-radius:10px;color:white;outline:none;
+}
+.search:focus,.field:focus{border-color:var(--purple)}
+.snippets{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+ gap:15px;
+}
+.snippet{
+ background:var(--panel2);border:1px solid var(--border);
+ padding:17px;border-radius:13px;min-width:0;
+}
+.snippet:hover{border-color:#65518c}
+.snippet-title{font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.tag{color:var(--purple);font-size:11px;margin:12px 0}
+.preview{
+ color:var(--muted);font-size:13px;line-height:1.6;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ max-height:90px;overflow:hidden;
+}
+.actions{display:flex;gap:7px;margin-top:15px;flex-wrap:wrap}
+.action{
+ background:#303144;color:#eee;border:0;
+ border-radius:7px;padding:8px 10px;font-size:12px;
+}
+.action:hover{background:#51446f}
+.empty{
+ text-align:center;color:var(--muted);padding:75px 10px;
+ grid-column:1/-1;
+}
+.empty div{font-size:42px;margin-bottom:12px}
+.modal{
+ display:none;position:fixed;inset:0;background:#000b;
+ z-index:5;align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.dialog{
+ width:100%;max-width:520px;background:var(--panel);
+ border:1px solid var(--border);border-radius:17px;padding:25px;
+}
+.dialog h2{margin-top:0}
+.field{
+ display:block;width:100%;padding:12px;margin:9px 0 17px;
+ background:var(--panel2);border:1px solid var(--border);
+ border-radius:9px;color:white;outline:none;
+}
+textarea.field{resize:vertical;min-height:150px}
+.dialog-buttons{display:flex;gap:10px;justify-content:flex-end}
+.secondary{
+ padding:12px 16px;background:#303144;color:white;
+ border:0;border-radius:9px;
+}
+.toast{
+ position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+ background:var(--green);color:#10251c;padding:12px 20px;
+ border-radius:9px;font-weight:bold;display:none;z-index:10;
+}
+footer{text-align:center;padding:25px;color:#666;font-size:12px}
+@media(max-width:700px){
+ .layout{grid-template-columns:1fr;padding:15px}
+ .sidebar{display:flex;flex-wrap:wrap;gap:5px}
+ .sidebar h3,.stats{display:none}
+ .nav{width:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">CLIP<span>LAB</span> 📋</div>
+ <div class="header-right">YOUR PERSONAL SNIPPET SPACE</div>
+</header>
+
+<div class="layout">
+ <aside class="sidebar">
+  <h3>WORKSPACE</h3>
+  <button class="nav active" onclick="setFilter('all',this)">▦ All snippets</button>
+  <button class="nav" onclick="setFilter('pinned',this)">★ Pinned</button>
+  <button class="nav" onclick="setFilter('Code',this)">⌘ Code</button>
+  <button class="nav" onclick="setFilter('Text',this)">≡ Text</button>
+  <button class="nav" onclick="setFilter('Links',this)">↗ Links</button>
+
+  <div class="stats">
+   TOTAL SNIPPETS
+   <strong id="total">0</strong>
+  </div>
+  <div style="margin-top:20px">
+   <button class="nav" onclick="exportData()">↓ Export backup</button>
+   <button class="nav" onclick="document.getElementById('importFile').click()">↑ Import backup</button>
+   <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)">
+  </div>
+ </aside>
+
+ <main class="main">
+  <div class="top">
+   <div>
+    <h1 id="heading">All snippets</h1>
+    <div class="subtitle">Keep your useful things in one place.</div>
+   </div>
+   <button class="primary" onclick="openModal()">+ New snippet</button>
+  </div>
+
+  <input class="search" id="search" placeholder="🔍 Search your snippets..." oninput="render()">
+  <div class="snippets" id="snippets"></div>
+ </main>
+</div>
+
+<footer>CLIPLAB · YOUR DATA STAYS IN YOUR BROWSER</footer>
+
+<div class="modal" id="modal">
+ <div class="dialog">
+  <h2 id="modalTitle">New snippet</h2>
+  <label>Title</label>
+  <input class="field" id="title" placeholder="My awesome snippet">
+  <label>Content</label>
+  <textarea class="field" id="content" placeholder="Paste your text here..."></textarea>
+  <label>Category</label>
+  <select class="field" id="category">
+   <option>Text</option><option>Code</option><option>Links</option><option>Other</option>
+  </select>
+  <div class="dialog-buttons">
+   <button class="secondary" onclick="closeModal()">Cancel</button>
+   <button class="primary" onclick="saveSnippet()">Save snippet</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="cliplab_snippets_v1";
+let snippets=[];
+let filter="all";
+let editing=null;
+
+function load(){
+ try{
+  const data=JSON.parse(localStorage.getItem(KEY)||"[]");
+  if(Array.isArray(data)){
+   snippets=data.filter(s=>
+    s && typeof s.id==="string" &&
+    typeof s.title==="string" &&
+    typeof s.content==="string" &&
+    typeof s.category==="string" &&
+    typeof s.pinned==="boolean"
+   );
+  }
+ }catch(e){snippets=[]}
+}
+function persist(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(snippets));
+ }catch(e){notify("Could not save. Browser storage may be full.");}
+}
+function notify(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;t.style.display="block";
+ setTimeout(()=>t.style.display="none",2000);
+}
+function setFilter(value,button){
+ filter=value;
+ document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ const names={all:"All snippets",pinned:"Pinned snippets",Code:"Code snippets",Text:"Text snippets",Links:"Links"};
+ document.getElementById("heading").textContent=names[value];
+ render();
+}
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ let list=snippets.filter(s=>{
+  const matchesFilter=filter==="all"||
+   (filter==="pinned"?s.pinned:s.category===filter);
+  return matchesFilter&&(s.title+" "+s.content+" "+s.category).toLowerCase().includes(query);
+ });
+ document.getElementById("total").textContent=snippets.length;
+ const container=document.getElementById("snippets");
+ if(!list.length){
+  container.innerHTML='<div class="empty"><div>📋</div><b>No snippets found</b><p>Create your first snippet to get started.</p></div>';
+  return;
+ }
+ container.innerHTML=list.map(s=>`
+  <article class="snippet">
+   <div class="snippet-title">
+    <span>${escapeHTML(s.title)}</span>
+    <span>${s.pinned?"★":""}</span>
+   </div>
+   <div class="tag">${escapeHTML(s.category.toUpperCase())}</div>
+   <div class="preview">${escapeHTML(s.content)}</div>
+   <div class="actions">
+    <button class="action" onclick="copySnippet('${s.id}')">📋 Copy</button>
+    <button class="action" onclick="editSnippet('${s.id}')">✎ Edit</button>
+    <button class="action" onclick="togglePin('${s.id}')">${s.pinned?"★ Unpin":"☆ Pin"}</button>
+    <button class="action" onclick="deleteSnippet('${s.id}')">✕</button>
+   </div>
+  </article>
+ `).join("");
+}
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function openModal(id=null){
+ editing=id;
+ const s=snippets.find(x=>x.id===id);
+ document.getElementById("modalTitle").textContent=s?"Edit snippet":"New snippet";
+ document.getElementById("title").value=s?s.title:"";
+ document.getElementById("content").value=s?s.content:"";
+ document.getElementById("category").value=s?s.category:"Text";
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function saveSnippet(){
+ const title=document.getElementById("title").value.trim();
+ const content=document.getElementById("content").value;
+ const category=document.getElementById("category").value;
+ if(!title||!content.trim()){notify("Please add a title and content.");return}
+ if(editing){
+  const s=snippets.find(x=>x.id===editing);
+  if(s)Object.assign(s,{title,content,category});
+ }else{
+  snippets.unshift({id:crypto.randomUUID(),title,content,category,pinned:false});
+ }
+ persist();closeModal();render();notify("Snippet saved!");
+}
+async function copySnippet(id){
+ const s=snippets.find(x=>x.id===id);
+ if(!s)return;
+ try{
+  await navigator.clipboard.writeText(s.content);
+  notify("Copied to clipboard!");
+ }catch(e){notify("Clipboard access unavailable.")}
+}
+function editSnippet(id){openModal(id)}
+function togglePin(id){
+ const s=snippets.find(x=>x.id===id);
+ if(s){s.pinned=!s.pinned;persist();render();notify(s.pinned?"Pinned!":"Unpinned!")}
+}
+function deleteSnippet(id){
+ if(!confirm("Delete this snippet?"))return;
+ snippets=snippets.filter(s=>s.id!==id);
+ persist();render();notify("Snippet deleted.");
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(snippets,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="cliplab-backup.json";a.click();
+ URL.revokeObjectURL(url);
+ notify("Backup exported!");
+}
+function importData(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data)||!data.every(s=>
+    s&&typeof s.title==="string"&&typeof s.content==="string"&&
+    typeof s.category==="string"&&typeof s.pinned==="boolean"
+   ))throw Error();
+   const imported=data.map(s=>({
+    id:crypto.randomUUID(),title:s.title,content:s.content,
+    category:["Text","Code","Links","Other"].includes(s.category)?s.category:"Other",
+    pinned:s.pinned
+   }));
+   snippets=[...imported,...snippets];
+   persist();render();notify("Backup imported!");
+  }catch(e){notify("Invalid backup file.")}
+  event.target.value="";
+ };
+ reader.readAsText(file);
+}
+load();render();
+</script>
+</body>
+</html>
