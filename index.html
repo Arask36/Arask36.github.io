@@ -1,181 +1,386 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CONVERTLY — File Converter</title>
+<title>CALCULUS™ — Precision Redefined</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root{
+ --gold:#c9a45c;
+ --gold2:#f0d69b;
+ --bg:#090909;
+ --panel:#121212;
+ --border:#29251d;
+ --muted:#77736b;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#0b0c12;color:#f5f5fa;font-family:Arial,sans-serif}
-header{height:76px;border-bottom:1px solid #252631;display:flex;align-items:center;justify-content:space-between;padding:0 8%;background:#101119}
-.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#9875ff}
-.tag{color:#aaa;font-size:13px}
-main{max-width:850px;margin:65px auto;padding:20px}
-h1{text-align:center;font-size:42px;margin-bottom:12px}
-.sub{text-align:center;color:#9697a8;margin-bottom:38px}
-.panel{background:#151620;border:1px solid #292a38;border-radius:20px;padding:30px}
-.drop{border:2px dashed #49405f;border-radius:15px;padding:48px 15px;text-align:center;background:#191925;cursor:pointer;transition:.2s}
-.drop:hover,.drop.over{border-color:#a487ff;background:#211d32}
-.upload-icon{font-size:42px}
-.drop h3{margin:15px 0 8px}
-.drop p{color:#999;font-size:13px}
-button,select{background:#262334;color:white;border:1px solid #49405f;border-radius:9px;padding:12px 17px;cursor:pointer}
-button:hover{background:#443568}
-.primary{background:#805cf4;border:0;font-weight:bold}
-.primary:hover{background:#956fff}
-#fileInput{display:none}
-.file{display:none;margin-top:20px;padding:15px;background:#20212d;border-radius:12px;align-items:center;justify-content:space-between;gap:12px}
-.file-info{overflow:hidden}
-#fileName{font-weight:bold;overflow-wrap:anywhere}
-#fileSize{color:#999;font-size:12px;margin-top:5px}
-.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
-.controls label{color:#aaa;font-size:13px}
-#format{flex:1;min-width:120px}
-#convert{width:100%;margin-top:20px;padding:15px;font-size:15px}
-#status{text-align:center;color:#aaa;margin-top:16px;font-size:13px;min-height:18px}
-.note{text-align:center;color:#777;font-size:12px;margin-top:28px;line-height:1.6}
-footer{text-align:center;color:#555;padding:30px;font-size:12px}
-@media(max-width:600px){main{margin:35px auto;padding:14px}h1{font-size:32px}.panel{padding:18px}.tag{display:none}}
+body{
+ margin:0;background:var(--bg);color:#f5f1e8;
+ font-family:'DM Sans',Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ height:76px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 7%;background:#0d0d0d;
+}
+.logo{font-size:23px;font-weight:700;letter-spacing:3px}
+.logo span{color:var(--gold)}
+.header-tag{color:var(--muted);font-size:10px;letter-spacing:2px}
+main{max-width:1100px;margin:55px auto;padding:20px}
+.hero{text-align:center;margin-bottom:38px}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px}
+h1{
+ font-family:'Playfair Display',serif;font-size:43px;
+ font-weight:600;margin:12px 0;
+}
+.subtitle{color:var(--muted);font-size:13px}
+.layout{
+ display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);
+ gap:22px;align-items:start;
+}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:17px;padding:22px;
+ box-shadow:0 20px 70px #0008;
+}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.section-title{font-size:12px;letter-spacing:2px;color:var(--gold)}
+.mode{
+ background:#211d15;border:1px solid #554323;
+ color:var(--gold2);padding:9px 13px;border-radius:8px;
+ font-size:11px;cursor:pointer;
+}
+.display{
+ background:#090909;border:1px solid #29251d;
+ border-radius:12px;padding:22px 18px;margin-bottom:17px;
+ text-align:right;min-height:110px;
+ display:flex;flex-direction:column;justify-content:center;
+}
+#expression{color:var(--muted);font-size:13px;min-height:20px;overflow-wrap:anywhere}
+#result{font-size:36px;font-weight:500;overflow-wrap:anywhere;margin-top:8px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.key{
+ height:57px;border:1px solid #302c23;border-radius:10px;
+ background:#1b1a17;color:#eee8dc;font-size:17px;
+ cursor:pointer;transition:.15s;
+}
+.key:hover{background:#30291d;border-color:var(--gold)}
+.key:active{transform:scale(.96)}
+.key.operator{color:var(--gold2);background:#211e18}
+.key.special{color:#d8b4a1;background:#241c19}
+.key.equals{
+ background:linear-gradient(135deg,#a77e38,#e0bd79);
+ color:#100d08;border:0;font-weight:700;
+}
+.key.equals:hover{filter:brightness(1.12)}
+.science{
+ display:none;grid-template-columns:repeat(4,1fr);
+ gap:8px;margin-bottom:10px;
+}
+.science.show{display:grid}
+.science .key{height:43px;font-size:12px}
+.history-list{max-height:300px;overflow-y:auto}
+.history-item{
+ padding:12px 0;border-bottom:1px solid #29251d;
+ display:flex;justify-content:space-between;gap:12px;
+ font-size:12px;cursor:pointer;
+}
+.history-item:hover{color:var(--gold2)}
+.history-expression{color:var(--muted);overflow-wrap:anywhere}
+.history-result{color:var(--gold2);font-weight:600}
+.empty{color:var(--muted);font-size:12px;padding:15px 0}
+.clear{
+ border:0;background:transparent;color:var(--muted);
+ font-size:11px;cursor:pointer;
+}
+.clear:hover{color:var(--gold)}
+footer{text-align:center;color:#57534b;font-size:10px;letter-spacing:2px;padding:35px}
+@media(max-width:720px){
+ main{margin:30px auto;padding:13px}
+ .layout{grid-template-columns:1fr}
+ h1{font-size:34px}
+ header{padding:0 5%}
+ .header-tag{font-size:8px}
+ .key{height:53px}
+}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">CONVERT<span>LY.</span></div>
- <div class="tag">SIMPLE FILE CONVERSION</div>
+ <div class="logo">CALCULUS<span>™</span></div>
+ <div class="header-tag">PRECISION REDEFINED</div>
 </header>
 
 <main>
- <h1>Convert your files.</h1>
- <p class="sub">Fast, simple and free. Your files stay on your device.</p>
-
- <div class="panel">
-  <div class="drop" id="drop">
-   <div class="upload-icon">📁</div>
-   <h3>Drop your file here</h3>
-   <p>or click below to browse your device</p>
-   <button class="primary" id="browse">Choose a file</button>
-   <input type="file" id="fileInput">
-  </div>
-
-  <div class="file" id="fileBox">
-   <div class="file-info">
-    <div id="fileName"></div>
-    <div id="fileSize"></div>
-   </div>
-   <button id="remove">✕</button>
-  </div>
-
-  <div class="controls">
-   <label for="format">Convert to:</label>
-   <select id="format">
-    <option value="png">PNG</option>
-    <option value="jpg">JPG</option>
-    <option value="webp">WebP</option>
-    <option value="json">JSON</option>
-    <option value="csv">CSV</option>
-    <option value="html">HTML</option>
-    <option value="txt">TXT</option>
-   </select>
-  </div>
-
-  <button class="primary" id="convert">Convert file →</button>
-  <div id="status">Choose a file to get started.</div>
+ <div class="hero">
+  <div class="eyebrow">THE ART OF CALCULATION</div>
+  <h1>Calculate with precision.</h1>
+  <p class="subtitle">A refined calculation experience.</p>
  </div>
 
- <p class="note">CONVERTLY processes supported files in your browser.<br>Files are not uploaded to a server.</p>
+ <div class="layout">
+  <section class="card">
+   <div class="topline">
+    <div class="section-title">CALCULATOR</div>
+    <button class="mode" id="scienceToggle">SCIENTIFIC MODE +</button>
+   </div>
+
+   <div class="display">
+    <div id="expression"></div>
+    <div id="result">0</div>
+   </div>
+
+   <div class="science" id="science">
+    <button class="key" data-fn="sin">sin</button>
+    <button class="key" data-fn="cos">cos</button>
+    <button class="key" data-fn="tan">tan</button>
+    <button class="key" data-fn="sqrt">√</button>
+    <button class="key" data-fn="log">log</button>
+    <button class="key" data-fn="ln">ln</button>
+    <button class="key" data-fn="square">x²</button>
+    <button class="key" data-fn="pi">π</button>
+    <button class="key" data-fn="fact">x!</button>
+    <button class="key" data-fn="inv">1/x</button>
+    <button class="key" data-fn="abs">|x|</button>
+    <button class="key" data-fn="e">e</button>
+   </div>
+
+   <div class="keys">
+    <button class="key special" data-action="clear">AC</button>
+    <button class="key special" data-action="delete">DEL</button>
+    <button class="key operator" data-value="(">(</button>
+    <button class="key operator" data-value=")">)</button>
+
+    <button class="key" data-value="7">7</button>
+    <button class="key" data-value="8">8</button>
+    <button class="key" data-value="9">9</button>
+    <button class="key operator" data-value="/">÷</button>
+
+    <button class="key" data-value="4">4</button>
+    <button class="key" data-value="5">5</button>
+    <button class="key" data-value="6">6</button>
+    <button class="key operator" data-value="*">×</button>
+
+    <button class="key" data-value="1">1</button>
+    <button class="key" data-value="2">2</button>
+    <button class="key" data-value="3">3</button>
+    <button class="key operator" data-value="-">−</button>
+
+    <button class="key" data-value="0">0</button>
+    <button class="key" data-value=".">.</button>
+    <button class="key equals" data-action="equals">=</button>
+    <button class="key operator" data-value="+">+</button>
+
+    <button class="key operator" data-value="%">%</button>
+    <button class="key operator" data-value="^">xʸ</button>
+    <button class="key operator" data-value="π">π</button>
+    <button class="key operator" data-value="e">e</button>
+   </div>
+  </section>
+
+  <aside class="card">
+   <div class="topline">
+    <div class="section-title">HISTORY</div>
+    <button class="clear" id="clearHistory">CLEAR ALL</button>
+   </div>
+   <div id="history" class="history-list">
+    <div class="empty">Your calculations will appear here.</div>
+   </div>
+  </aside>
+ </div>
 </main>
 
-<footer>© 2026 CONVERTLY. Made for simplicity.</footer>
+<footer>CALCULUS™ · EST. 2026 · PRECISION IN EVERY DETAIL</footer>
 
 <script>
-const input=document.getElementById("fileInput");
-const drop=document.getElementById("drop");
-const fileBox=document.getElementById("fileBox");
-const status=document.getElementById("status");
-let selectedFile=null;
+const result=document.getElementById("result");
+const expression=document.getElementById("expression");
+const science=document.getElementById("science");
+const historyBox=document.getElementById("history");
+let current="";
+let history=[];
 
-document.getElementById("browse").onclick=()=>input.click();
-drop.onclick=e=>{if(e.target.id!=="browse")input.click()};
-input.onchange=()=>loadFile(input.files[0]);
-
-function loadFile(file){
- if(!file)return;
- selectedFile=file;
- document.getElementById("fileName").textContent=file.name;
- document.getElementById("fileSize").textContent=(file.size/1024).toFixed(1)+" KB";
- fileBox.style.display="flex";
- status.textContent="Ready to convert.";
+function show(){
+ result.textContent=current||"0";
 }
-document.getElementById("remove").onclick=()=>{
- selectedFile=null;input.value="";fileBox.style.display="none";
- status.textContent="Choose a file to get started.";
-};
-drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};
-drop.ondragleave=()=>drop.classList.remove("over");
-drop.ondrop=e=>{
- e.preventDefault();drop.classList.remove("over");
- loadFile(e.dataTransfer.files[0]);
-};
-
-function download(blob,name){
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download=name;a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+function add(value){
+ if(current==="Error")current="";
+ current+=value;
+ show();
+}
+function clear(){
+ current="";
+ expression.textContent="";
+ show();
+}
+function del(){
+ current=current.slice(0,-1);
+ show();
 }
 
-document.getElementById("convert").onclick=async()=>{
- if(!selectedFile){status.textContent="Please choose a file first.";return}
- const target=document.getElementById("format").value;
- const original=selectedFile.name.split(".").pop().toLowerCase();
- const base=selectedFile.name.replace(/\.[^.]+$/,"");
- status.textContent="Converting...";
+// Safe arithmetic parser: no eval() or Function().
+function calculate(source){
+ const s=source.replace(/π/g,"pi").replace(/×/g,"*").replace(/÷/g,"/");
+ let pos=0;
+ function spaces(){while(s[pos]===" ")pos++}
+ function eat(c){spaces();if(s[pos]===c){pos++;return true}return false}
+ function number(){
+  spaces();
+  if(eat("+"))return number();
+  if(eat("-"))return -number();
+  if(eat("(")){
+   const v=addSub();
+   if(!eat(")"))throw Error("Missing )");
+   return v;
+  }
+  const match=s.slice(pos).match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
+  if(match){pos+=match[0].length;return Number(match[0])}
+  const name=s.slice(pos).match(/^(pi|e)\b/i);
+  if(name){pos+=name[0].length;return name[0].toLowerCase()==="pi"?Math.PI:Math.E}
+  throw Error("Invalid expression");
+ }
+ function power(){
+  let a=number();
+  if(eat("^"))a=Math.pow(a,power());
+  return a;
+ }
+ function mul(){
+  let a=power();
+  while(true){
+   if(eat("*"))a*=power();
+   else if(eat("/"))a/=power();
+   else if(eat("%"))a%=power();
+   else break;
+  }
+  return a;
+ }
+ function addSub(){
+  let a=mul();
+  while(true){
+   if(eat("+"))a+=mul();
+   else if(eat("-"))a-=mul();
+   else break;
+  }
+  return a;
+ }
+ const answer=addSub();spaces();
+ if(pos!==s.length||!Number.isFinite(answer))throw Error("Invalid calculation");
+ return answer;
+}
+
+function format(n){
+ return Number(n.toPrecision(12)).toString();
+}
+
+function saveHistory(expr,answer){
+ history.unshift({expr,answer});
+ history=history.slice(0,30);
+ renderHistory();
+}
+function renderHistory(){
+ historyBox.innerHTML="";
+ if(!history.length){
+  historyBox.innerHTML='<div class="empty">Your calculations will appear here.</div>';
+  return;
+ }
+ history.forEach(item=>{
+  const row=document.createElement("div");
+  row.className="history-item";
+  const left=document.createElement("span");
+  left.className="history-expression";
+  left.textContent=item.expr;
+  const right=document.createElement("span");
+  right.className="history-result";
+  right.textContent=item.answer;
+  row.append(left,right);
+  row.onclick=()=>{current=item.answer;show()};
+  historyBox.append(row);
+ });
+}
+
+function equals(){
+ if(!current)return;
  try{
-  let blob;
+  const expr=current;
+  const answer=format(calculate(current));
+  expression.textContent=expr+" =";
+  current=answer;
+  show();
+  saveHistory(expr,answer);
+ }catch(e){
+  result.textContent="Error";
+  current="Error";
+ }
+}
 
-  if(["png","jpg","webp"].includes(target)){
-   if(!selectedFile.type.startsWith("image/"))throw Error("Choose an image file for this format.");
-   const bitmap=await createImageBitmap(selectedFile);
-   const canvas=document.createElement("canvas");
-   canvas.width=bitmap.width;canvas.height=bitmap.height;
-   const ctx=canvas.getContext("2d");
-   if(target==="jpg"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height)}
-   ctx.drawImage(bitmap,0,0);
-   blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/"+(target==="jpg"?"jpeg":target),0.92));
-   if(!blob)throw Error("Image conversion failed.");
-  }
-  else if(target==="json"&&original==="csv"){
-   const text=await selectedFile.text();
-   const rows=text.trim().split(/\r?\n/).map(line=>line.split(","));
-   const headers=rows.shift();
-   const data=rows.map(row=>Object.fromEntries(headers.map((h,i)=>[h,row[i]||""])));
-   blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  }
-  else if(target==="csv"&&original==="json"){
-   const data=JSON.parse(await selectedFile.text());
-   if(!Array.isArray(data)||!data.length)throw Error("JSON must contain a non-empty array of objects.");
-   const headers=[...new Set(data.flatMap(Object.keys))];
-   const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
-   const csv=[headers.map(quote).join(","),...data.map(row=>headers.map(h=>quote(row[h])).join(","))].join("\r\n");
-   blob=new Blob([csv],{type:"text/csv"});
-  }
-  else if(target==="txt"&&original==="html"){
-   const doc=new DOMParser().parseFromString(await selectedFile.text(),"text/html");
-   blob=new Blob([doc.body.innerText],{type:"text/plain"});
-  }
-  else if(target==="html"&&original==="txt"){
-   const escaped=(await selectedFile.text()).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-   blob=new Blob(["<!DOCTYPE html><html><body><pre>"+escaped+"</pre></body></html>"],{type:"text/html"});
-  }
-  else throw Error("This conversion isn't supported yet. Try PNG/JPG/WebP, CSV/JSON or TXT/HTML.");
+function factorial(n){
+ if(!Number.isInteger(n)||n<0||n>170)throw Error("Factorial range: 0–170");
+ let v=1;for(let i=2;i<=n;i++)v*=i;return v;
+}
 
-  download(blob,base+"."+target);
-  status.textContent="Conversion complete! Your download should start now.";
- }catch(err){status.textContent=err.message||"Something went wrong."}
+function applyFunction(fn){
+ try{
+  let x=current?calculate(current):0;
+  let v;
+  switch(fn){
+   case "sin":v=Math.sin(x*Math.PI/180);break;
+   case "cos":v=Math.cos(x*Math.PI/180);break;
+   case "tan":v=Math.tan(x*Math.PI/180);break;
+   case "sqrt":v=Math.sqrt(x);break;
+   case "log":v=Math.log10(x);break;
+   case "ln":v=Math.log(x);break;
+   case "square":v=x*x;break;
+   case "pi":v=Math.PI;break;
+   case "e":v=Math.E;break;
+   case "fact":v=factorial(x);break;
+   case "inv":v=1/x;break;
+   case "abs":v=Math.abs(x);break;
+  }
+  if(!Number.isFinite(v))throw Error();
+  const old=current||"0";
+  current=format(v);
+  expression.textContent=fn+"("+old+")";
+  show();
+  saveHistory(fn+"("+old+")",current);
+ }catch(e){current="Error";show()}
+}
+
+document.querySelectorAll("[data-value]").forEach(b=>{
+ b.onclick=()=>add(b.dataset.value);
+});
+document.querySelectorAll("[data-action]").forEach(b=>{
+ b.onclick=()=>{
+  if(b.dataset.action==="clear")clear();
+  if(b.dataset.action==="delete")del();
+  if(b.dataset.action==="equals")equals();
+ };
+});
+document.querySelectorAll("[data-fn]").forEach(b=>{
+ b.onclick=()=>applyFunction(b.dataset.fn);
+});
+
+document.getElementById("scienceToggle").onclick=()=>{
+ science.classList.toggle("show");
+ const open=science.classList.contains("show");
+ document.getElementById("scienceToggle").textContent=
+ open?"SCIENTIFIC MODE −":"SCIENTIFIC MODE +";
 };
+
+document.getElementById("clearHistory").onclick=()=>{
+ history=[];renderHistory();
+};
+
+document.addEventListener("keydown",e=>{
+ if(/^[0-9.]$/.test(e.key))add(e.key);
+ else if(["+","-","*","/","(",")","%","^"].includes(e.key))add(e.key);
+ else if(e.key==="Enter"||e.key==="="){e.preventDefault();equals()}
+ else if(e.key==="Backspace")del();
+ else if(e.key==="Escape")clear();
+});
 </script>
 </body>
 </html>
