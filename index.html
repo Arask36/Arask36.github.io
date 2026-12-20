@@ -1,365 +1,341 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS™ — Command Center</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>VERTIGO™ — Parkour Experience</title>
 <style>
-:root{
- --bg:#090a0d;--panel:#111319;--panel2:#171a22;
- --gold:#d8b878;--gold2:#f0d7a2;--text:#f2f0eb;
- --muted:#858895;--border:rgba(255,255,255,.075);
- --green:#78c9a0;--red:#e47f7f;
-}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#0d0f14;border-right:1px solid var(--border);padding:27px 17px;display:flex;flex-direction:column;flex-shrink:0}
-.brand{font-family:Outfit,sans-serif;font-size:26px;font-weight:800;letter-spacing:3px;padding:0 12px}
-.brand span{color:var(--gold)}
-.brand-sub{font-size:9px;color:var(--muted);letter-spacing:3px;margin:5px 12px 38px}
-.nav-label{font-size:10px;color:#686d79;letter-spacing:2px;margin:0 12px 12px}
-.nav{display:flex;align-items:center;gap:13px;width:100%;padding:12px 13px;border:0;border-radius:10px;background:transparent;color:#a6a8b1;text-align:left;margin-bottom:5px;font-size:13px;transition:.2s}
-.nav:hover,.nav.active{background:rgba(216,184,120,.1);color:var(--gold2)}
-.nav.active{box-shadow:inset 2px 0 var(--gold)}
-.nav-icon{width:18px;text-align:center;font-size:16px}
-.sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding:20px 10px 0}
-.profile{display:flex;align-items:center;gap:11px}
-.avatar{width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,#d8b878,#71532d);display:grid;place-items:center;color:#15110a;font-weight:800}
-.profile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.main{flex:1;min-width:0;padding:30px 38px 55px;max-width:1600px;margin:auto}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px;gap:20px}
-.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
-.top-title{font-family:Outfit,sans-serif;font-size:25px;margin-top:5px}
-.top-right{display:flex;align-items:center;gap:15px}
-.status{font-size:11px;color:var(--green);display:flex;align-items:center;gap:7px}
-.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
-.clock-small{font-size:12px;color:var(--muted)}
-.hero{background:linear-gradient(115deg,#1d1b18,#151820 58%,#11141c);border:1px solid rgba(216,184,120,.2);border-radius:18px;padding:30px 34px;position:relative;overflow:hidden;margin-bottom:25px}
-.hero:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;right:5%;top:-150px;background:rgba(216,184,120,.12);filter:blur(55px)}
-.hero-content{position:relative;z-index:1}
-.hero h1{font:600 clamp(25px,4vw,37px) Outfit;margin:10px 0}
-.hero p{color:#aaa9a5;font-size:13px;margin:0}
-.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-top:28px}
-.big-clock{font:500 clamp(30px,5vw,47px) Outfit;letter-spacing:2px;color:var(--gold2)}
-.date{font-size:12px;color:var(--muted);margin-top:4px}
-.hero-tag{border:1px solid rgba(216,184,120,.3);border-radius:8px;padding:9px 13px;color:var(--gold);font-size:10px;letter-spacing:1px}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:21px;min-width:0;transition:border-color .2s}
-.card:hover{border-color:rgba(216,184,120,.25)}
-.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
-.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
-.card-title{font:600 14px Outfit}
-.card-icon{color:var(--gold);font-size:17px}
-.metric{font:600 31px Outfit;margin:4px 0}
-.metric-sub{font-size:11px;color:var(--muted)}
-.gold{color:var(--gold)}
-.muted{color:var(--muted)}
-.progress{height:5px;background:#252833;border-radius:10px;overflow:hidden;margin-top:14px}
-.progress div{height:100%;background:linear-gradient(90deg,#98723e,#efd29b);border-radius:10px}
-.task-input{display:flex;gap:8px;margin-bottom:15px}
-.field{background:#0d0f14;border:1px solid var(--border);border-radius:9px;color:var(--text);padding:11px 12px;outline:none;width:100%;font-size:12px}
-.field:focus{border-color:rgba(216,184,120,.5)}
-.btn{background:var(--gold);color:#17130d;border:0;border-radius:9px;padding:10px 15px;font-weight:700;font-size:12px;white-space:nowrap;transition:.2s}
-.btn:hover{background:var(--gold2);transform:translateY(-1px)}
-.btn-secondary{background:#20232c;color:#ddd;border:1px solid var(--border)}
-.btn-secondary:hover{background:#292d38}
-.task-list{display:flex;flex-direction:column;gap:9px;max-height:230px;overflow:auto}
-.task{display:flex;align-items:center;gap:10px;padding:10px;background:#151820;border-radius:9px;font-size:12px}
-.task input{accent-color:var(--gold)}
-.task.done span{text-decoration:line-through;color:#777}
-.task span{flex:1;overflow-wrap:anywhere}
-.delete{border:0;background:none;color:#777;font-size:16px}
-.delete:hover{color:var(--red)}
-.note-area{width:100%;min-height:160px;resize:vertical;line-height:1.6}
-.save-status{font-size:10px;color:var(--green);margin-top:8px}
-.tool-display{font:500 32px Outfit;text-align:center;margin:20px 0;color:var(--gold2);letter-spacing:2px}
-.tool-buttons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.calc-display{width:100%;text-align:right;font:500 27px Outfit;background:#0c0e13;color:var(--gold2);border:1px solid var(--border);padding:17px;border-radius:10px;margin-bottom:12px}
-.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.calc-grid button{padding:13px 5px;background:#20232c;color:white;border:0;border-radius:8px;font-size:14px}
-.calc-grid button:hover{background:#343845}
-.calc-grid .operator{color:var(--gold)}
-.calc-grid .equals{background:var(--gold);color:#111}
-.section{display:none;animation:fade .3s ease}
-.section.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.section-heading{font:600 27px Outfit;margin:0 0 7px}
-.section-description{font-size:12px;color:var(--muted);margin-bottom:25px}
-.empty{font-size:12px;color:#747987;text-align:center;padding:20px}
-.footer{font-size:10px;color:#555b68;text-align:center;margin-top:30px;letter-spacing:1px}
-@media(max-width:1000px){.span-3{grid-column:span 6}.span-4{grid-column:span 6}.span-5{grid-column:span 6}.span-7,.span-8{grid-column:span 12}}
-@media(max-width:700px){
- .sidebar{width:65px;padding:20px 8px}.brand{font-size:0;padding:0 10px}.brand:after{content:"N";font-size:24px;color:var(--gold)}
- .brand-sub,.nav-label,.nav span:not(.nav-icon),.profile>div:not(.avatar){display:none}
- .nav{justify-content:center;padding:13px 5px}.nav-icon{font-size:19px}
- .sidebar-bottom{padding:15px 3px}.avatar{width:35px;height:35px}
- .main{padding:20px 15px}.topbar{margin-bottom:24px}.top-right .status{display:none}
- .hero{padding:24px 20px}.hero-bottom{align-items:start;flex-direction:column}
- .span-3,.span-4,.span-5,.span-6{grid-column:span 12}
-}
+body{margin:0;overflow:hidden;background:#050914;color:white;font-family:'DM Sans',sans-serif}
+canvas{display:block}
+#overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#101d36dd,#050914f5)}
+.menu{width:min(480px,90vw);text-align:center;padding:35px}
+.logo{font:800 clamp(45px,10vw,76px) Orbitron;letter-spacing:8px;color:#d9faff;text-shadow:0 0 35px #00d9ff}
+.tag{color:#56dfff;font-size:10px;letter-spacing:5px;margin:12px 0 30px}
+.desc{color:#9eafc7;font-size:13px;line-height:1.8}
+.start{margin-top:30px;padding:16px 35px;background:#39d9ef;color:#06111b;border:0;border-radius:5px;font:700 12px Orbitron;letter-spacing:3px;cursor:pointer;box-shadow:0 0 30px #00c8ff55;transition:.2s}
+.start:hover{background:#a3f7ff;transform:translateY(-3px)}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:27px;color:#8296b4;font-size:10px}
+.controls span{border:1px solid #263c58;padding:8px 11px;border-radius:4px}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2;display:none}
+.brand{position:absolute;top:24px;left:28px;font:700 16px Orbitron;letter-spacing:4px}
+.brand span{color:#40dff5}
+.stats{position:absolute;top:25px;right:28px;text-align:right;font-size:11px;color:#8da6c3;letter-spacing:2px}
+.stats strong{display:block;color:white;font:600 23px Orbitron;margin-top:5px}
+.center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:20px;color:#fff;text-shadow:0 0 10px #00d9ff}
+.crosshair:before,.crosshair:after{content:"";position:absolute;background:#d9faff;box-shadow:0 0 8px #00d9ff}
+.crosshair:before{width:13px;height:2px;left:-6px;top:-1px}
+.crosshair:after{height:13px;width:2px;top:-6px;left:-1px}
+.bottom{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);text-align:center;color:#8fa4bf;font-size:10px;letter-spacing:2px}
+#message{position:absolute;top:25%;left:50%;transform:translateX(-50%);font:600 15px Orbitron;letter-spacing:3px;color:#69f3ff;text-shadow:0 0 20px #00d9ff;opacity:0;transition:.3s}
+#finish{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:7;background:#050914eF}
+.finishbox{text-align:center;padding:40px}
+.finishbox h1{font:700 42px Orbitron;color:#6af2ff}
+.finishbox p{color:#a5b6cd}
+#pause{position:fixed;inset:0;z-index:6;background:#050914cc;display:none;align-items:center;justify-content:center;text-align:center}
+#pause h2{font:700 35px Orbitron;letter-spacing:5px}
+#mobile{display:none;position:fixed;bottom:18px;left:18px;right:18px;z-index:4;justify-content:space-between;pointer-events:none}
+.pad{display:grid;grid-template-columns:repeat(3,43px);gap:4px;pointer-events:auto}
+.pad button,.jump{background:#10233cbb;border:1px solid #3b94b5;color:white;border-radius:8px;width:43px;height:43px;font-weight:bold}
+.jump{width:65px;height:65px;pointer-events:auto;align-self:end}
+@media(pointer:coarse){#mobile{display:flex}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
- <div class="brand">NE<span>X</span>US</div>
- <div class="brand-sub">PERSONAL COMMAND CENTER</div>
- <div class="nav-label">WORKSPACE</div>
- <button class="nav active" data-page="dashboard"><span class="nav-icon">◈</span><span>Overview</span></button>
- <button class="nav" data-page="tasks"><span class="nav-icon">☑</span><span>Tasks</span></button>
- <button class="nav" data-page="notes"><span class="nav-icon">▤</span><span>Notes</span></button>
- <div class="nav-label" style="margin-top:27px">UTILITIES</div>
- <button class="nav" data-page="tools"><span class="nav-icon">⌘</span><span>Quick Tools</span></button>
- <button class="nav" data-page="focus"><span class="nav-icon">◷</span><span>Focus Studio</span></button>
- <div class="sidebar-bottom">
-  <div class="profile"><div class="avatar">N</div><div><strong style="font-size:12px">NEXUS USER</strong><small>Personal workspace</small></div></div>
+
+<div id="overlay">
+ <div class="menu">
+  <div class="logo">VERTIGO</div>
+  <div class="tag">THE SKY IS YOUR PLAYGROUND</div>
+  <p class="desc">One wrong step and it's a long way down.<br>Navigate the platforms. Reach the summit.<br>Beat the clock.</p>
+  <button class="start" id="start">ENTER THE COURSE →</button>
+  <div class="controls">
+   <span>WASD MOVE</span><span>SPACE JUMP</span><span>SHIFT SPRINT</span><span>MOUSE LOOK</span>
+  </div>
  </div>
-</aside>
-<main class="main">
- <header class="topbar">
-  <div><div class="eyebrow">NEXUS / <span id="crumb">OVERVIEW</span></div><div class="top-title" id="pageTitle">Command Center</div></div>
-  <div class="top-right"><div class="status"><span class="dot"></span> SYSTEM ONLINE</div><div class="clock-small" id="topClock">--:--</div></div>
- </header>
-
- <section class="section active" id="dashboard">
-  <div class="hero">
-   <div class="hero-content">
-    <div class="eyebrow">YOUR DIGITAL SPACE</div>
-    <h1>Welcome back.</h1>
-    <p>Everything you need. One command center.</p>
-    <div class="hero-bottom">
-     <div><div class="big-clock" id="heroClock">00:00:00</div><div class="date" id="heroDate">Loading date...</div></div>
-     <div class="hero-tag">NEXUS OS · VERSION 1.0</div>
-    </div>
-   </div>
-  </div>
-  <div class="grid">
-   <div class="card span-3"><div class="card-head"><div class="card-title">TOTAL TASKS</div><span class="card-icon">☑</span></div><div class="metric" id="totalTasks">0</div><div class="metric-sub">Tasks in your workspace</div></div>
-   <div class="card span-3"><div class="card-head"><div class="card-title">COMPLETED</div><span class="card-icon">✦</span></div><div class="metric gold" id="doneTasks">0</div><div class="metric-sub">Tasks finished</div></div>
-   <div class="card span-3"><div class="card-head"><div class="card-title">REMAINING</div><span class="card-icon">◷</span></div><div class="metric" id="remainingTasks">0</div><div class="metric-sub">Still on your list</div></div>
-   <div class="card span-3"><div class="card-head"><div class="card-title">NOTES</div><span class="card-icon">▤</span></div><div class="metric" id="noteCount">0</div><div class="metric-sub">Saved in your browser</div></div>
-   <div class="card span-7">
-    <div class="card-head"><div class="card-title">TASK OVERVIEW</div><span class="card-icon">↗</span></div>
-    <div style="display:flex;justify-content:space-between;font-size:12px"><span class="muted">Completion progress</span><strong id="progressLabel">0%</strong></div>
-    <div class="progress"><div id="progressBar" style="width:0%"></div></div>
-    <div style="display:flex;justify-content:space-between;margin-top:19px"><div><div class="metric" style="font-size:23px" id="dashDone">0</div><div class="metric-sub">Completed</div></div><div><div class="metric" style="font-size:23px" id="dashRemaining">0</div><div class="metric-sub">Remaining</div></div><button class="btn btn-secondary" onclick="showPage('tasks')">View tasks →</button></div>
-   </div>
-   <div class="card span-5">
-    <div class="card-head"><div class="card-title">QUICK NOTE</div><span class="card-icon">✎</span></div>
-    <textarea id="quickNote" class="field note-area" placeholder="Write something worth remembering..."></textarea>
-    <div class="save-status" id="quickSave">● Auto-save enabled</div>
-   </div>
-  </div>
- </section>
-
- <section class="section" id="tasks">
-  <h2 class="section-heading">Task Manager</h2><p class="section-description">Organize your priorities and keep moving forward.</p>
-  <div class="grid">
-   <div class="card span-8">
-    <div class="card-head"><div class="card-title">YOUR TASKS</div><span class="muted" id="taskCountLabel">0 ITEMS</span></div>
-    <div class="task-input"><input id="taskInput" class="field" placeholder="What needs to be done?" maxlength="100"><button class="btn" onclick="addTask()">ADD +</button></div>
-    <div class="task-list" id="taskList"><div class="empty">No tasks yet. Add your first one.</div></div>
-   </div>
-   <div class="card span-4">
-    <div class="card-title">PROGRESS</div><div class="metric gold" id="taskPercent">0%</div><div class="metric-sub">Overall completion</div>
-    <div class="progress"><div id="taskProgressBar" style="width:0%"></div></div>
-    <p class="muted" style="font-size:11px;line-height:1.7;margin-top:20px">Small steps create big results. Keep your workspace clear and your goals in sight.</p>
-   </div>
-  </div>
- </section>
-
- <section class="section" id="notes">
-  <h2 class="section-heading">Notes Studio</h2><p class="section-description">A private space for ideas, thoughts and reminders.</p>
-  <div class="grid">
-   <div class="card span-8">
-    <div class="card-head"><div class="card-title">YOUR NOTEBOOK</div><span class="card-icon">▤</span></div>
-    <textarea id="mainNote" class="field note-area" style="min-height:350px" placeholder="Start writing..."></textarea>
-    <div class="save-status" id="mainSave">● Auto-save enabled</div>
-   </div>
-   <div class="card span-4"><div class="card-title">NOTEBOOK INFO</div><div class="metric gold" id="wordCount">0</div><div class="metric-sub">Words written</div><div style="border-top:1px solid var(--border);margin-top:20px;padding-top:17px;font-size:11px;color:var(--muted)">Your notes are saved locally in this browser.</div><button class="btn btn-secondary" style="margin-top:20px" onclick="downloadNote()">EXPORT .TXT ↓</button></div>
-  </div>
- </section>
-
- <section class="section" id="tools">
-  <h2 class="section-heading">Quick Tools</h2><p class="section-description">Small utilities. Built right into your workspace.</p>
-  <div class="grid">
-   <div class="card span-6">
-    <div class="card-head"><div class="card-title">STOPWATCH</div><span class="card-icon">◷</span></div>
-    <div class="tool-display" id="stopwatch">00:00:00.0</div>
-    <div class="tool-buttons"><button class="btn" id="swStart" onclick="toggleStopwatch()">START</button><button class="btn btn-secondary" onclick="lapStopwatch()">LAP</button><button class="btn btn-secondary" onclick="resetStopwatch()">RESET</button></div>
-    <div id="laps" class="task-list" style="margin-top:15px"></div>
-   </div>
-   <div class="card span-6">
-    <div class="card-head"><div class="card-title">CALCULATOR</div><span class="card-icon">⌗</span></div>
-    <input id="calcDisplay" class="calc-display" value="0" readonly>
-    <div class="calc-grid">
-     <button onclick="calcClear()">AC</button><button onclick="calcAdd('(')">(</button><button onclick="calcAdd(')')">)</button><button class="operator" onclick="calcAdd('/')">÷</button>
-     <button onclick="calcAdd('7')">7</button><button onclick="calcAdd('8')">8</button><button onclick="calcAdd('9')">9</button><button class="operator" onclick="calcAdd('*')">×</button>
-     <button onclick="calcAdd('4')">4</button><button onclick="calcAdd('5')">5</button><button onclick="calcAdd('6')">6</button><button class="operator" onclick="calcAdd('-')">−</button>
-     <button onclick="calcAdd('1')">1</button><button onclick="calcAdd('2')">2</button><button onclick="calcAdd('3')">3</button><button class="operator" onclick="calcAdd('+')">+</button>
-     <button onclick="calcAdd('0')">0</button><button onclick="calcAdd('.')">.</button><button onclick="calcBack()">⌫</button><button class="equals" onclick="calcResult()">=</button>
-    </div>
-   </div>
-  </div>
- </section>
-
- <section class="section" id="focus">
-  <h2 class="section-heading">Focus Studio</h2><p class="section-description">Make time for what matters. One session at a time.</p>
-  <div class="grid">
-   <div class="card span-8" style="text-align:center;padding:38px">
-    <div class="eyebrow">FOCUS SESSION</div>
-    <div class="tool-display" id="focusDisplay" style="font-size:65px;margin:35px 0">25:00</div>
-    <div class="tool-buttons"><button class="btn" onclick="toggleFocus()" id="focusStart">START FOCUS</button><button class="btn btn-secondary" onclick="resetFocus()">RESET</button></div>
-    <div class="progress" style="max-width:350px;margin:30px auto 0"><div id="focusBar" style="width:0%"></div></div>
-   </div>
-   <div class="card span-4">
-    <div class="card-title">SESSION LENGTH</div>
-    <div style="display:grid;gap:9px;margin-top:18px">
-     <button class="btn btn-secondary" onclick="setFocus(25)">25 MIN · DEEP WORK</button>
-     <button class="btn btn-secondary" onclick="setFocus(15)">15 MIN · SHORT SESSION</button>
-     <button class="btn btn-secondary" onclick="setFocus(5)">5 MIN · QUICK RESET</button>
-    </div>
-    <p class="muted" style="font-size:11px;line-height:1.7;margin-top:20px">Choose a session, remove distractions and focus on one thing at a time.</p>
-   </div>
-  </div>
- </section>
-
- <div class="footer">NEXUS™ · PERSONAL COMMAND CENTER · VERSION 1.0</div>
-</main>
 </div>
 
-<script>
-const $=id=>document.getElementById(id);
-const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('nexus_'+key))??fallback}catch{return fallback}};
-const save=(key,value)=>localStorage.setItem('nexus_'+key,JSON.stringify(value));
+<div id="hud">
+ <div class="brand">VERTIGO<span>™</span></div>
+ <div class="stats">TIME<strong id="time">00:00.0</strong><br><br>CHECKPOINT<strong id="checkpoint">01 / 04</strong></div>
+ <div class="center crosshair"></div>
+ <div id="message">CHECKPOINT REACHED</div>
+ <div class="bottom">WASD MOVE &nbsp; · &nbsp; SPACE JUMP &nbsp; · &nbsp; SHIFT SPRINT &nbsp; · &nbsp; ESC PAUSE</div>
+</div>
 
-let tasks=get('tasks',[]);
-let quickNote=get('quick','');
-let mainNote=get('note','');
+<div id="pause"><div><h2>PAUSED</h2><p>Press ESC to resume</p><p style="color:#62dff5;font-size:11px">R TO RESTART</p></div></div>
+<div id="finish"><div class="finishbox"><div class="tag">COURSE COMPLETE</div><h1>YOU MADE IT.</h1><p>Your time: <strong id="finalTime"></strong></p><button class="start" onclick="location.reload()">PLAY AGAIN ↗</button></div></div>
 
-function updateClock(){
- const now=new Date();
- $('heroClock').textContent=now.toLocaleTimeString('en-GB');
- $('topClock').textContent=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
- $('heroDate').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-}
-updateClock();setInterval(updateClock,1000);
+<div id="mobile">
+ <div class="pad">
+  <span></span><button data-key="w">▲</button><span></span>
+  <button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button>
+ </div>
+ <button class="jump" data-key=" ">JUMP</button>
+</div>
 
-function showPage(page){
- document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
- document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
- $(page).classList.add('active');
- const titles={dashboard:'Command Center',tasks:'Task Manager',notes:'Notes Studio',tools:'Quick Tools',focus:'Focus Studio'};
- $('pageTitle').textContent=titles[page];$('crumb').textContent=page.toUpperCase();
-}
-document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>showPage(n.dataset.page)));
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-function renderTasks(){
- const list=$('taskList');
- list.innerHTML='';
- if(!tasks.length)list.innerHTML='<div class="empty">No tasks yet. Add your first one.</div>';
- tasks.forEach((t,i)=>{
-  const row=document.createElement('div');row.className='task'+(t.done?' done':'');
-  const check=document.createElement('input');check.type='checkbox';check.checked=t.done;
-  check.onchange=()=>{tasks[i].done=check.checked;save('tasks',tasks);renderTasks()};
-  const label=document.createElement('span');label.textContent=t.text;
-  const del=document.createElement('button');del.className='delete';del.textContent='×';del.onclick=()=>{tasks.splice(i,1);save('tasks',tasks);renderTasks()};
-  row.append(check,label,del);list.append(row);
- });
- const total=tasks.length,done=tasks.filter(t=>t.done).length,pct=total?Math.round(done/total*100):0;
- $('totalTasks').textContent=total;$('doneTasks').textContent=done;$('remainingTasks').textContent=total-done;
- $('dashDone').textContent=done;$('dashRemaining').textContent=total-done;
- $('progressLabel').textContent=pct+'%';$('progressBar').style.width=pct+'%';
- $('taskPercent').textContent=pct+'%';$('taskProgressBar').style.width=pct+'%';
- $('taskCountLabel').textContent=total+' ITEMS';
- $('noteCount').textContent=(quickNote.trim()?1:0)+(mainNote.trim()?1:0);
-}
-function addTask(){
- const input=$('taskInput'),text=input.value.trim();if(!text)return;
- tasks.unshift({text,done:false});save('tasks',tasks);input.value='';renderTasks();
-}
-$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x050914);
+scene.fog=new THREE.FogExp2(0x050914,0.012);
 
-$('quickNote').value=quickNote;
-$('mainNote').value=mainNote;
-$('quickNote').addEventListener('input',()=>{
- quickNote=$('quickNote').value;save('quick',quickNote);$('quickSave').textContent='● Saved just now';renderTasks();
-});
-$('mainNote').addEventListener('input',()=>{
- mainNote=$('mainNote').value;save('note',mainNote);$('mainSave').textContent='● Saved just now';
- $('wordCount').textContent=mainNote.trim()?mainNote.trim().split(/\s+/).length:0;renderTasks();
-});
-$('wordCount').textContent=mainNote.trim()?mainNote.trim().split(/\s+/).length:0;
-function downloadNote(){
- const blob=new Blob([mainNote],{type:'text/plain'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='nexus-notes.txt';a.click();URL.revokeObjectURL(url);
-}
+const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,500);
+camera.rotation.order='YXZ';
 
-let swRunning=false,swStartTime=0,swElapsed=0,swInterval=null;
-function swFormat(ms){
- const t=Math.floor(ms/100),cs=t%10,s=Math.floor(t/10)%60,m=Math.floor(t/600)%60,h=Math.floor(t/36000);
- return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')+'.'+cs;
-}
-function drawSW(){$('stopwatch').textContent=swFormat(swElapsed+(swRunning?Date.now()-swStartTime:0))}
-function toggleStopwatch(){
- if(swRunning){swElapsed+=Date.now()-swStartTime;clearInterval(swInterval);swRunning=false;$('swStart').textContent='RESUME'}
- else{swStartTime=Date.now();swInterval=setInterval(drawSW,50);swRunning=true;$('swStart').textContent='PAUSE'}
- drawSW();
-}
-function resetStopwatch(){clearInterval(swInterval);swRunning=false;swElapsed=0;$('swStart').textContent='START';$('laps').innerHTML='';drawSW()}
-function lapStopwatch(){
- if(!swRunning)return;
- const row=document.createElement('div');row.className='task';row.textContent='LAP '+($('laps').children.length+1)+' — '+swFormat(swElapsed+Date.now()-swStartTime);$('laps').prepend(row);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0x8acfff,0x15152a,1.3));
+const light=new THREE.DirectionalLight(0x9beaff,2);
+light.position.set(-10,30,10);
+scene.add(light);
+
+const glow=new THREE.PointLight(0x00bfff,40,90);
+glow.position.set(0,12,-20);
+scene.add(glow);
+
+const mat=(color,emissive=0x000000,intensity=0)=>new THREE.MeshStandardMaterial({color,emissive,emissiveIntensity:intensity,roughness:.65});
+
+const platformMat=mat(0x172b43);
+const edgeMat=mat(0x16465b,0x00bfff,2.5);
+const checkpointMat=mat(0x143f4b,0x00eeff,3);
+const goldMat=mat(0x94743b,0xffc75c,2);
+
+const platforms=[];
+const checkpoints=[];
+let finishObject=null;
+
+function platform(x,y,z,w,d,material=platformMat){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,.6,d),material);
+ mesh.position.set(x,y-.3,z);
+ mesh.receiveShadow=true;
+ mesh.castShadow=true;
+ scene.add(mesh);
+ const edge=new THREE.LineSegments(
+  new THREE.EdgesGeometry(new THREE.BoxGeometry(w,.6,d)),
+  new THREE.LineBasicMaterial({color:0x00cfff})
+ );
+ edge.position.copy(mesh.position);scene.add(edge);
+ platforms.push({x,y,z,w,d,mesh});
+ return mesh;
 }
 
-let calcExpression='';
-function calcAdd(v){calcExpression+=v;$('calcDisplay').value=calcExpression}
-function calcClear(){calcExpression='';$('calcDisplay').value='0'}
-function calcBack(){calcExpression=calcExpression.slice(0,-1);$('calcDisplay').value=calcExpression||'0'}
-function calcResult(){
- try{
-  if(!/^[0-9+\-*/().\s]+$/.test(calcExpression))throw Error();
-  const result=Function('"use strict";return ('+calcExpression+')')();
-  if(!Number.isFinite(result))throw Error();
-  calcExpression=String(Number(result.toFixed(10)));$('calcDisplay').value=calcExpression;
- }catch{$('calcDisplay').value='ERROR';calcExpression=''}
+// Course: start, jumps, checkpoints and finish
+platform(0,0,0,12,12);
+platform(0,1,-12,5,5);
+platform(4,2,-20,5,5);
+platform(9,3,-28,5,5);
+platform(9,4,-37,6,6);
+platform(3,5,-46,5,5);
+platform(-4,6,-54,5,5);
+platform(-4,7,-63,7,7);
+platform(4,8,-73,5,5);
+platform(10,9,-81,5,5);
+platform(10,10,-90,8,8,goldMat);
+
+// Checkpoints
+function checkpoint(x,y,z,index){
+ const group=new THREE.Group();
+ group.position.set(x,y,z);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.3,.09,12,40),checkpointMat);
+ ring.position.y=1.8;group.add(ring);
+ const post=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,2.8,12),edgeMat);
+ post.position.y=1.3;group.add(post);
+ scene.add(group);
+ checkpoints.push({x,y,z,index,group,active:false});
+}
+checkpoint(9,4,-37,1);
+checkpoint(-4,7,-63,2);
+
+// Finish marker
+const finish=new THREE.Group();
+finish.position.set(10,10,-90);
+const finishRing=new THREE.Mesh(new THREE.TorusGeometry(2,.16,12,48),goldMat);
+finishRing.position.y=2.3;finish.add(finishRing);
+const finishLight=new THREE.PointLight(0xffc45a,20,20);
+finishLight.position.y=2.5;finish.add(finishLight);
+scene.add(finish);finishObject=finish;
+
+// Decorative stars
+const stars=new THREE.BufferGeometry();
+const positions=[];
+for(let i=0;i<600;i++){
+ positions.push((Math.random()-.5)*180,Math.random()*90+5,-Math.random()*150-10);
+}
+stars.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+scene.add(new THREE.Points(stars,new THREE.PointsMaterial({color:0x8bcfff,size:.18,transparent:true,opacity:.8})));
+
+// Distant decorative towers
+for(let i=0;i<35;i++){
+ const h=5+Math.random()*25;
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(2,h,2),mat(0x101c31,0x071c37,.5));
+ mesh.position.set((Math.random()-.5)*100,h/2-5,-Math.random()*110);
+ scene.add(mesh);
 }
 
-let focusMinutes=25,focusRemaining=1500,focusRunning=false,focusInterval=null;
-function drawFocus(){
- const m=Math.floor(focusRemaining/60),s=focusRemaining%60;
- $('focusDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
- $('focusBar').style.width=((1-focusRemaining/(focusMinutes*60))*100)+'%';
+const player={
+ x:0,y:.05,z:3,
+ vx:0,vy:0,vz:0,
+ yaw:0,pitch:0,
+ grounded:false
+};
+const keys={};
+let active=false,paused=false,finished=false;
+let startTime=0,elapsed=0,checkpointIndex=0;
+let respawn={x:0,y:0,z:3};
+let jumpPressed=false;
+
+const overlay=document.getElementById('overlay');
+const hud=document.getElementById('hud');
+const pauseUI=document.getElementById('pause');
+
+function startGame(){
+ overlay.style.display='none';
+ hud.style.display='block';
+ active=true;paused=false;
+ startTime=performance.now()-elapsed;
+ renderer.domElement.requestPointerLock?.();
 }
-function setFocus(min){
- clearInterval(focusInterval);focusRunning=false;focusMinutes=min;focusRemaining=min*60;
- $('focusStart').textContent='START FOCUS';drawFocus();
-}
-function toggleFocus(){
- if(focusRunning){clearInterval(focusInterval);focusRunning=false;$('focusStart').textContent='RESUME'}
- else{
-  if(focusRemaining<=0)focusRemaining=focusMinutes*60;
-  focusRunning=true;$('focusStart').textContent='PAUSE';
-  focusInterval=setInterval(()=>{
-   focusRemaining--;drawFocus();
-   if(focusRemaining<=0){
-    clearInterval(focusInterval);focusRunning=false;
-    $('focusStart').textContent='SESSION COMPLETE';
-    try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.08;o.start();o.stop(a.currentTime+.35)}catch{}
-   }
-  },1000);
+document.getElementById('start').onclick=startGame;
+
+document.addEventListener('pointerlockchange',()=>{
+ if(!active)return;
+ if(document.pointerLockElement!==renderer.domElement){
+  paused=true;pauseUI.style.display='flex';
+ }else{
+  paused=false;pauseUI.style.display='none';
  }
+});
+document.addEventListener('mousemove',e=>{
+ if(!active||paused||finished||document.pointerLockElement!==renderer.domElement)return;
+ player.yaw-=e.movementX*.0022;
+ player.pitch-=e.movementY*.0022;
+ player.pitch=Math.max(-1.45,Math.min(1.45,player.pitch));
+ camera.rotation.set(player.pitch,player.yaw,0);
+});
+document.addEventListener('keydown',e=>{
+ keys[e.key.toLowerCase()]=true;
+ if(e.code==='Space'){e.preventDefault();jumpPressed=true}
+ if(e.key.toLowerCase()==='r'&&active)respawnPlayer();
+ if(e.key==='Escape'&&active&&document.pointerLockElement===renderer.domElement)document.exitPointerLock();
+});
+document.addEventListener('keyup',e=>{
+ keys[e.key.toLowerCase()]=false;
+ if(e.code==='Space')jumpPressed=false;
+});
+
+document.querySelectorAll('[data-key]').forEach(btn=>{
+ const k=btn.dataset.key;
+ btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;if(k===' ')jumpPressed=true});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,()=>{keys[k]=false;if(k===' ')jumpPressed=false}));
+});
+
+function respawnPlayer(){
+ player.x=respawn.x;player.y=respawn.y+.1;player.z=respawn.z;
+ player.vx=player.vy=player.vz=0;
 }
-function resetFocus(){setFocus(focusMinutes)}
-renderTasks();drawSW();drawFocus();
+
+function showMessage(text){
+ const el=document.getElementById('message');
+ el.textContent=text;el.style.opacity=1;
+ clearTimeout(showMessage.timer);
+ showMessage.timer=setTimeout(()=>el.style.opacity=0,1600);
+}
+
+function checkGround(){
+ let found=false;
+ const half=.36;
+ for(const p of platforms){
+  if(player.x>p.x-p.w/2-half&&player.x<p.x+p.w/2+half&&
+     player.z>p.z-p.d/2-half&&player.z<p.z+p.d/2+half&&
+     player.y<=p.y+.15&&player.y>=p.y-.65&&player.vy<=0){
+    player.y=p.y;player.vy=0;found=true;
+    break;
+  }
+ }
+ return found;
+}
+
+function update(dt){
+ if(!active||paused||finished)return;
+ const speed=keys.shift?11:7;
+ let forward=(keys.w?1:0)-(keys.s?1:0);
+ let side=(keys.d?1:0)-(keys.a?1:0);
+ const length=Math.hypot(forward,side)||1;
+ forward/=length;side/=length;
+ const sin=Math.sin(player.yaw),cos=Math.cos(player.yaw);
+ const targetX=(-sin*forward+cos*side)*speed;
+ const targetZ=(-cos*forward-sin*side)*speed;
+ const blend=1-Math.exp(-12*dt);
+ player.vx+=(targetX-player.vx)*blend;
+ player.vz+=(targetZ-player.vz)*blend;
+ player.x+=player.vx*dt;
+ player.z+=player.vz*dt;
+
+ player.vy-=22*dt;
+ if(jumpPressed&&player.grounded){
+  player.vy=9.5;player.grounded=false;
+  jumpPressed=false;
+ }
+ player.y+=player.vy*dt;
+ player.grounded=checkGround();
+
+ if(player.y<-20){respawnPlayer();showMessage('FALL DETECTED — RESPAWNING')}
+ camera.position.set(player.x,player.y+1.65,player.z);
+ camera.rotation.set(player.pitch,player.yaw,0);
+
+ checkpoints.forEach((cp,i)=>{
+  if(Math.hypot(player.x-cp.x,player.z-cp.z)<2.3&&player.y>=cp.y-.5){
+   if(!cp.active){
+    cp.active=true;respawn={x:cp.x,y:cp.y,z:cp.z};
+    checkpointIndex=i+1;
+    document.getElementById('checkpoint').textContent=String(checkpointIndex).padStart(2,'0')+' / 03';
+    cp.group.children[0].material=goldMat;
+    showMessage('CHECKPOINT '+checkpointIndex+' ACTIVATED');
+   }
+  }
+ });
+
+ if(Math.hypot(player.x-10,player.z+90)<3&&player.y>=9.5){
+  finished=true;
+  const time=(performance.now()-startTime)/1000;
+  document.getElementById('finalTime').textContent=formatTime(time);
+  document.getElementById('finish').style.display='flex';
+  document.exitPointerLock?.();
+ }
+ const time=(performance.now()-startTime)/1000;
+ document.getElementById('time').textContent=formatTime(time);
+}
+
+function formatTime(t){
+ const m=Math.floor(t/60),s=Math.floor(t%60),d=Math.floor(t%1*10);
+ return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+d;
+}
+
+let previous=performance.now();
+function animate(now){
+ requestAnimationFrame(animate);
+ const dt=Math.min((now-previous)/1000,.04);previous=now;
+ update(dt);
+ checkpoints.forEach((cp,i)=>{cp.group.rotation.y+=dt*.5});
+ finish.rotation.y+=dt*.5;
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
 </script>
 </body>
 </html>
+
