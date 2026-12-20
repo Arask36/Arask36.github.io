@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOTALLY REAL™ | Luxury Shopping</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --gold: #c9a96e;
+  --black: #10100e;
+  --muted: #a7a49d;
+  --panel: #191916;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: #f7f3eb;
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #34312a;
+  position: sticky;
+  top: 0;
+  background: #10100ef2;
+  z-index: 5;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--gold); }
+
+nav { display: flex; gap: 25px; align-items: center; }
+
+nav a {
+  color: #ddd6c9;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.cart-button {
+  background: var(--gold);
+  color: #17140e;
+  border: none;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 490px;
+  padding: 90px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, #10100ef5, #10100e99),
+    url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1800') center/cover;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 7vw, 82px);
+  max-width: 700px;
+  line-height: 1.08;
+  margin: 20px 0;
+}
+
+.hero p {
+  color: #d0c9bd;
+  max-width: 450px;
+  line-height: 1.8;
+}
+
+.gold-button {
+  display: inline-block;
+  background: var(--gold);
+  color: #17140e;
+  border: 0;
+  padding: 16px 27px;
+  margin-top: 20px;
+  width: fit-content;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+section { padding: 75px 8%; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+  gap: 20px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  margin: 8px 0 0;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+
+.product {
+  background: var(--panel);
+  border: 1px solid #333026;
+  padding-bottom: 20px;
+  transition: transform .25s, border-color .25s;
+}
+
+.product:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+}
+
+.product img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.product-info { padding: 18px; }
+
+.product h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin: 5px 0;
+}
+
+.product p {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 40px;
+  line-height: 1.6;
+}
+
+.price {
+  color: var(--gold);
+  font-size: 19px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.add {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add:hover {
+  background: var(--gold);
+  color: #17140e;
+}
+
+.banner {
+  text-align: center;
+  background: #1c1a14;
+  border-top: 1px solid #403a2b;
+  border-bottom: 1px solid #403a2b;
+}
+
+.banner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+}
+
+.banner p { color: var(--muted); }
+
+footer {
+  padding: 35px 8%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#cartPanel {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: min(400px, 100%);
+  height: 100vh;
+  background: #191916;
+  z-index: 10;
+  padding: 30px;
+  transition: right .3s;
+  overflow-y: auto;
+  border-left: 1px solid var(--gold);
+}
+
+#cartPanel.open { right: 0; }
+
+.close {
+  float: right;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.cart-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #444;
+  color: #ddd;
+}
+
+.cart-total {
+  color: var(--gold);
+  font-size: 22px;
+  margin: 25px 0;
+}
+
+#checkout {
+  width: 100%;
+  padding: 16px;
+  background: var(--gold);
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#sike {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #080808;
+  z-index: 20;
+  text-align: center;
+  padding: 25px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#sike h1 {
+  font-size: clamp(55px, 12vw, 110px);
+  color: #e8bd70;
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+}
+
+#sike p { color: #ccc; font-size: 20px; }
+
+@media(max-width:600px) {
+  nav { gap: 10px; }
+  nav a { display: none; }
+  .hero { min-height: 420px; }
+  section { padding: 55px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">TOTALLY <span>REAL™</span></div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#shop">COLLECTION</a>
+    <a href="#about">ABOUT</a>
+  </nav>
+  <button class="cart-button" onclick="toggleCart()">BAG (<span id="cartCount">0</span>)</button>
+</header>
+
+<div class="hero" id="home">
+  <div class="eyebrow">THE ART OF LUXURY</div>
+  <h1>Extraordinary things. Extraordinary prices.</h1>
+  <p>Discover an exclusive collection of remarkable products, carefully selected for those who accept nothing less than extraordinary.</p>
+  <button class="gold-button" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION →</button>
+</div>
+
+<section id="shop">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">THE COLLECTION</div>
+      <h2>Featured Exclusives</h2>
+    </div>
+    <div class="small">LIMITED COLLECTION · 2026</div>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="banner" id="about">
+  <div class="eyebrow">OUR PROMISE</div>
+  <h2>Quality without compromise.</h2>
+  <p>Because you deserve the very best. Probably.</p>
+</section>
+
+<footer>
+  <div>© 2026 TOTALLY REAL™</div>
+  <div>EXCELLENCE. ELEGANCE. QUESTIONABLE DECISIONS.</div>
+</footer>
+
+<div id="cartPanel">
+  <button class="close" onclick="toggleCart()">×</button>
+  <h2 style="font-family:'Playfair Display'">Your Shopping Bag</h2>
+  <div id="cartItems"></div>
+  <div class="cart-total">Total: €<span id="cartTotal">0</span></div>
+  <button id="checkout" onclick="checkout()">PROCEED TO CHECKOUT →</button>
+  <p style="color:#999;font-size:11px">DEMO STORE · NO REAL PAYMENTS</p>
+</div>
+
+<div id="sike">
+  <div class="eyebrow">TOTALLY REAL™ PRESENTS</div>
+  <h1>SIKE.</h1>
+  <p>You really thought we'd sell you a €99 million villa? 💀</p>
+  <p style="color:#c9a96e">THANK YOU FOR VISITING TOTALLY REAL™</p>
+  <button class="gold-button" onclick="location.reload()">RETURN TO REALITY</button>
+</div>
+
+<script>
+const products = [
+ {
+  name:"The Royal Villa",
+  desc:"A breathtaking mansion. Comes with 47 rooms and absolutely no responsibilities.",
+  price:99999999,
+  image:"https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700"
+ },
+ {
+  name:"Golden Timepiece",
+  desc:"An elegant watch. Time is money. This one costs a lot of both.",
+  price:249999,
+  image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700"
+ },
+ {
+  name:"Private Island",
+  desc:"Your own island. Neighbours not included. Sharks possibly included.",
+  price:75000000,
+  image:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700"
+ },
+ {
+  name:"Luxury Supercar",
+  desc:"A stunning automobile for people who are definitely not showing off.",
+  price:850000,
+  image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700"
+ }
+];
+
+let cart=[];
+
+function money(n){return n.toLocaleString("de-DE");}
+
+function renderProducts(){
+ document.getElementById("products").innerHTML=products.map((p,i)=>`
+  <div class="product">
+   <img src="${p.image}" alt="${p.name}">
+   <div class="product-info">
+    <div class="eyebrow">EXCLUSIVE ITEM</div>
+    <h3>${p.name}</h3>
+    <p>${p.desc}</p>
+    <div class="price">€${money(p.price)}</div>
+    <button class="add" onclick="addToCart(${i})">ADD TO BAG +</button>
+   </div>
+  </div>
+ `).join("");
+}
+
+function addToCart(i){
+ cart.push(products[i]);
+ updateCart();
+ document.getElementById("cartPanel").classList.add("open");
+}
+
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.length;
+ document.getElementById("cartItems").innerHTML=cart.length?
+ cart.map((p,i)=>`
+  <div class="cart-item">
+   ${p.name}<br>
+   <span style="color:#c9a96e">€${money(p.price)}</span>
+   <button onclick="removeItem(${i})" style="float:right;background:none;color:#aaa;border:0;cursor:pointer">REMOVE</button>
+  </div>
+ `).join(""):"Your bag is currently empty.";
+ const total=cart.reduce((sum,p)=>sum+p.price,0);
+ document.getElementById("cartTotal").textContent=money(total);
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ updateCart();
+}
+
+function toggleCart(){
+ document.getElementById("cartPanel").classList.toggle("open");
+}
+
+function checkout(){
+ if(cart.length===0){
+  alert("Your shopping bag is empty!");
+  return;
+ }
+ document.getElementById("cartPanel").classList.remove("open");
+ document.getElementById("sike").style.display="flex";
+}
+
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
