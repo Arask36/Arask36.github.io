@@ -4,89 +4,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SKYBOUND™ — Flight Simulator</title>
+<title>VELOCITY™ — New York Edition</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#77bce9;color:white;font-family:'DM Sans',sans-serif}
+body{margin:0;overflow:hidden;background:#080e18;color:white;font-family:Inter,sans-serif}
 canvas{display:block}
-#loading,#menu,#result,#pause{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#071525f5,#102c48ed);text-align:center}
-.panel{width:min(520px,92vw);padding:35px}
-.logo{font:800 clamp(42px,9vw,72px) Orbitron;letter-spacing:7px;color:#e5faff;text-shadow:0 0 35px #42caff}
-.tag{font:11px Orbitron;letter-spacing:4px;color:#69dfff;margin:12px 0 28px}
-.description{font-size:13px;color:#b5cce0;line-height:1.9}
-.btn{margin-top:24px;padding:15px 28px;background:#48d6f1;color:#071521;border:0;border-radius:5px;font:700 12px Orbitron;letter-spacing:2px;cursor:pointer;transition:.2s}
-.btn:hover{background:#b4f5ff;transform:translateY(-2px)}
-.small{font-size:10px;color:#819bb5;margin-top:22px;line-height:2}
-#loading{font:14px Orbitron;letter-spacing:3px;z-index:20}
-#hud{display:none;position:fixed;inset:0;pointer-events:none;z-index:5}
-.brand{position:absolute;top:24px;left:25px;font:700 17px Orbitron;letter-spacing:4px;text-shadow:0 2px 8px #17314b}
-.brand span{color:#7eeaff}
-.readouts{position:absolute;top:22px;right:25px;display:flex;gap:12px}
-.readout{background:#061a2cb9;border:1px solid #a9eaff44;padding:11px 15px;min-width:100px;border-radius:6px;text-align:center;backdrop-filter:blur(8px)}
-.readout label{display:block;font:9px Orbitron;letter-spacing:2px;color:#92c8e5}
-.readout strong{display:block;font:600 23px Orbitron;margin-top:5px}
-.readout small{font-size:9px;color:#92c8e5}
-#mission{position:absolute;top:105px;left:25px;background:#061a2cb9;border:1px solid #a9eaff44;border-radius:6px;padding:12px 16px;font-size:11px;line-height:1.8}
-#mission b{font:11px Orbitron;color:#75e8ff;letter-spacing:2px}
-#crosshair{position:absolute;top:50%;left:50%;width:18px;height:18px;transform:translate(-50%,-50%);border:1px solid #ffffff99;border-radius:50%}
-#crosshair:before,#crosshair:after{content:"";position:absolute;background:white}
-#crosshair:before{width:26px;height:1px;left:-5px;top:8px}
-#crosshair:after{height:26px;width:1px;top:-5px;left:8px}
-#bottom{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#061a2cb9;padding:10px 18px;border-radius:5px;font-size:10px;letter-spacing:1px;color:#c3e1f3;white-space:nowrap}
-#notice{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);font:600 18px Orbitron;letter-spacing:3px;color:#a8f4ff;text-shadow:0 0 20px #00bfff;opacity:0;transition:.3s;text-align:center}
-#pause,#result{display:none;background:#071525d9}
-#pause h2,#result h1{font:700 36px Orbitron;letter-spacing:5px}
-#pause p,#result p{color:#a7c3d9;font-size:13px}
-#mobile{display:none;position:fixed;bottom:15px;left:12px;right:12px;z-index:7;justify-content:space-between;pointer-events:none}
-.mobile-group{display:grid;grid-template-columns:repeat(3,43px);gap:4px;pointer-events:auto}
-.mobile-group button,.mobile-jump{background:#09253bc9;border:1px solid #8ceaff88;color:white;border-radius:7px;width:43px;height:43px}
-.mobile-jump{width:66px;height:66px;align-self:end;pointer-events:auto}
-@media(pointer:coarse){#mobile{display:flex}#bottom{bottom:105px;font-size:8px}}
-@media(max-width:600px){.readouts{top:70px;right:10px;gap:5px}.readout{min-width:76px;padding:8px}.readout strong{font-size:17px}.brand{top:18px;left:12px}#mission{top:120px;left:10px;font-size:9px}}
+#overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(140deg,#07101df5,#10233bed);overflow-y:auto}
+.box{width:min(650px,94vw);padding:30px 20px}
+.logo{font:900 clamp(42px,9vw,76px) Orbitron;letter-spacing:5px;text-shadow:0 0 35px #00cfff}
+.logo span{color:#55eaff}
+.subtitle{font:11px Orbitron;letter-spacing:5px;color:#50dcf5;margin:12px 0 22px}
+.desc{font-size:13px;line-height:2;color:#a8c0d0}
+.section{font:11px Orbitron;letter-spacing:3px;color:#69eaff;margin:24px 0 12px}
+.cars{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.car-choice{background:#102238;border:1px solid #456077;border-radius:8px;padding:12px 5px;color:white;cursor:pointer;transition:.2s}
+.car-choice.selected{border:2px solid #58eaff;background:#173c50;box-shadow:0 0 20px #00cfff33}
+.car-choice .emoji{font-size:27px;display:block;margin-bottom:8px}
+.car-choice strong{font:10px Orbitron;display:block}
+.car-choice small{font-size:9px;color:#9bb6c9}
+.mainbtn{margin-top:22px;padding:16px 35px;background:#54e4f7;color:#06131d;border:0;border-radius:5px;font:700 12px Orbitron;letter-spacing:2px;cursor:pointer}
+.mainbtn:hover{background:#b4f8ff;transform:translateY(-2px)}
+.hint{font-size:10px;color:#7794a9;line-height:2;margin-top:20px}
+#hud{display:none;position:fixed;inset:0;pointer-events:none}
+.brand{position:absolute;top:22px;left:25px;font:800 19px Orbitron;letter-spacing:4px;text-shadow:0 2px 12px #000}
+.brand span{color:#55eaff}
+.stats{position:absolute;top:20px;right:20px;display:flex;gap:8px}
+.stat{background:#071321ce;border:1px solid #6beaff45;border-radius:7px;padding:10px 13px;min-width:85px;text-align:center;backdrop-filter:blur(10px)}
+.stat label{display:block;font:9px Orbitron;letter-spacing:2px;color:#8caabd}
+.stat strong{display:block;font:700 21px Orbitron;margin-top:5px}
+.stat small{font-size:9px;color:#82a8bb}
+#mission{position:absolute;top:95px;left:25px;padding:12px 16px;background:#071321c9;border:1px solid #6beaff45;border-radius:7px;font-size:10px;line-height:2;color:#b9d1df}
+#mission b{font:11px Orbitron;letter-spacing:2px;color:#5eeaff}
+#nitroBox{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);width:230px;text-align:center}
+#nitroBox label{font:10px Orbitron;letter-spacing:3px;color:#b7d6e5}
+.bar{height:8px;background:#1a3040;border-radius:20px;margin-top:8px;overflow:hidden}
+#nitroFill{height:100%;width:100%;background:linear-gradient(90deg,#00aaff,#8dfaff)}
+#controls{position:absolute;bottom:20px;right:20px;text-align:right;font-size:10px;line-height:1.9;color:#b6cbd8}
+#notice{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font:800 25px Orbitron;letter-spacing:4px;color:#7df4ff;text-shadow:0 0 30px #00bfff;opacity:0;transition:.2s;text-align:center}
+#touch{display:none;position:fixed;bottom:12px;left:12px;right:12px;z-index:5;justify-content:space-between;pointer-events:none}
+.touchgroup{display:flex;gap:8px;pointer-events:auto}
+.touchgroup button{width:53px;height:53px;border-radius:10px;background:#071c2ddd;border:1px solid #8ceaff88;color:white;font-size:17px}
+#gameover{display:none;position:fixed;inset:0;z-index:8;background:#06101de9;align-items:center;justify-content:center;text-align:center}
+#gameover h1{font:800 40px Orbitron;letter-spacing:4px}
+#gameover p{color:#a8c0d0;line-height:2}
+@media(pointer:coarse){#touch{display:flex}#controls{display:none}#nitroBox{bottom:83px}}
+@media(max-width:600px){
+ .cars{grid-template-columns:repeat(2,1fr)}
+ .brand{top:12px;left:10px;font-size:14px}
+ .stats{top:50px;right:8px;gap:4px}
+ .stat{min-width:65px;padding:7px}
+ .stat strong{font-size:16px}
+ #mission{top:105px;left:9px;font-size:9px}
+}
 </style>
 </head>
 <body>
 
-<div id="loading">INITIALIZING SKYBOUND SYSTEMS...</div>
-
-<div id="menu" style="display:none">
- <div class="panel">
-  <div class="logo">SKYBOUND</div>
-  <div class="tag">THE WORLD IS YOUR RUNWAY</div>
-  <p class="description">Take control of your jet.<br>Fly through the checkpoint course.<br>Find the runway and make a safe landing.</p>
-  <button class="btn" id="start">START FLIGHT →</button>
-  <div class="small">
-   W / S — PITCH &nbsp; A / D — ROLL<br>
-   Q / E — YAW &nbsp; SHIFT / CTRL — THROTTLE<br>
-   SPACE — AIR BRAKE &nbsp; C — CAMERA
+<div id="overlay">
+ <div class="box">
+  <div class="logo">VELO<span>CITY</span></div>
+  <div class="subtitle">NEW YORK CITY // STREET RACING</div>
+  <p class="desc">Welcome to New York.<br>Choose your ride, hit the streets and race through the city.</p>
+  <div class="section">SELECT YOUR VEHICLE</div>
+  <div class="cars">
+   <button class="car-choice selected" data-car="coupe">
+    <span class="emoji">🏎️</span><strong>SPORT COUPE</strong><small>Balanced</small>
+   </button>
+   <button class="car-choice" data-car="super">
+    <span class="emoji">🚘</span><strong>SUPERCAR</strong><small>High speed</small>
+   </button>
+   <button class="car-choice" data-car="muscle">
+    <span class="emoji">🏁</span><strong>MUSCLE GT</strong><small>Powerful</small>
+   </button>
+   <button class="car-choice" data-car="electric">
+    <span class="emoji">⚡</span><strong>ELECTRIC GT</strong><small>Quick boost</small>
+   </button>
+  </div>
+  <button class="mainbtn" id="startBtn">START RACING →</button>
+  <div class="hint">
+   W / ↑ ACCELERATE &nbsp; S / ↓ BRAKE<br>
+   A / ← STEER LEFT &nbsp; D / → STEER RIGHT<br>
+   SHIFT NITRO &nbsp; R RESTART
   </div>
  </div>
 </div>
 
 <div id="hud">
- <div class="brand">SKY<span>BOUND</span>™</div>
- <div class="readouts">
-  <div class="readout"><label>AIRSPEED</label><strong id="speed">000</strong><small>KM/H</small></div>
-  <div class="readout"><label>ALTITUDE</label><strong id="altitude">000</strong><small>METERS</small></div>
-  <div class="readout"><label>THROTTLE</label><strong id="throttle">050</strong><small>%</small></div>
+ <div class="brand">VELO<span>CITY</span>™</div>
+ <div class="stats">
+  <div class="stat"><label>SPEED</label><strong id="speed">000</strong><small>KM/H</small></div>
+  <div class="stat"><label>DISTANCE</label><strong id="distance">0</strong><small>METERS</small></div>
+  <div class="stat"><label>COINS</label><strong id="coins">0</strong><small>COLLECTED</small></div>
  </div>
- <div id="mission"><b>FLIGHT MISSION</b><br>CHECKPOINTS: <span id="rings">0 / 5</span><br>STATUS: <span id="status">IN FLIGHT</span><br>CAMERA: <span id="cameraMode">CHASE</span></div>
- <div id="crosshair"></div>
+ <div id="mission"><b>NEW YORK RUN</b><br>VEHICLE: <span id="vehicleName">SPORT COUPE</span><br>LOCATION: MANHATTAN<br>TRAFFIC: ACTIVE</div>
  <div id="notice"></div>
- <div id="bottom">W/S PITCH · A/D ROLL · Q/E YAW · SHIFT/CTRL THROTTLE · C CAMERA · R RESTART</div>
+ <div id="nitroBox"><label>NITRO BOOST</label><div class="bar"><div id="nitroFill"></div></div></div>
+ <div id="controls">W / ↑ ACCELERATE<br>S / ↓ BRAKE<br>A / D STEER<br>SHIFT NITRO<br>R RESTART</div>
 </div>
 
-<div id="pause"><div class="panel"><h2>PAUSED</h2><p>Press ESC to resume your flight.</p><button class="btn" onclick="resumeFlight()">RESUME FLIGHT</button></div></div>
-
-<div id="result"><div class="panel"><div class="tag">MISSION ACCOMPLISHED</div><h1>LANDING COMPLETE</h1><p id="resultText">You successfully landed your jet.</p><button class="btn" onclick="location.reload()">FLY AGAIN ↗</button></div></div>
-
-<div id="mobile">
- <div class="mobile-group">
-  <span></span><button data-key="w">▲</button><span></span>
-  <button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button>
+<div id="touch">
+ <div class="touchgroup">
+  <button data-key="a">◀</button><button data-key="d">▶</button>
  </div>
- <button class="mobile-jump" data-key=" ">BRAKE</button>
+ <div class="touchgroup">
+  <button data-key="w">▲</button><button data-key="s">▼</button><button data-key="shift">⚡</button>
+ </div>
+</div>
+
+<div id="gameover">
+ <div class="box">
+  <div class="subtitle">RACE FINISHED</div>
+  <h1>CRASHED!</h1>
+  <p id="finalScore">Your race is over.</p>
+  <button class="mainbtn" onclick="restartGame()">TRY AGAIN ↗</button>
+  <br><button class="mainbtn" onclick="backToMenu()">CHANGE CAR</button>
+ </div>
 </div>
 
 <script type="module">
@@ -94,10 +127,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x82c9f3);
-scene.fog=new THREE.Fog(0x82c9f3,250,1500);
+scene.background=new THREE.Color(0x899eae);
+scene.fog=new THREE.Fog(0x899eae,100,430);
 
-const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,2500);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1000);
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -106,418 +139,494 @@ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xe4f6ff,0x596c78,2));
-const sun=new THREE.DirectionalLight(0xffffff,2.4);
-sun.position.set(-200,300,100);
+scene.add(new THREE.HemisphereLight(0xd8efff,0x353c49,2));
+const sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(-80,120,40);
 sun.castShadow=true;
 scene.add(sun);
 
-const mat=(color,metalness=0,roughness=.7,emissive=0x000000)=>{
- return new THREE.MeshStandardMaterial({color,metalness,roughness,emissive});
+const material=(color,metalness=0,roughness=.7,emissive=0x000000)=>
+ new THREE.MeshStandardMaterial({color,metalness,roughness,emissive});
+
+const roadMat=material(0x252a32,0,.95);
+const sidewalkMat=material(0x85858a,0,.9);
+const buildingMaterials=[
+ material(0x45566c),material(0x6a7180),material(0x8c817b),
+ material(0x35485e),material(0x626e7a),material(0x927c6a)
+];
+const windowMat=material(0xffd98a,.1,.4,0x453013);
+const neonMat=material(0x35dfff,.2,.3,0x0088cc);
+
+// Ground
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,1200),material(0x292d34));
+ground.rotation.x=-Math.PI/2;
+ground.position.set(0,-.8,-400);
+scene.add(ground);
+
+// Road
+const road=new THREE.Mesh(new THREE.PlaneGeometry(23,1100),roadMat);
+road.rotation.x=-Math.PI/2;
+road.position.set(0,-.2,-400);
+scene.add(road);
+
+// Sidewalks
+for(const x of [-14,14]){
+ const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(5,.8,1100),sidewalkMat);
+ sidewalk.position.set(x,-.1,-400);
+ scene.add(sidewalk);
+}
+
+// Road edges and lane markings
+function makeBox(w,h,d,mat,x,y,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ scene.add(m);
+ return m;
+}
+for(const x of [-11.4,11.4])makeBox(.3,.08,1100,neonMat,x,.1,-400);
+
+const laneMarkers=[];
+for(let z=50;z>-1000;z-=23){
+ for(const x of [-3.8,3.8]){
+  laneMarkers.push(makeBox(.16,.06,10,material(0xe4e4dc),x,.02,z));
+ }
+}
+
+// NYC buildings
+const buildings=[];
+const signs=[];
+const colors=[0xff3f8e,0x38dfff,0xffd65c,0x9b7aff];
+
+function makeBuilding(x,z){
+ const w=12+Math.random()*12;
+ const h=25+Math.random()*85;
+ const d=15+Math.random()*20;
+ const group=new THREE.Group();
+ const body=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),
+  buildingMaterials[Math.floor(Math.random()*buildingMaterials.length)]
+ );
+ body.position.y=h/2;
+ body.castShadow=true;
+ body.receiveShadow=true;
+ group.add(body);
+
+ // Rooftop details
+ if(Math.random()>.5){
+  const top=new THREE.Mesh(new THREE.BoxGeometry(w*.35,5,d*.35),material(0x303d4a));
+  top.position.y=h+2.5;
+  group.add(top);
+ }
+
+ // Window rows
+ const rows=Math.floor(h/7);
+ for(let row=0;row<rows;row++){
+  for(let col=0;col<Math.floor(w/3);col++){
+   const win=new THREE.Mesh(new THREE.BoxGeometry(1.15,1.8,.12),windowMat);
+   win.position.set(
+    -w/2+2+col*3,
+    4+row*6,
+    d/2+.07
+   );
+   group.add(win);
+  }
+ }
+
+ // Some colorful storefront signs
+ if(Math.random()>.35){
+  const signColor=colors[Math.floor(Math.random()*colors.length)];
+  const sign=new THREE.Mesh(
+   new THREE.BoxGeometry(w*.75,2.2,.35),
+   material(signColor,.1,.3,signColor)
+  );
+  sign.position.set(0,5,d/2+.3);
+  group.add(sign);
+  signs.push(sign);
+ }
+ group.position.set(x,-.5,z);
+ scene.add(group);
+ buildings.push({group,side:x<0?-1:1});
+}
+
+for(let z=60;z>-1000;z-=35){
+ makeBuilding(-25-Math.random()*8,z);
+ makeBuilding(25+Math.random()*8,z-15);
+}
+
+// Some distant skyline silhouettes
+for(let i=0;i<30;i++){
+ const h=50+Math.random()*100;
+ const b=new THREE.Mesh(
+  new THREE.BoxGeometry(14,h,16),
+  material(0x566879)
+ );
+ b.position.set((Math.random()-.5)*250,h/2-5,-250-Math.random()*500);
+ scene.add(b);
+}
+
+// Player car
+let playerCar;
+let selectedCar='coupe';
+let speed=0;
+let distance=0;
+let coinCount=0;
+let nitro=100;
+let active=false;
+let gameEnded=false;
+let lastTime=performance.now();
+let spawnTimer=0;
+let coinTimer=0;
+const keys={};
+const traffic=[];
+const collectibles=[];
+const wheels=[];
+
+const carOptions={
+ coupe:{name:'SPORT COUPE',color:0x168cff,max:185,accel:75},
+ super:{name:'SUPERCAR',color:0xf52c47,max:245,accel:105},
+ muscle:{name:'MUSCLE GT',color:0xffae24,max:205,accel:90},
+ electric:{name:'ELECTRIC GT',color:0x19d6b1,max:225,accel:95}
 };
 
-const blue=mat(0x183a62,.7,.35);
-const dark=mat(0x101a2b,.65,.4);
-const glass=mat(0x54d9fa,.4,.2,0x075b8a);
-const white=mat(0xdde8f1,.65,.35);
-const yellow=mat(0xffce65,.3,.4,0x77501c);
-
-// Terrain
-function terrainHeight(x,z){
- const hills=
-  Math.sin(x*.012+z*.003)*12+
-  Math.cos(z*.009)*9+
-  Math.sin((x+z)*.018)*5;
- const distance=Math.hypot(x,z+780);
- const flatten=Math.max(0,Math.min(1,(distance-85)/100));
- return -17+hills*flatten;
-}
-
-const terrainGeo=new THREE.PlaneGeometry(1800,2200,110,130);
-terrainGeo.rotateX(-Math.PI/2);
-const pos=terrainGeo.attributes.position;
-for(let i=0;i<pos.count;i++){
- const x=pos.getX(i),z=pos.getZ(i)-350;
- pos.setY(i,terrainHeight(x,z));
-}
-terrainGeo.computeVertexNormals();
-const terrain=new THREE.Mesh(terrainGeo,mat(0x426b4c,0,.95));
-terrain.position.z=-350;
-terrain.receiveShadow=true;
-scene.add(terrain);
-
-// Mountain ridges in the distance
-for(let i=0;i<45;i++){
- const x=(Math.random()-.5)*1400;
- const z=-650-Math.random()*500;
- const h=35+Math.random()*110;
- const mesh=new THREE.Mesh(
-  new THREE.ConeGeometry(35+Math.random()*55,h,5),
-  mat(0x637c8b,0,.95)
- );
- mesh.position.set(x,-10+h/2,z);
- mesh.scale.z=1.6;
- scene.add(mesh);
-}
-
-// Runway flat landing area
-const runwayY=-16;
-const runway=new THREE.Mesh(
- new THREE.BoxGeometry(90,.7,270),
- mat(0x252c35,.1,.9)
-);
-runway.position.set(0,runwayY,-820);
-runway.receiveShadow=true;
-scene.add(runway);
-
-// Runway edge lines
-function line(x,z,w,d,color=0xe7e6d9){
- const m=new THREE.Mesh(new THREE.BoxGeometry(w,.12,d),mat(color));
- m.position.set(x,runwayY+.4,z);
- scene.add(m);
-}
-line(-43,-820,1,260);
-line(43,-820,1,260);
-line(0,-820,1,25,0xffffff);
-for(let z=-700;z>-950;z-=25)line(0,z,2,12,0xffffff);
-
-// Runway lights
-for(let z=-690;z>-960;z-=18){
- for(const x of [-47,47]){
-  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.9,8,8),glass);
-  lamp.position.set(x,runwayY+2,z);
-  scene.add(lamp);
- }
-}
-
-// Jet construction
-const jet=new THREE.Group();
-scene.add(jet);
-
-const fuselage=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.05,10,16),blue);
-fuselage.rotation.x=Math.PI/2;
-fuselage.position.z=-.1;
-fuselage.castShadow=true;
-jet.add(fuselage);
-
-const nose=new THREE.Mesh(new THREE.ConeGeometry(.8,5,16),white);
-nose.rotation.x=-Math.PI/2;
-nose.position.z=-7.4;
-jet.add(nose);
-
-const cockpit=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),glass);
-cockpit.scale.set(.72,.5,2);
-cockpit.position.set(0,1.05,-2.5);
-jet.add(cockpit);
-
-// Wings
-function wing(points,material){
- const shape=new THREE.Shape();
- shape.moveTo(points[0][0],points[0][1]);
- points.slice(1).forEach(p=>shape.lineTo(p[0],p[1]));
- shape.closePath();
- const geo=new THREE.ShapeGeometry(shape);
- const mesh=new THREE.Mesh(geo,material);
- mesh.rotation.x=-Math.PI/2;
- mesh.position.y=-.1;
- jet.add(mesh);
- const back=mesh.clone();back.rotation.x=Math.PI/2;back.position.y=-.1;jet.add(back);
-}
-wing([[-1,-1],[1,-1],[10,2],[9,4],[-1,1]],white);
-
-// Tail wings
-wing([[-.6,3],[.6,3],[4,4],[3.5,5],[-.6,4]],dark);
-
-const fin=new THREE.Mesh(new THREE.BoxGeometry(.25,2.5,3),blue);
-fin.position.set(0,1.2,3.8);
-jet.add(fin);
-
-for(const x of [-1.25,1.25]){
- const engine=new THREE.Mesh(new THREE.CylinderGeometry(.55,.65,4,16),dark);
- engine.rotation.x=Math.PI/2;
- engine.position.set(x,-.45,3.8);
- jet.add(engine);
- const exhaust=new THREE.Mesh(new THREE.CircleGeometry(.42,16),glass);
- exhaust.position.set(x,-.45,5.83);
- jet.add(exhaust);
-}
-
-// Decorative cockpit frame
-const cockpitLine=new THREE.Mesh(new THREE.BoxGeometry(.06,.9,.06),white);
-cockpitLine.position.set(0,1.55,-2.5);
-jet.add(cockpitLine);
-
-// Clouds
-const cloudMaterial=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1});
-const clouds=[];
-for(let i=0;i<100;i++){
+function createCar(type,isPlayer=false){
+ const config=carOptions[type];
  const group=new THREE.Group();
- const x=(Math.random()-.5)*1500;
- const y=95+Math.random()*115;
- const z=-Math.random()*1500+250;
- for(let j=0;j<6;j++){
-  const puff=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),cloudMaterial);
-  const size=5+Math.random()*9;
-  puff.scale.set(size*1.6,size*.75,size);
-  puff.position.set((Math.random()-.5)*22,(Math.random()-.5)*5,(Math.random()-.5)*16);
-  group.add(puff);
+ const paint=material(config.color,.7,.25);
+ const glass=material(0x182c42,.65,.15);
+ const black=material(0x10151c,.2,.6);
+ const light=material(0xfff0c4,.2,.3,0xffbb55);
+ const tail=material(0xff2020,.1,.3,0xff0808);
+
+ // Main body
+ const body=new THREE.Mesh(new THREE.BoxGeometry(2.15,.8,4.4),paint);
+ body.position.y=.9;
+ body.castShadow=true;
+ group.add(body);
+
+ // Hood
+ const hood=new THREE.Mesh(new THREE.BoxGeometry(2,.25,1.2),paint);
+ hood.position.set(0,1.35,-1.35);
+ group.add(hood);
+
+ // Roof
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(1.65,.75,2),paint);
+ roof.position.set(0,1.65,.25);
+ group.add(roof);
+
+ // Windows
+ const frontWindow=new THREE.Mesh(new THREE.BoxGeometry(1.55,.57,.12),glass);
+ frontWindow.position.set(0,1.65,-.79);
+ frontWindow.rotation.x=-.25;
+ group.add(frontWindow);
+
+ const rearWindow=frontWindow.clone();
+ rearWindow.position.z=1.3;
+ rearWindow.rotation.x=.25;
+ group.add(rearWindow);
+
+ // Front and rear lights
+ for(const x of [-.73,.73]){
+  const head=new THREE.Mesh(new THREE.BoxGeometry(.4,.16,.12),light);
+  head.position.set(x,.96,-2.22);
+  group.add(head);
+  const rear=new THREE.Mesh(new THREE.BoxGeometry(.4,.18,.12),tail);
+  rear.position.set(x,.98,2.22);
+  group.add(rear);
  }
- group.position.set(x,y,z);
- scene.add(group);clouds.push(group);
+
+ // Front bumper
+ const bumper=new THREE.Mesh(new THREE.BoxGeometry(2.2,.22,.2),black);
+ bumper.position.set(0,.55,-2.2);
+ group.add(bumper);
+
+ // Wheels
+ for(const x of [-1.12,1.12]){
+  for(const z of [-1.45,1.45]){
+   const wheel=new THREE.Mesh(
+    new THREE.CylinderGeometry(.42,.42,.3,16),
+    black
+   );
+   wheel.rotation.z=Math.PI/2;
+   wheel.position.set(x,.55,z);
+   group.add(wheel);
+   if(isPlayer)wheels.push(wheel);
+  }
+ }
+
+ // Spoiler for supercar
+ if(type==='super'){
+  const spoiler=new THREE.Mesh(new THREE.BoxGeometry(2,.12,.45),black);
+  spoiler.position.set(0,1.65,2.05);
+  group.add(spoiler);
+ }
+
+ // Electric GT details
+ if(type==='electric'){
+  const stripe=new THREE.Mesh(new THREE.BoxGeometry(.12,.04,3.8),neonMat);
+  stripe.position.set(0,1.31,0);
+  group.add(stripe);
+ }
+
+ group.userData.type=type;
+ return group;
 }
 
-// Checkpoint rings
-const rings=[];
-const ringPositions=[
- [0,70,-100],
- [55,105,-260],
- [-65,115,-430],
- [40,80,-590],
- [0,40,-710]
-];
-ringPositions.forEach((p,i)=>{
- const group=new THREE.Group();
- group.position.set(...p);
- const ring=new THREE.Mesh(
-  new THREE.TorusGeometry(13,.65,12,48),
-  mat(0x54eaff,.3,.3,0x00bfff)
- );
- group.add(ring);
- const light=new THREE.PointLight(0x40dfff,5,45);
- group.add(light);
- scene.add(group);
- rings.push({group,x:p[0],y:p[1],z:p[2],passed:false});
+function setPlayerCar(type){
+ if(playerCar)scene.remove(playerCar);
+ wheels.length=0;
+ selectedCar=type;
+ playerCar=createCar(type,true);
+ playerCar.position.set(0,0,5);
+ scene.add(playerCar);
+ $('vehicleName').textContent=carOptions[type].name;
+}
+
+setPlayerCar('coupe');
+
+document.querySelectorAll('.car-choice').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('.car-choice').forEach(b=>b.classList.remove('selected'));
+  button.classList.add('selected');
+  setPlayerCar(button.dataset.car);
+ });
 });
 
-// Player flight state
-const flight={
- position:new THREE.Vector3(0,85,110),
- quaternion:new THREE.Quaternion(),
- speed:95,
- throttle:50,
- pitch:0,
- roll:0,
- yaw:0
-};
-let active=false,paused=false,landed=false;
-let cameraMode=0;
-let passed=0;
-let startTime=0;
-let lastTime=performance.now();
-const keys={};
-const forward=new THREE.Vector3();
-const worldUp=new THREE.Vector3(0,1,0);
-const desiredCamera=new THREE.Vector3();
-const cameraLook=new THREE.Vector3();
-let messageTimer;
+// Traffic
+function spawnTraffic(){
+ const lane=[-7.5,-2.5,2.5,7.5][Math.floor(Math.random()*4)];
+ const types=['coupe','super','muscle','electric'];
+ const type=types[Math.floor(Math.random()*types.length)];
+ const car=createCar(type);
+ car.scale.setScalar(.85);
+ car.position.set(lane,0,-160);
+ scene.add(car);
+ traffic.push({mesh:car,z:-160,lane,speed:Math.random()*18+10});
+}
 
-function notice(text){
+// Coins
+function spawnCoin(){
+ const lane=[-7.5,-2.5,2.5,7.5][Math.floor(Math.random()*4)];
+ const coin=new THREE.Mesh(
+  new THREE.TorusGeometry(.8,.22,10,24),
+  material(0xffd34e,.7,.2,0xffa900)
+ );
+ coin.position.set(lane,1.7,-160);
+ scene.add(coin);
+ collectibles.push(coin);
+}
+
+// Game state
+function showNotice(text){
  $('notice').textContent=text;
  $('notice').style.opacity=1;
- clearTimeout(messageTimer);
- messageTimer=setTimeout(()=>$('notice').style.opacity=0,1800);
+ clearTimeout(showNotice.timer);
+ showNotice.timer=setTimeout(()=>$('notice').style.opacity=0,1100);
 }
 
-function startFlight(){
- active=true;paused=false;startTime=performance.now();
- $('menu').style.display='none';
+function startGame(){
+ active=true;
+ gameEnded=false;
+ speed=0;distance=0;coinCount=0;nitro=100;
+ spawnTimer=0;coinTimer=0;
+ $('overlay').style.display='none';
+ $('gameover').style.display='none';
  $('hud').style.display='block';
- notice('ENGINES ONLINE');
+ $('distance').textContent='0';
+ $('coins').textContent='0';
+ showNotice('RACE START!');
 }
 
-$('start').onclick=startFlight;
+$('startBtn').addEventListener('click',startGame);
 
-function resumeFlight(){
- paused=false;
- $('pause').style.display='none';
+function clearObjects(){
+ traffic.forEach(o=>scene.remove(o.mesh));
+ collectibles.forEach(o=>scene.remove(o));
+ traffic.length=0;
+ collectibles.length=0;
 }
 
+function restartGame(){
+ clearObjects();
+ playerCar.position.set(0,0,5);
+ playerCar.rotation.set(0,0,0);
+ startGame();
+}
+
+function backToMenu(){
+ active=false;
+ clearObjects();
+ $('gameover').style.display='none';
+ $('hud').style.display='none';
+ $('overlay').style.display='flex';
+}
+
+function crash(){
+ active=false;
+ gameEnded=true;
+ $('gameover').style.display='flex';
+ $('finalScore').textContent=
+  'Distance: '+Math.floor(distance)+' m | Coins: '+coinCount+
+  ' | Vehicle: '+carOptions[selectedCar].name;
+}
+
+function update(dt){
+ if(!active)return;
+
+ const config=carOptions[selectedCar];
+ const accelerating=keys.w||keys.arrowup;
+ const braking=keys.s||keys.arrowdown;
+ const left=keys.a||keys.arrowleft;
+ const right=keys.d||keys.arrowright;
+ const boosting=keys.shift&&nitro>0&&accelerating;
+
+ if(accelerating)speed+=config.accel*dt;
+ else speed-=28*dt;
+
+ if(braking)speed-=100*dt;
+ if(boosting){speed+=100*dt;nitro-=28*dt}
+ else nitro+=8*dt;
+
+ speed=THREE.MathUtils.clamp(speed,0,config.max+(boosting?60:0));
+ nitro=THREE.MathUtils.clamp(nitro,0,100);
+
+ // Steering
+ const steerSpeed=10*(.4+speed/config.max*.6);
+ if(left)playerCar.position.x-=steerSpeed*dt;
+ if(right)playerCar.position.x+=steerSpeed*dt;
+ playerCar.position.x=THREE.MathUtils.clamp(playerCar.position.x,-9.5,9.5);
+
+ const steerTilt=left?.13:right?-.13:0;
+ playerCar.rotation.z=THREE.MathUtils.lerp(playerCar.rotation.z,steerTilt,dt*7);
+
+ // Wheels
+ wheels.forEach(w=>w.rotation.x-=speed*dt*.03);
+
+ const worldSpeed=speed*.14;
+ distance+=speed*dt/3.6;
+ $('speed').textContent=Math.round(speed);
+ $('distance').textContent=Math.floor(distance);
+ $('coins').textContent=coinCount;
+ $('nitroFill').style.width=nitro+'%';
+
+ // Road markings move toward player
+ laneMarkers.forEach(marker=>{
+  marker.position.z+=worldSpeed*dt;
+  if(marker.position.z>15)marker.position.z-=1050;
+ });
+
+ // Buildings move to create endless city
+ buildings.forEach(building=>{
+  building.group.position.z+=worldSpeed*dt;
+  if(building.group.position.z>45){
+   building.group.position.z-=1050;
+  }
+ });
+
+ // Traffic spawning
+ spawnTimer+=dt;
+ if(spawnTimer>Math.max(.7,2.0-speed/230)){
+  spawnTimer=0;
+  spawnTraffic();
+ }
+
+ // Traffic movement and collisions
+ for(let i=traffic.length-1;i>=0;i--){
+  const obj=traffic[i];
+  obj.z+=worldSpeed*dt-obj.speed*dt*.18;
+  obj.mesh.position.z=obj.z;
+
+  if(Math.abs(obj.z-playerCar.position.z)<3.2&&
+     Math.abs(obj.mesh.position.x-playerCar.position.x)<2.2){
+   crash();
+   return;
+  }
+  if(obj.z>20){
+   scene.remove(obj.mesh);
+   traffic.splice(i,1);
+  }
+ }
+
+ // Coin spawning
+ coinTimer+=dt;
+ if(coinTimer>1.3){
+  coinTimer=0;
+  spawnCoin();
+ }
+
+ for(let i=collectibles.length-1;i>=0;i--){
+  const coin=collectibles[i];
+  coin.position.z+=worldSpeed*dt;
+  coin.rotation.y+=dt*3;
+  coin.rotation.x+=dt*1.5;
+
+  if(Math.abs(coin.position.z-playerCar.position.z)<2.5&&
+     Math.abs(coin.position.x-playerCar.position.x)<2){
+   coinCount++;
+   scene.remove(coin);
+   collectibles.splice(i,1);
+   showNotice('+1 COIN');
+   continue;
+  }
+
+  if(coin.position.z>20){
+   scene.remove(coin);
+   collectibles.splice(i,1);
+  }
+ }
+
+ // Nitro visual effect
+ if(boosting){
+  playerCar.scale.set(1+Math.random()*.025,1,1);
+ }else{
+  playerCar.scale.set(1,1,1);
+ }
+
+ // Camera follows the player
+ const target=new THREE.Vector3(playerCar.position.x*.5,6.5,14);
+ camera.position.lerp(target,dt*4);
+ camera.lookAt(playerCar.position.x*.25,1,-18);
+}
+
+// Controls
 document.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();
  keys[k]=true;
- if(e.code==='Space')e.preventDefault();
- if(k==='r'&&active)restart();
- if(k==='c'&&active){
-  cameraMode=(cameraMode+1)%3;
-  $('cameraMode').textContent=['CHASE','COCKPIT','WIDE'][cameraMode];
- }
- if(k==='escape'&&active&&!landed){
-  paused=!paused;
-  $('pause').style.display=paused?'flex':'none';
- }
+ if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
+ if(k==='r'&&active)restartGame();
 });
 document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
 document.querySelectorAll('[data-key]').forEach(button=>{
- const k=button.dataset.key;
- button.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});
- ['pointerup','pointerleave','pointercancel'].forEach(ev=>
-  button.addEventListener(ev,()=>keys[k]=false)
- );
+ const key=button.dataset.key;
+ button.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true});
+ ['pointerup','pointerleave','pointercancel'].forEach(event=>{
+  button.addEventListener(event,()=>keys[key]=false);
+ });
 });
 
-function restart(){
- flight.position.set(0,85,110);
- flight.quaternion.identity();
- flight.speed=95;flight.throttle=50;
- flight.pitch=flight.roll=flight.yaw=0;
- passed=0;landed=false;
- rings.forEach(r=>{r.passed=false;r.group.visible=true});
- $('rings').textContent='0 / 5';
- $('status').textContent='IN FLIGHT';
- $('result').style.display='none';
- startTime=performance.now();
- notice('FLIGHT RESTARTED');
-}
-
-function updateFlight(dt){
- if(!active||paused||landed)return;
-
- // Control inputs
- const pitchInput=(keys.w?1:0)-(keys.s?1:0);
- const rollInput=(keys.a?1:0)-(keys.d?1:0);
- const yawInput=(keys.q?1:0)-(keys.e?1:0);
-
- if(keys.shift)flight.throttle+=30*dt;
- if(keys.control)flight.throttle-=30*dt;
- flight.throttle=THREE.MathUtils.clamp(flight.throttle,0,100);
-
- // Aircraft turning and rotation
- flight.pitch+=pitchInput*0.75*dt;
- flight.roll+=rollInput*1.15*dt;
- flight.yaw+=yawInput*.5*dt;
-
- // Roll naturally levels when no input
- if(!rollInput)flight.roll*=Math.exp(-.65*dt);
- flight.roll=THREE.MathUtils.clamp(flight.roll,-1.15,1.15);
- flight.pitch=THREE.MathUtils.clamp(flight.pitch,-.85,.85);
-
- // Banked turns
- flight.yaw+=Math.sin(flight.roll)*.7*dt;
-
- // Orientation: yaw, pitch, roll
- const euler=new THREE.Euler(
-  flight.pitch,
-  flight.yaw,
-  -flight.roll,
-  'YXZ'
- );
- flight.quaternion.setFromEuler(euler);
- jet.quaternion.copy(flight.quaternion);
-
- // Speed and air brake
- const targetSpeed=55+flight.throttle*2.7;
- const braking=keys[' '];
- const adjustedSpeed=braking?Math.max(35,targetSpeed*.62):targetSpeed;
- flight.speed+=(adjustedSpeed-flight.speed)*Math.min(1,dt*.35);
-
- // Flight direction
- forward.set(0,0,-1).applyQuaternion(flight.quaternion).normalize();
-
- // Arcade lift and gravity
- const lift=(flight.speed/150)*9.81;
- const verticalEffect=forward.y*flight.speed;
- const verticalSpeed=verticalEffect+(lift-9.81)*.08;
- flight.position.addScaledVector(forward,flight.speed*dt);
- flight.position.y+=verticalSpeed*dt;
-
- // Avoid inverted flight becoming uncontrollable
- if(flight.position.y<terrainHeight(flight.position.x,flight.position.z)+5){
-  flight.position.y=terrainHeight(flight.position.x,flight.position.z)+5;
-  flight.speed=Math.max(35,flight.speed*.88);
-  notice('LOW ALTITUDE');
- }
-
- jet.position.copy(flight.position);
-
- // Camera
- if(cameraMode===1){
-  const cockpitOffset=new THREE.Vector3(0,1.7,-2.4).applyQuaternion(flight.quaternion);
-  camera.position.copy(flight.position).add(cockpitOffset);
-  camera.quaternion.copy(flight.quaternion);
- }else{
-  const offset=cameraMode===2?
-   new THREE.Vector3(0,14,38):
-   new THREE.Vector3(0,7,23);
-  offset.applyQuaternion(flight.quaternion);
-  desiredCamera.copy(flight.position).add(offset);
-  camera.position.lerp(desiredCamera,Math.min(1,dt*4));
-  cameraLook.copy(flight.position).addScaledVector(forward,18);
-  camera.lookAt(cameraLook);
- }
-
- // Checkpoint collection
- for(const ring of rings){
-  if(ring.passed)continue;
-  if(flight.position.distanceTo(ring.group.position)<17){
-   ring.passed=true;
-   ring.group.visible=false;
-   passed++;
-   $('rings').textContent=passed+' / 5';
-   notice('CHECKPOINT '+passed+' / 5');
-  }
- }
-
- // HUD
- $('speed').textContent=Math.round(flight.speed*3.6).toString().padStart(3,'0');
- $('altitude').textContent=Math.max(0,Math.round((flight.position.y+17)*1.5)).toString().padStart(3,'0');
- $('throttle').textContent=Math.round(flight.throttle).toString().padStart(3,'0');
-
- // Landing detection: slow, low, level and inside runway
- const overRunway=
-  Math.abs(flight.position.x)<35&&
-  flight.position.z<-690&&flight.position.z>-950;
- const terrainNearRunway=flight.position.y<5;
- const level=flight.pitch>-.15&&flight.pitch<.15&&Math.abs(flight.roll)<.2;
- const slow=flight.speed<95;
-
- if(overRunway&&terrainNearRunway&&level&&slow&&passed>=3){
-  landed=true;
-  $('status').textContent='LANDED';
-  $('resultText').textContent='You collected '+passed+' checkpoints and completed the flight in '+Math.round((performance.now()-startTime)/1000)+' seconds.';
-  $('result').style.display='flex';
-  notice('LANDING SUCCESSFUL');
- }
-
- // Terrain collision outside landing zone
- if(flight.position.y<terrainHeight(flight.position.x,flight.position.z)+2&&!overRunway){
-  flight.speed=0;
-  active=false;
-  $('status').textContent='FLIGHT ENDED';
-  $('resultText').textContent='You reached the terrain. Restart your flight and try again.';
-  $('result').style.display='flex';
- }
-}
-
-// Animated clouds
+// Main loop
 function animate(now){
  requestAnimationFrame(animate);
  const dt=Math.min((now-lastTime)/1000,.04);
  lastTime=now;
-
- updateFlight(dt);
-
- const t=now*.00015;
- clouds.forEach((cloud,i)=>{
-  cloud.position.x+=Math.sin(t+i)*.006;
- });
-
- rings.forEach((ring,i)=>{
-  ring.group.rotation.z+=dt*.15;
- });
-
+ update(dt);
  renderer.render(scene,camera);
 }
 requestAnimationFrame(animate);
 
+// Resize
 addEventListener('resize',()=>{
  camera.aspect=innerWidth/innerHeight;
  camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 });
 
-$('loading').style.display='none';
-$('menu').style.display='flex';
+// Initial camera
+camera.position.set(0,6.5,14);
+camera.lookAt(0,1,-18);
 </script>
 </body>
 </html>
+
