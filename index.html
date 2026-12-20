@@ -4,383 +4,557 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CALCULUS™ — Precision Redefined</title>
+<title>CHRONOS™ — Elite Time Studio</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root{
- --gold:#c9a45c;
- --gold2:#f0d69b;
- --bg:#090909;
- --panel:#121212;
- --border:#29251d;
- --muted:#77736b;
+ --gold:#d5b36a;
+ --gold2:#f2dda7;
+ --gold3:#80612f;
+ --bg:#080909;
+ --panel:rgba(22,22,20,.82);
+ --border:rgba(213,179,106,.19);
+ --muted:#85847d;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:#f5f1e8;
- font-family:'DM Sans',Arial,sans-serif;
- min-height:100vh;
+ margin:0;background:var(--bg);color:#f5f0e5;
+ font-family:'DM Sans',sans-serif;min-height:100vh;
+ background-image:
+ radial-gradient(ellipse at 50% -20%,#44331c55,transparent 55%),
+ radial-gradient(ellipse at 100% 80%,#3b2b1730,transparent 45%);
 }
+button,input,select{font:inherit}
+button{cursor:pointer}
 header{
- height:76px;border-bottom:1px solid var(--border);
+ height:78px;border-bottom:1px solid var(--border);
  display:flex;align-items:center;justify-content:space-between;
- padding:0 7%;background:#0d0d0d;
+ padding:0 6%;background:#090909c9;backdrop-filter:blur(20px);
+ position:sticky;top:0;z-index:10;
 }
-.logo{font-size:23px;font-weight:700;letter-spacing:3px}
+.logo{font-size:22px;font-weight:700;letter-spacing:4px}
 .logo span{color:var(--gold)}
-.header-tag{color:var(--muted);font-size:10px;letter-spacing:2px}
-main{max-width:1100px;margin:55px auto;padding:20px}
-.hero{text-align:center;margin-bottom:38px}
-.eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px}
-h1{
- font-family:'Playfair Display',serif;font-size:43px;
- font-weight:600;margin:12px 0;
-}
+.header-right{display:flex;align-items:center;gap:14px}
+.live-pill{font-size:10px;color:#b8d5a5;letter-spacing:1.5px}
+.live-dot{display:inline-block;width:7px;height:7px;background:#a4c985;border-radius:50%;margin-right:7px;box-shadow:0 0 12px #a4c985}
+main{max-width:1250px;margin:auto;padding:40px 24px 60px}
+.hero{text-align:center;margin:15px 0 36px}
+.eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);font-weight:600}
+h1{font-family:'Playfair Display',serif;font-size:43px;font-weight:500;margin:13px 0 7px}
 .subtitle{color:var(--muted);font-size:13px}
-.layout{
- display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);
- gap:22px;align-items:start;
+.clock-card{
+ position:relative;overflow:hidden;text-align:center;
+ background:linear-gradient(140deg,#1d1a13,#10100e 65%,#17130e);
+ border:1px solid #735b32;border-radius:22px;padding:35px 20px;
+ box-shadow:0 20px 70px #0008,inset 0 1px #ffffff12;
+ margin-bottom:22px;
+}
+.clock-card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 0%,#d4ad5630,transparent 65%);
+}
+.clock-label{position:relative;color:var(--gold);font-size:10px;letter-spacing:4px}
+.clock-time{
+ position:relative;font-size:clamp(48px,9vw,88px);
+ letter-spacing:4px;font-weight:500;margin:12px 0 3px;
+ font-variant-numeric:tabular-nums;
+ text-shadow:0 0 35px #d5b36a33;
+}
+.clock-date{position:relative;color:#b4a78b;font-size:12px;letter-spacing:2px}
+.clock-city{position:relative;color:var(--gold);font-size:10px;letter-spacing:3px;margin-top:18px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
 }
 .card{
  background:var(--panel);border:1px solid var(--border);
- border-radius:17px;padding:22px;
- box-shadow:0 20px 70px #0008;
+ border-radius:17px;padding:23px;
+ box-shadow:0 15px 50px #0005,inset 0 1px #ffffff08;
+ backdrop-filter:blur(14px);
 }
-.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
-.section-title{font-size:12px;letter-spacing:2px;color:var(--gold)}
-.mode{
- background:#211d15;border:1px solid #554323;
- color:var(--gold2);padding:9px 13px;border-radius:8px;
- font-size:11px;cursor:pointer;
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.card-title{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:700}
+.card-icon{font-size:18px;color:var(--gold)}
+.big-time{
+ font-size:42px;text-align:center;font-weight:500;
+ font-variant-numeric:tabular-nums;letter-spacing:2px;
+ margin:22px 0 17px;
 }
-.display{
- background:#090909;border:1px solid #29251d;
- border-radius:12px;padding:22px 18px;margin-bottom:17px;
- text-align:right;min-height:110px;
- display:flex;flex-direction:column;justify-content:center;
+.sub-display{text-align:center;color:var(--muted);font-size:11px;margin-top:-10px;margin-bottom:20px}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.btn{
+ padding:10px 17px;border-radius:9px;
+ border:1px solid var(--border);background:#201c15;color:#e8d4a7;
+ font-size:11px;font-weight:600;letter-spacing:.5px;
+ transition:.2s;
 }
-#expression{color:var(--muted);font-size:13px;min-height:20px;overflow-wrap:anywhere}
-#result{font-size:36px;font-weight:500;overflow-wrap:anywhere;margin-top:8px}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.key{
- height:57px;border:1px solid #302c23;border-radius:10px;
- background:#1b1a17;color:#eee8dc;font-size:17px;
- cursor:pointer;transition:.15s;
+.btn:hover{background:#393020;border-color:var(--gold);transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(135deg,#a77b38,#e2c47e);color:#171108;border:0}
+.btn.gold:hover{filter:brightness(1.12)}
+.btn.danger{color:#dba69b}
+.laps{margin-top:18px;max-height:120px;overflow:auto}
+.lap{
+ display:flex;justify-content:space-between;padding:8px 3px;
+ border-bottom:1px solid #ffffff0d;font-size:12px;color:#aaa;
 }
-.key:hover{background:#30291d;border-color:var(--gold)}
-.key:active{transform:scale(.96)}
-.key.operator{color:var(--gold2);background:#211e18}
-.key.special{color:#d8b4a1;background:#241c19}
-.key.equals{
- background:linear-gradient(135deg,#a77e38,#e0bd79);
- color:#100d08;border:0;font-weight:700;
+.lap strong{color:var(--gold2)}
+.timer-inputs{display:flex;align-items:center;justify-content:center;gap:9px;margin:20px 0}
+.time-field{display:flex;flex-direction:column;align-items:center;gap:7px}
+.time-field input{
+ width:75px;background:#0d0d0c;color:var(--gold2);
+ border:1px solid var(--border);border-radius:9px;
+ padding:12px 5px;text-align:center;font-size:23px;outline:none;
 }
-.key.equals:hover{filter:brightness(1.12)}
-.science{
- display:none;grid-template-columns:repeat(4,1fr);
- gap:8px;margin-bottom:10px;
+.time-field input:focus{border-color:var(--gold)}
+.time-field label{font-size:9px;color:var(--muted);letter-spacing:1px}
+.colon{font-size:25px;color:var(--gold);margin-top:-17px}
+.timer-display{display:none;text-align:center;margin:24px 0}
+.timer-display .big-time{margin:5px 0}
+.progress{
+ height:5px;background:#29251d;border-radius:10px;overflow:hidden;margin:17px 0;
 }
-.science.show{display:grid}
-.science .key{height:43px;font-size:12px}
-.history-list{max-height:300px;overflow-y:auto}
-.history-item{
- padding:12px 0;border-bottom:1px solid #29251d;
- display:flex;justify-content:space-between;gap:12px;
- font-size:12px;cursor:pointer;
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#9a7037,#f0d99b);transition:width .3s}
+.timer-status{text-align:center;font-size:11px;color:var(--muted);margin:10px}
+.focus-modes{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:17px}
+.focus-modes button{font-size:10px;padding:8px 12px}
+.event-form{display:flex;gap:8px;flex-wrap:wrap}
+.event-form input{
+ min-width:0;flex:1;background:#0d0d0c;color:white;
+ border:1px solid var(--border);border-radius:8px;padding:11px;
+ outline:none;font-size:12px;
 }
-.history-item:hover{color:var(--gold2)}
-.history-expression{color:var(--muted);overflow-wrap:anywhere}
-.history-result{color:var(--gold2);font-weight:600}
-.empty{color:var(--muted);font-size:12px;padding:15px 0}
-.clear{
- border:0;background:transparent;color:var(--muted);
- font-size:11px;cursor:pointer;
+.event-form input:focus{border-color:var(--gold)}
+.event-list{margin-top:15px;display:grid;gap:9px}
+.event{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ background:#0e0e0c;border:1px solid #ffffff10;border-radius:10px;padding:12px;
 }
-.clear:hover{color:var(--gold)}
-footer{text-align:center;color:#57534b;font-size:10px;letter-spacing:2px;padding:35px}
-@media(max-width:720px){
- main{margin:30px auto;padding:13px}
- .layout{grid-template-columns:1fr}
+.event-name{font-size:12px;font-weight:600}
+.event-time{font-size:10px;color:var(--gold);margin-top:4px}
+.event-count{font-size:12px;color:var(--gold2);text-align:right}
+.event-delete{background:none;border:0;color:#9c7468;font-size:17px}
+.world-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.world{
+ background:#0e0e0c;border:1px solid #ffffff10;border-radius:10px;padding:13px;
+}
+.world-city{font-size:10px;color:var(--muted);letter-spacing:1px}
+.world-time{font-size:20px;color:var(--gold2);margin-top:7px;font-variant-numeric:tabular-nums}
+.world-date{font-size:10px;color:#777;margin-top:3px}
+footer{text-align:center;padding:35px;color:#6b6251;font-size:10px;letter-spacing:3px}
+.hidden{display:none!important}
+@media(max-width:750px){
+ main{padding:25px 14px}
+ .grid{grid-template-columns:1fr}
  h1{font-size:34px}
- header{padding:0 5%}
- .header-tag{font-size:8px}
- .key{height:53px}
+ header{padding:0 18px}
+ .clock-card{padding:27px 12px}
+ .card{padding:18px}
+ .header-right{gap:6px}
 }
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">CALCULUS<span>™</span></div>
- <div class="header-tag">PRECISION REDEFINED</div>
+ <div class="logo">CHRONOS<span>™</span></div>
+ <div class="header-right">
+  <span class="live-pill"><i class="live-dot"></i>LIVE SYSTEM</span>
+ </div>
 </header>
 
 <main>
  <div class="hero">
-  <div class="eyebrow">THE ART OF CALCULATION</div>
-  <h1>Calculate with precision.</h1>
-  <p class="subtitle">A refined calculation experience.</p>
+  <div class="eyebrow">THE ELITE TIME STUDIO</div>
+  <h1>Master every moment.</h1>
+  <p class="subtitle">Precision, elegance and complete control over your time.</p>
  </div>
 
- <div class="layout">
+ <section class="clock-card">
+  <div class="clock-label">YOUR LOCAL TIME</div>
+  <div class="clock-time" id="liveClock">00:00:00</div>
+  <div class="clock-date" id="liveDate">LOADING DATE...</div>
+  <div class="clock-city">LOCAL TIMEZONE · AUTO DETECTED</div>
+ </section>
+
+ <div class="grid">
+
+  <!-- STOPWATCH -->
   <section class="card">
-   <div class="topline">
-    <div class="section-title">CALCULATOR</div>
-    <button class="mode" id="scienceToggle">SCIENTIFIC MODE +</button>
+   <div class="card-head">
+    <div class="card-title">01 / STOPWATCH</div>
+    <div class="card-icon">◷</div>
    </div>
-
-   <div class="display">
-    <div id="expression"></div>
-    <div id="result">0</div>
+   <div class="big-time" id="stopwatch">00:00.00</div>
+   <div class="sub-display">HOURS : MINUTES : SECONDS . CENTISECONDS</div>
+   <div class="actions">
+    <button class="btn gold" id="swStart">START</button>
+    <button class="btn" id="swLap">LAP</button>
+    <button class="btn danger" id="swReset">RESET</button>
    </div>
+   <div class="laps" id="laps"></div>
+  </section>
 
-   <div class="science" id="science">
-    <button class="key" data-fn="sin">sin</button>
-    <button class="key" data-fn="cos">cos</button>
-    <button class="key" data-fn="tan">tan</button>
-    <button class="key" data-fn="sqrt">√</button>
-    <button class="key" data-fn="log">log</button>
-    <button class="key" data-fn="ln">ln</button>
-    <button class="key" data-fn="square">x²</button>
-    <button class="key" data-fn="pi">π</button>
-    <button class="key" data-fn="fact">x!</button>
-    <button class="key" data-fn="inv">1/x</button>
-    <button class="key" data-fn="abs">|x|</button>
-    <button class="key" data-fn="e">e</button>
+  <!-- TIMER -->
+  <section class="card">
+   <div class="card-head">
+    <div class="card-title">02 / COUNTDOWN TIMER</div>
+    <div class="card-icon">⌛</div>
    </div>
-
-   <div class="keys">
-    <button class="key special" data-action="clear">AC</button>
-    <button class="key special" data-action="delete">DEL</button>
-    <button class="key operator" data-value="(">(</button>
-    <button class="key operator" data-value=")">)</button>
-
-    <button class="key" data-value="7">7</button>
-    <button class="key" data-value="8">8</button>
-    <button class="key" data-value="9">9</button>
-    <button class="key operator" data-value="/">÷</button>
-
-    <button class="key" data-value="4">4</button>
-    <button class="key" data-value="5">5</button>
-    <button class="key" data-value="6">6</button>
-    <button class="key operator" data-value="*">×</button>
-
-    <button class="key" data-value="1">1</button>
-    <button class="key" data-value="2">2</button>
-    <button class="key" data-value="3">3</button>
-    <button class="key operator" data-value="-">−</button>
-
-    <button class="key" data-value="0">0</button>
-    <button class="key" data-value=".">.</button>
-    <button class="key equals" data-action="equals">=</button>
-    <button class="key operator" data-value="+">+</button>
-
-    <button class="key operator" data-value="%">%</button>
-    <button class="key operator" data-value="^">xʸ</button>
-    <button class="key operator" data-value="π">π</button>
-    <button class="key operator" data-value="e">e</button>
+   <div id="timerSetup">
+    <div class="timer-inputs">
+     <div class="time-field">
+      <input id="hours" type="number" min="0" max="99" value="0">
+      <label>HOURS</label>
+     </div>
+     <span class="colon">:</span>
+     <div class="time-field">
+      <input id="minutes" type="number" min="0" max="59" value="25">
+      <label>MINUTES</label>
+     </div>
+     <span class="colon">:</span>
+     <div class="time-field">
+      <input id="seconds" type="number" min="0" max="59" value="0">
+      <label>SECONDS</label>
+     </div>
+    </div>
+    <div class="actions">
+     <button class="btn" data-preset="300">5 MIN</button>
+     <button class="btn" data-preset="600">10 MIN</button>
+     <button class="btn" data-preset="1500">25 MIN</button>
+    </div>
+   </div>
+   <div class="timer-display" id="timerDisplay">
+    <div class="big-time" id="timerText">25:00</div>
+    <div class="progress"><div class="progress-fill" id="timerProgress"></div></div>
+    <div class="timer-status" id="timerStatus">READY</div>
+   </div>
+   <div class="actions" style="margin-top:18px">
+    <button class="btn gold" id="timerStart">START TIMER</button>
+    <button class="btn" id="timerPause">PAUSE</button>
+    <button class="btn danger" id="timerReset">RESET</button>
    </div>
   </section>
 
-  <aside class="card">
-   <div class="topline">
-    <div class="section-title">HISTORY</div>
-    <button class="clear" id="clearHistory">CLEAR ALL</button>
+  <!-- POMODORO -->
+  <section class="card">
+   <div class="card-head">
+    <div class="card-title">03 / FOCUS SESSION</div>
+    <div class="card-icon">✧</div>
    </div>
-   <div id="history" class="history-list">
-    <div class="empty">Your calculations will appear here.</div>
+   <div class="focus-modes">
+    <button class="btn gold" data-focus="1500">FOCUS · 25M</button>
+    <button class="btn" data-focus="300">SHORT BREAK · 5M</button>
+    <button class="btn" data-focus="900">LONG BREAK · 15M</button>
    </div>
-  </aside>
+   <div class="big-time" id="focusText">25:00</div>
+   <div class="timer-status" id="focusStatus">READY TO FOCUS</div>
+   <div class="progress"><div class="progress-fill" id="focusProgress"></div></div>
+   <div class="actions">
+    <button class="btn gold" id="focusStart">START</button>
+    <button class="btn" id="focusPause">PAUSE</button>
+    <button class="btn danger" id="focusReset">RESET</button>
+   </div>
+  </section>
+
+  <!-- COUNTDOWNS -->
+  <section class="card">
+   <div class="card-head">
+    <div class="card-title">04 / EVENT COUNTDOWNS</div>
+    <div class="card-icon">◇</div>
+   </div>
+   <div class="event-form">
+    <input id="eventName" placeholder="Event name">
+    <input id="eventDate" type="datetime-local">
+    <button class="btn gold" id="addEvent">ADD</button>
+   </div>
+   <div class="event-list" id="eventList">
+    <div class="empty" style="color:var(--muted);font-size:11px">No events yet. Create your first countdown.</div>
+   </div>
+  </section>
+
+  <!-- WORLD CLOCKS -->
+  <section class="card" style="grid-column:1/-1">
+   <div class="card-head">
+    <div class="card-title">05 / WORLD CLOCKS</div>
+    <div class="card-icon">◎</div>
+   </div>
+   <div class="world-list" id="worldList"></div>
+  </section>
  </div>
 </main>
 
-<footer>CALCULUS™ · EST. 2026 · PRECISION IN EVERY DETAIL</footer>
+<footer>CHRONOS™ · ELITE TIME STUDIO · EVERY SECOND MATTERS</footer>
 
 <script>
-const result=document.getElementById("result");
-const expression=document.getElementById("expression");
-const science=document.getElementById("science");
-const historyBox=document.getElementById("history");
-let current="";
-let history=[];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 
-function show(){
- result.textContent=current||"0";
+function updateClock(){
+ const now=new Date();
+ $("liveClock").textContent=now.toLocaleTimeString("en-GB");
+ $("liveDate").textContent=now.toLocaleDateString("en-GB",{
+  weekday:"long",day:"numeric",month:"long",year:"numeric"
+ }).toUpperCase();
 }
-function add(value){
- if(current==="Error")current="";
- current+=value;
- show();
-}
-function clear(){
- current="";
- expression.textContent="";
- show();
-}
-function del(){
- current=current.slice(0,-1);
- show();
-}
+updateClock();
+setInterval(updateClock,250);
 
-// Safe arithmetic parser: no eval() or Function().
-function calculate(source){
- const s=source.replace(/π/g,"pi").replace(/×/g,"*").replace(/÷/g,"/");
- let pos=0;
- function spaces(){while(s[pos]===" ")pos++}
- function eat(c){spaces();if(s[pos]===c){pos++;return true}return false}
- function number(){
-  spaces();
-  if(eat("+"))return number();
-  if(eat("-"))return -number();
-  if(eat("(")){
-   const v=addSub();
-   if(!eat(")"))throw Error("Missing )");
-   return v;
+// STOPWATCH
+let swRunning=false,swStartTime=0,swElapsed=0,swFrame=null,lapCount=0;
+function swFormat(ms){
+ const cs=Math.floor(ms/10)%100;
+ const sec=Math.floor(ms/1000)%60;
+ const min=Math.floor(ms/60000)%60;
+ const hr=Math.floor(ms/3600000);
+ return `${pad(hr)}:${pad(min)}:${pad(sec)}.${pad(cs)}`;
+}
+function swRender(){
+ const now=swElapsed+(swRunning?performance.now()-swStartTime:0);
+ $("stopwatch").textContent=swFormat(now);
+}
+function swLoop(){
+ swRender();
+ if(swRunning)swFrame=requestAnimationFrame(swLoop);
+}
+$("swStart").onclick=()=>{
+ if(!swRunning){
+  swRunning=true;swStartTime=performance.now();
+  $("swStart").textContent="PAUSE";
+  swLoop();
+ }else{
+  swElapsed+=performance.now()-swStartTime;
+  swRunning=false;cancelAnimationFrame(swFrame);
+  $("swStart").textContent="RESUME";swRender();
+ }
+};
+$("swLap").onclick=()=>{
+ if(!swRunning)return;
+ const time=swElapsed+performance.now()-swStartTime;
+ lapCount++;
+ const row=document.createElement("div");
+ row.className="lap";
+ const label=document.createElement("span");
+ label.textContent="LAP "+lapCount;
+ const value=document.createElement("strong");
+ value.textContent=swFormat(time);
+ row.append(label,value);
+ $("laps").prepend(row);
+};
+$("swReset").onclick=()=>{
+ swRunning=false;swElapsed=0;lapCount=0;
+ cancelAnimationFrame(swFrame);
+ $("swStart").textContent="START";
+ $("laps").innerHTML="";swRender();
+};
+
+// TIMER
+let timerInterval=null,timerRemaining=1500,timerTotal=1500,timerEnd=0,timerRunning=false;
+function timerText(seconds){
+ return `${pad(Math.floor(seconds/3600))}:${pad(Math.floor(seconds/60)%60)}:${pad(seconds%60)}`;
+}
+function timerDraw(){
+ $("timerText").textContent=timerText(timerRemaining);
+ $("timerProgress").style.width=(timerTotal?100*(1-timerRemaining/timerTotal):0)+"%";
+}
+function timerStop(){
+ clearInterval(timerInterval);timerInterval=null;timerRunning=false;
+}
+function timerTick(){
+ timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
+ timerDraw();
+ if(timerRemaining<=0){
+  timerStop();
+  $("timerStatus").textContent="TIME IS UP";
+  notify("Your countdown has finished.");
+ }
+}
+function timerStart(){
+ if(timerRunning)return;
+ if(timerRemaining<=0)timerRemaining=timerTotal;
+ if(!timerRemaining)return;
+ timerRunning=true;timerEnd=Date.now()+timerRemaining*1000;
+ $("timerStatus").textContent="COUNTING DOWN";
+ $("timerSetup").classList.add("hidden");
+ $("timerDisplay").style.display="block";
+ timerTick();timerInterval=setInterval(timerTick,200);
+}
+function timerPause(){
+ if(!timerRunning)return;
+ timerTick();timerStop();
+ $("timerStatus").textContent="PAUSED";
+}
+function timerReset(){
+ timerStop();
+ timerRemaining=timerTotal;
+ $("timerSetup").classList.remove("hidden");
+ $("timerDisplay").style.display="none";
+ $("timerStatus").textContent="READY";
+}
+function setTimer(sec){
+ timerStop();timerTotal=sec;timerRemaining=sec;
+ $("hours").value=Math.floor(sec/3600);
+ $("minutes").value=Math.floor(sec/60)%60;
+ $("seconds").value=sec%60;
+ $("timerSetup").classList.remove("hidden");
+ $("timerDisplay").style.display="none";
+}
+$("timerStart").onclick=()=>{
+ if(!timerRunning&&$("timerSetup").classList.contains("hidden")){
+  timerStart();return;
+ }
+ if(!timerRunning){
+  const h=Number($("hours").value),m=Number($("minutes").value),s=Number($("seconds").value);
+  if(![h,m,s].every(Number.isFinite)||h<0||m<0||s<0||h>99||m>59||s>59){
+   $("timerStatus").textContent="ENTER A VALID TIME";return;
   }
-  const match=s.slice(pos).match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
-  if(match){pos+=match[0].length;return Number(match[0])}
-  const name=s.slice(pos).match(/^(pi|e)\b/i);
-  if(name){pos+=name[0].length;return name[0].toLowerCase()==="pi"?Math.PI:Math.E}
-  throw Error("Invalid expression");
+  timerTotal=h*3600+m*60+s;
+  timerRemaining=timerTotal;
  }
- function power(){
-  let a=number();
-  if(eat("^"))a=Math.pow(a,power());
-  return a;
- }
- function mul(){
-  let a=power();
-  while(true){
-   if(eat("*"))a*=power();
-   else if(eat("/"))a/=power();
-   else if(eat("%"))a%=power();
-   else break;
-  }
-  return a;
- }
- function addSub(){
-  let a=mul();
-  while(true){
-   if(eat("+"))a+=mul();
-   else if(eat("-"))a-=mul();
-   else break;
-  }
-  return a;
- }
- const answer=addSub();spaces();
- if(pos!==s.length||!Number.isFinite(answer))throw Error("Invalid calculation");
- return answer;
-}
-
-function format(n){
- return Number(n.toPrecision(12)).toString();
-}
-
-function saveHistory(expr,answer){
- history.unshift({expr,answer});
- history=history.slice(0,30);
- renderHistory();
-}
-function renderHistory(){
- historyBox.innerHTML="";
- if(!history.length){
-  historyBox.innerHTML='<div class="empty">Your calculations will appear here.</div>';
-  return;
- }
- history.forEach(item=>{
-  const row=document.createElement("div");
-  row.className="history-item";
-  const left=document.createElement("span");
-  left.className="history-expression";
-  left.textContent=item.expr;
-  const right=document.createElement("span");
-  right.className="history-result";
-  right.textContent=item.answer;
-  row.append(left,right);
-  row.onclick=()=>{current=item.answer;show()};
-  historyBox.append(row);
- });
-}
-
-function equals(){
- if(!current)return;
- try{
-  const expr=current;
-  const answer=format(calculate(current));
-  expression.textContent=expr+" =";
-  current=answer;
-  show();
-  saveHistory(expr,answer);
- }catch(e){
-  result.textContent="Error";
-  current="Error";
- }
-}
-
-function factorial(n){
- if(!Number.isInteger(n)||n<0||n>170)throw Error("Factorial range: 0–170");
- let v=1;for(let i=2;i<=n;i++)v*=i;return v;
-}
-
-function applyFunction(fn){
- try{
-  let x=current?calculate(current):0;
-  let v;
-  switch(fn){
-   case "sin":v=Math.sin(x*Math.PI/180);break;
-   case "cos":v=Math.cos(x*Math.PI/180);break;
-   case "tan":v=Math.tan(x*Math.PI/180);break;
-   case "sqrt":v=Math.sqrt(x);break;
-   case "log":v=Math.log10(x);break;
-   case "ln":v=Math.log(x);break;
-   case "square":v=x*x;break;
-   case "pi":v=Math.PI;break;
-   case "e":v=Math.E;break;
-   case "fact":v=factorial(x);break;
-   case "inv":v=1/x;break;
-   case "abs":v=Math.abs(x);break;
-  }
-  if(!Number.isFinite(v))throw Error();
-  const old=current||"0";
-  current=format(v);
-  expression.textContent=fn+"("+old+")";
-  show();
-  saveHistory(fn+"("+old+")",current);
- }catch(e){current="Error";show()}
-}
-
-document.querySelectorAll("[data-value]").forEach(b=>{
- b.onclick=()=>add(b.dataset.value);
+ timerStart();
+};
+$("timerPause").onclick=timerPause;
+$("timerReset").onclick=timerReset;
+document.querySelectorAll("[data-preset]").forEach(b=>{
+ b.onclick=()=>setTimer(Number(b.dataset.preset));
 });
-document.querySelectorAll("[data-action]").forEach(b=>{
+
+// FOCUS SESSION
+let focusTotal=1500,focusRemaining=1500,focusEnd=0,focusInterval=null,focusRunning=false;
+function focusDraw(){
+ $("focusText").textContent=timerText(focusRemaining).slice(3);
+ $("focusProgress").style.width=(100*(1-focusRemaining/focusTotal))+"%";
+}
+function focusStop(){
+ clearInterval(focusInterval);focusInterval=null;focusRunning=false;
+}
+function focusTick(){
+ focusRemaining=Math.max(0,Math.ceil((focusEnd-Date.now())/1000));
+ focusDraw();
+ if(focusRemaining<=0){
+  focusStop();$("focusStatus").textContent="SESSION COMPLETE";
+  notify("Your focus session is complete.");
+ }
+}
+function focusStart(){
+ if(focusRunning)return;
+ if(focusRemaining<=0)focusRemaining=focusTotal;
+ if(!focusRemaining)return;
+ focusRunning=true;focusEnd=Date.now()+focusRemaining*1000;
+ $("focusStatus").textContent="SESSION IN PROGRESS";
+ focusTick();focusInterval=setInterval(focusTick,200);
+}
+$("focusStart").onclick=focusStart;
+$("focusPause").onclick=()=>{
+ if(!focusRunning)return;
+ focusTick();focusStop();$("focusStatus").textContent="PAUSED";
+};
+$("focusReset").onclick=()=>{
+ focusStop();focusRemaining=focusTotal;
+ $("focusStatus").textContent="READY TO FOCUS";focusDraw();
+};
+document.querySelectorAll("[data-focus]").forEach(b=>{
  b.onclick=()=>{
-  if(b.dataset.action==="clear")clear();
-  if(b.dataset.action==="delete")del();
-  if(b.dataset.action==="equals")equals();
+  focusStop();focusTotal=Number(b.dataset.focus);focusRemaining=focusTotal;
+  $("focusStatus").textContent="READY TO FOCUS";focusDraw();
+  document.querySelectorAll("[data-focus]").forEach(x=>x.classList.remove("gold"));
+  b.classList.add("gold");
  };
 });
-document.querySelectorAll("[data-fn]").forEach(b=>{
- b.onclick=()=>applyFunction(b.dataset.fn);
-});
+focusDraw();
 
-document.getElementById("scienceToggle").onclick=()=>{
- science.classList.toggle("show");
- const open=science.classList.contains("show");
- document.getElementById("scienceToggle").textContent=
- open?"SCIENTIFIC MODE −":"SCIENTIFIC MODE +";
+// NOTIFICATIONS
+let audioContext=null;
+function notify(message){
+ $("liveDate").textContent=message.toUpperCase();
+ try{
+  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.frequency.value=880;gain.gain.setValueAtTime(.12,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+1);
+  osc.start();osc.stop(audioContext.currentTime+1);
+ }catch(e){}
+}
+
+// EVENT COUNTDOWNS
+let events=[];
+try{events=JSON.parse(localStorage.getItem("chronos_events")||"[]");if(!Array.isArray(events))events=[]}catch(e){events=[]}
+function renderEvents(){
+ $("eventList").innerHTML="";
+ if(!events.length){
+  $("eventList").innerHTML='<div style="color:var(--muted);font-size:11px">No events yet. Create your first countdown.</div>';return;
+ }
+ events.forEach((ev,i)=>{
+  const row=document.createElement("div");row.className="event";
+  const left=document.createElement("div");
+  const name=document.createElement("div");name.className="event-name";name.textContent=ev.name;
+  const date=document.createElement("div");date.className="event-time";date.textContent=new Date(ev.date).toLocaleString();
+  left.append(name,date);
+  const right=document.createElement("div");right.style.display="flex";right.style.alignItems="center";right.style.gap="8px";
+  const count=document.createElement("span");count.className="event-count";count.dataset.date=ev.date;
+  const remove=document.createElement("button");remove.className="event-delete";remove.textContent="×";
+  remove.setAttribute("aria-label","Delete "+ev.name);
+  remove.onclick=()=>{events.splice(i,1);saveEvents()};
+  right.append(count,remove);row.append(left,right);$("eventList").append(row);
+ });
+ updateEvents();
+}
+function saveEvents(){
+ try{localStorage.setItem("chronos_events",JSON.stringify(events))}catch(e){}
+ renderEvents();
+}
+function updateEvents(){
+ document.querySelectorAll(".event-count").forEach(el=>{
+  const diff=new Date(el.dataset.date).getTime()-Date.now();
+  if(diff<=0){el.textContent="ARRIVED";return}
+  const days=Math.floor(diff/86400000);
+  const hrs=Math.floor(diff%86400000/3600000);
+  const mins=Math.floor(diff%3600000/60000);
+  el.textContent=days+"d "+hrs+"h "+mins+"m";
+ });
+}
+$("addEvent").onclick=()=>{
+ const name=$("eventName").value.trim();
+ const date=$("eventDate").value;
+ if(!name||!date){alert("Enter an event name and date.");return}
+ if(new Date(date).getTime()<=Date.now()){alert("Choose a future date.");return}
+ events.push({name,date});
+ $("eventName").value="";$("eventDate").value="";
+ saveEvents();
 };
+renderEvents();
+setInterval(updateEvents,10000);
 
-document.getElementById("clearHistory").onclick=()=>{
- history=[];renderHistory();
-};
-
-document.addEventListener("keydown",e=>{
- if(/^[0-9.]$/.test(e.key))add(e.key);
- else if(["+","-","*","/","(",")","%","^"].includes(e.key))add(e.key);
- else if(e.key==="Enter"||e.key==="="){e.preventDefault();equals()}
- else if(e.key==="Backspace")del();
- else if(e.key==="Escape")clear();
-});
+// WORLD CLOCKS
+const cities=[
+ {name:"NEW YORK",zone:"America/New_York"},
+ {name:"LONDON",zone:"Europe/London"},
+ {name:"TOKYO",zone:"Asia/Tokyo"},
+ {name:"DUBAI",zone:"Asia/Dubai"},
+ {name:"LOS ANGELES",zone:"America/Los_Angeles"},
+ {name:"SYDNEY",zone:"Australia/Sydney"}
+];
+function renderWorld(){
+ $("worldList").innerHTML="";
+ cities.forEach(city=>{
+  const box=document.createElement("div");box.className="world";
+  const name=document.createElement("div");name.className="world-city";name.textContent=city.name;
+  const time=document.createElement("div");time.className="world-time";
+  const date=document.createElement("div");date.className="world-date";
+  box.append(name,time,date);$("worldList").append(box);
+  function update(){
+   const now=new Date();
+   time.textContent=new Intl.DateTimeFormat("en-GB",{timeZone:city.zone,hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now);
+   date.textContent=new Intl.DateTimeFormat("en-GB",{timeZone:city.zone,weekday:"short",day:"numeric",month:"short"}).format(now);
+  }
+  update();setInterval(update,1000);
+ });
+}
+renderWorld();
 </script>
 </body>
 </html>
+
