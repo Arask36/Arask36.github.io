@@ -3,33 +3,41 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE GRAND HOTEL — V1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>THE GRAND HOTEL</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#080a0d;color:#f5f0e5;font-family:'DM Sans',sans-serif}
+body{margin:0;overflow:hidden;background:#080a0d;color:#f5f0e5;font-family:'DM Sans',sans-serif;touch-action:none}
 canvas{display:block}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:3}
-.topbar{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-family:'Playfair Display',serif;font-size:23px;letter-spacing:2px;color:#e5c889}
-.stats{display:flex;gap:12px}
-.stat{background:#10151dcc;border:1px solid #b99a5a55;padding:11px 17px;border-radius:12px;min-width:105px}
-.stat small{display:block;color:#a6a6a6;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
-.stat strong{font-size:17px;color:#f4dfae}
+.topbar{position:absolute;top:15px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:2px;color:#e5c889}
+.stats{display:flex;gap:8px}
+.stat{background:#10151dcc;border:1px solid #b99a5a55;padding:9px 13px;border-radius:10px;min-width:85px}
+.stat small{display:block;color:#a6a6a6;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.stat strong{font-size:15px;color:#f4dfae}
 .bottom{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);text-align:center}
 #prompt{display:none;background:#10151de8;border:1px solid #c9a65e;padding:12px 20px;border-radius:10px;font-size:13px;letter-spacing:1px}
 #crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);opacity:.7}
-#toast{position:fixed;z-index:30;top:90px;left:50%;transform:translateX(-50%);background:#151a20;border:1px solid #c9a65e;padding:12px 22px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none}
+#toast{position:fixed;z-index:30;top:90px;left:50%;transform:translateX(-50%);background:#151a20;border:1px solid #c9a65e;padding:12px 22px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;text-align:center;max-width:90vw}
 #startScreen{position:fixed;inset:0;z-index:20;background:linear-gradient(110deg,#080b10ee,#080b10aa),radial-gradient(circle at 70% 40%,#4a3822,#080b10 65%);display:flex;align-items:center;justify-content:center;text-align:center}
 .startbox{max-width:650px;padding:35px}
 .eyebrow{color:#d0ad6c;letter-spacing:5px;font-size:11px;text-transform:uppercase}
 h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,88px);line-height:1;margin:20px 0;color:#f1dfb8;font-weight:500}
 .subtitle{color:#b4b5b7;line-height:1.8;margin-bottom:30px}
 .goldbtn{border:0;background:linear-gradient(135deg,#e4c98d,#a98243);color:#17130d;padding:15px 34px;border-radius:8px;font-weight:700;letter-spacing:2px;cursor:pointer}
-.goldbtn:hover{filter:brightness(1.12)}
 .hint{font-size:11px;color:#777;margin-top:22px;letter-spacing:1px}
+
+/* MOBILE CONTROLS */
+#mobileControls{display:none;position:fixed;inset:0;z-index:5;pointer-events:none}
+#joystick{position:absolute;left:24px;bottom:30px;width:125px;height:125px;border-radius:50%;background:#ffffff16;border:2px solid #ffffff55;pointer-events:auto;touch-action:none}
+#stick{position:absolute;left:50%;top:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;background:#d5b879dd;border:2px solid #fff8}
+#lookArea{position:absolute;right:0;top:80px;bottom:165px;width:55%;pointer-events:auto;touch-action:none}
+.mobileButton{position:absolute;right:25px;border:1px solid #d5b879;background:#171b20dd;color:#f1dfb8;border-radius:13px;padding:15px 19px;font-weight:700;letter-spacing:1px;pointer-events:auto;touch-action:none}
+#interactButton{bottom:35px}
+#runButton{bottom:105px;right:35px}
+#mobileHint{display:none;position:absolute;bottom:180px;right:18px;color:#fff9;font-size:10px;text-align:right;letter-spacing:1px;pointer-events:none}
 
 /* COMPUTER */
 #computerScreen{display:none;position:fixed;inset:0;z-index:15;background:#080b10f5;align-items:center;justify-content:center;padding:20px;pointer-events:auto}
@@ -40,7 +48,7 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,88px);line-heig
 .navitem{padding:13px 12px;border-radius:8px;color:#aaa;font-size:13px;margin:3px 0}
 .navitem.active{background:#c9a65e18;color:#e5c889;border:1px solid #c9a65e33}
 .sidebottom{margin-top:auto;color:#777;font-size:11px;line-height:1.7;padding:10px}
-.desktop{padding:28px 32px;overflow:auto}
+.desktop{padding:28px 32px;overflow:auto;touch-action:pan-y}
 .desktophead{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .desktophead h2{font-family:'Playfair Display',serif;font-size:31px;font-weight:500;margin:0;color:#f1dfb8}
 .desktophead p{font-size:12px;color:#858b94;margin:7px 0 0}
@@ -59,15 +67,51 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,88px);line-heig
 .product p{font-size:11px;color:#9299a3;line-height:1.5;margin:0 0 14px}
 .productfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .price{font-size:14px;color:#e8ce95;font-weight:700}
-.buybtn{border:0;border-radius:7px;background:#d3b477;color:#17130d;padding:9px 13px;font-size:11px;font-weight:700;cursor:pointer}
+.buybtn{border:0;border-radius:7px;background:#d3b477;color:#17130d;padding:10px 15px;font-size:11px;font-weight:700;cursor:pointer}
 .buybtn:disabled{background:#28372f;color:#83b79a;cursor:default}
-.buybtn:hover:not(:disabled){filter:brightness(1.1)}
-@media(max-width:650px){
- .computer{grid-template-columns:1fr;height:96vh}
- .side{display:none}.desktop{padding:18px}
- .shopgrid{grid-template-columns:1fr}
- .stats{gap:5px}.stat{min-width:0;padding:8px}.stat strong{font-size:13px}
- .brand{font-size:16px}
+
+/* PHONE */
+@media(max-width:700px){
+ .topbar{top:9px;left:9px;right:9px;align-items:flex-start}
+ .brand{font-size:13px;letter-spacing:1px;margin-top:9px}
+ .stats{gap:4px}
+ .stat{min-width:0;padding:7px 8px;border-radius:7px}
+ .stat small{font-size:7px;letter-spacing:.5px}
+ .stat strong{font-size:12px}
+ #mobileControls{display:block}
+ #mobileHint{display:block}
+ #prompt{display:none!important}
+ .startbox{padding:22px}
+ .eyebrow{font-size:9px;letter-spacing:3px}
+ .subtitle{font-size:13px}
+ .hint{font-size:9px}
+ #computerScreen{padding:7px}
+ .computer{display:block;width:100%;height:100%;max-height:100%;border-radius:12px;overflow:hidden}
+ .side{display:none}
+ .desktop{height:100%;padding:17px 13px}
+ .desktophead h2{font-size:23px}
+ .desktophead p{font-size:10px}
+ .closebtn{padding:10px;font-size:10px;white-space:nowrap}
+ .balancecard{margin-top:16px;padding:15px}
+ .balancecard strong{font-size:23px}
+ .balancecard span{font-size:10px}
+ .sectiontitle{margin:20px 0 10px}
+ .shopgrid{grid-template-columns:1fr;gap:9px}
+ .product{min-height:0;padding:13px}
+ .product h3{font-size:14px;margin:8px 0 4px}
+ .product p{font-size:10px;margin-bottom:9px}
+ .producticon{font-size:20px}
+ .productfoot{margin-top:7px}
+ #toast{top:70px;font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #joystick{width:90px;height:90px;bottom:12px}
+ #stick{width:40px;height:40px}
+ #interactButton{bottom:12px}
+ #runButton{bottom:70px}
+ #mobileHint{display:none}
+ .computer{height:96vh}
+ .shopgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -79,12 +123,20 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,88px);line-heig
   <div class="stats">
    <div class="stat"><small>Balance</small><strong id="money">$0</strong></div>
    <div class="stat"><small>Reputation</small><strong id="rep">0 ★</strong></div>
-   <div class="stat"><small>Guests served</small><strong id="served">0</strong></div>
+   <div class="stat"><small>Guests</small><strong id="served">0</strong></div>
    <div class="stat"><small>Rooms</small><strong id="rooms">10</strong></div>
   </div>
  </div>
  <div id="crosshair"></div>
  <div class="bottom"><div id="prompt"></div></div>
+</div>
+
+<div id="mobileControls">
+ <div id="joystick"><div id="stick"></div></div>
+ <div id="lookArea"></div>
+ <div id="mobileHint">DRAG RIGHT SIDE TO LOOK</div>
+ <button class="mobileButton" id="runButton">RUN</button>
+ <button class="mobileButton" id="interactButton">INTERACT</button>
 </div>
 
 <div id="toast"></div>
@@ -95,7 +147,7 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,88px);line-heig
   <h1>THE GRAND<br>HOTEL</h1>
   <p class="subtitle">Build your hotel empire. Welcome guests, grow your reputation, unlock new facilities and create the most luxurious hotel in the city.</p>
   <button class="goldbtn" id="playButton">ENTER HOTEL</button>
-  <div class="hint">WASD TO MOVE · MOUSE TO LOOK · E TO INTERACT</div>
+  <div class="hint">PC: WASD + DRAG MOUSE &nbsp; | &nbsp; PHONE: JOYSTICK + TOUCH</div>
  </div>
 </div>
 
@@ -107,12 +159,12 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,88px);line-heig
    <div class="navitem active">▦ &nbsp; Hotel Overview</div>
    <div class="navitem">◈ &nbsp; Upgrade Store</div>
    <div class="navitem">♙ &nbsp; Guest Services</div>
-   <div class="sidebottom">GRAND HOTEL SYSTEM<br>VERSION 1.0.4<br><br>SECURE MANAGEMENT TERMINAL</div>
+   <div class="sidebottom">GRAND HOTEL SYSTEM<br>VERSION 1.2.0</div>
   </aside>
   <main class="desktop">
    <div class="desktophead">
     <div><h2>Hotel Management</h2><p>Your property. Your empire.</p></div>
-    <button class="closebtn" id="closeComputer">✕ &nbsp; CLOSE</button>
+    <button class="closebtn" id="closeComputer">✕ CLOSE</button>
    </div>
    <div class="balancecard">
     <div><small>AVAILABLE CAPITAL</small><strong id="computerMoney">$0</strong></div>
@@ -120,36 +172,11 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,88px);line-heig
    </div>
    <div class="sectiontitle">PROPERTY UPGRADES</div>
    <div class="shopgrid">
-    <div class="product">
-     <div class="producttop"><div class="producticon">🛏️</div><div class="producttag">COMFORT</div></div>
-     <h3>Luxury Room Renovation</h3>
-     <p>Upgrade your rooms with premium interiors. Guests pay more for their stay.</p>
-     <div class="productfoot"><span class="price">$900</span><button class="buybtn" id="buyRenovation">BUY</button></div>
-    </div>
-    <div class="product">
-     <div class="producttop"><div class="producticon">🛎️</div><div class="producttag">STAFF</div></div>
-     <h3>Reception Staff</h3>
-     <p>Hire professional reception staff to welcome guests faster.</p>
-     <div class="productfoot"><span class="price">$1,200</span><button class="buybtn" id="buyStaff">BUY</button></div>
-    </div>
-    <div class="product">
-     <div class="producttop"><div class="producticon">🍽️</div><div class="producttag">FACILITY</div></div>
-     <h3>Luxury Restaurant</h3>
-     <p>Open a restaurant for your guests and earn additional passive income.</p>
-     <div class="productfoot"><span class="price">$1,800</span><button class="buybtn" id="buyRestaurant">BUY</button></div>
-    </div>
-    <div class="product">
-     <div class="producttop"><div class="producticon">🏊</div><div class="producttag">FACILITY</div></div>
-     <h3>Infinity Pool</h3>
-     <p>Add an exclusive pool area and generate extra hotel income.</p>
-     <div class="productfoot"><span class="price">$3,000</span><button class="buybtn" id="buyPool">BUY</button></div>
-    </div>
-    <div class="product">
-     <div class="producttop"><div class="producticon">🏨</div><div class="producttag">EXPANSION</div></div>
-     <h3>Hotel Expansion</h3>
-     <p>Expand your property with five additional rooms and more income.</p>
-     <div class="productfoot"><span class="price">$4,500</span><button class="buybtn" id="buyWing">BUY</button></div>
-    </div>
+    <div class="product"><div class="producttop"><div class="producticon">🛏️</div><div class="producttag">COMFORT</div></div><h3>Luxury Room Renovation</h3><p>Premium interiors. Guests pay more for their stay.</p><div class="productfoot"><span class="price">$900</span><button class="buybtn" id="buyRenovation">BUY</button></div></div>
+    <div class="product"><div class="producttop"><div class="producticon">🛎️</div><div class="producttag">STAFF</div></div><h3>Reception Staff</h3><p>Professional staff to welcome guests faster.</p><div class="productfoot"><span class="price">$1,200</span><button class="buybtn" id="buyStaff">BUY</button></div></div>
+    <div class="product"><div class="producttop"><div class="producticon">🍽️</div><div class="producttag">FACILITY</div></div><h3>Luxury Restaurant</h3><p>Earn additional passive income from your restaurant.</p><div class="productfoot"><span class="price">$1,800</span><button class="buybtn" id="buyRestaurant">BUY</button></div></div>
+    <div class="product"><div class="producttop"><div class="producticon">🏊</div><div class="producttag">FACILITY</div></div><h3>Infinity Pool</h3><p>Add an exclusive pool and generate extra income.</p><div class="productfoot"><span class="price">$3,000</span><button class="buybtn" id="buyPool">BUY</button></div></div>
+    <div class="product"><div class="producttop"><div class="producticon">🏨</div><div class="producttag">EXPANSION</div></div><h3>Hotel Expansion</h3><p>Expand your property with five additional rooms.</p><div class="productfoot"><span class="price">$4,500</span><button class="buybtn" id="buyWing">BUY</button></div></div>
    </div>
   </main>
  </div>
@@ -159,45 +186,23 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,88px);line-heig
 <script>
 (function(){
 'use strict';
-
-const $ = id => document.getElementById(id);
-const SAVE_KEY = 'luxury_hotel_v1_save';
-
-let state = {
- money:1200, reputation:0, served:0, rooms:10,
- staff:false, renovations:false, restaurant:false,
- pool:false, wing:false, level:1
-};
-
-try{
- const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
- if(saved) state = {...state,...saved};
-}catch(e){}
+const $=id=>document.getElementById(id);
+const SAVE_KEY='luxury_hotel_v1_save';
+let state={money:1200,reputation:0,served:0,rooms:10,staff:false,renovations:false,restaurant:false,pool:false,wing:false,level:1};
+try{const saved=JSON.parse(localStorage.getItem(SAVE_KEY));if(saved)state={...state,...saved};}catch(e){}
 
 let scene,camera,renderer,clock;
-let started=false,computerOpen=false;
-let yaw=0,pitch=0;
-let keys={};
-let guests=[];
-let lastGuest=0,lastIncome=0;
-let computerPosition=new THREE.Vector3(12,1.7,7);
-let receptionPosition=new THREE.Vector3(0,1.7,-2);
-let materials={};
+let started=false,computerOpen=false,yaw=0,pitch=0;
+let keys={},guests=[],lastGuest=0,lastIncome=0;
 let restaurantGroup,poolGroup,expansionGroup;
-let toastTimer;
+let toastTimer,mouseLook=false,lastMouseX=0,lastMouseY=0;
+const joystick={x:0,y:0,active:false,id:null};
+let runTouch=false,lookTouch=null;
 
-function save(){
- try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}
-}
-
-function notify(message){
- $('toast').textContent=message;
- $('toast').style.opacity=1;
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>$('toast').style.opacity=0,2300);
-}
-
-function money(n){return '$'+Math.floor(n).toLocaleString('en-US')}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}}
+function money(n){return '$'+Math.floor(n).toLocaleString('en-US');}
+function notify(msg){$('toast').textContent=msg;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,2200);}
+function isMobile(){return matchMedia('(pointer:coarse)').matches||'ontouchstart'in window;}
 
 function updateHUD(){
  $('money').textContent=money(state.money);
@@ -206,40 +211,20 @@ function updateHUD(){
  $('rooms').textContent=state.rooms;
  $('computerMoney').textContent=money(state.money);
  $('computerLevel').textContent='HOTEL LEVEL '+state.level;
-
- const buttons=[
-  ['buyRenovation',state.renovations],
-  ['buyStaff',state.staff],
-  ['buyRestaurant',state.restaurant],
-  ['buyPool',state.pool],
-  ['buyWing',state.wing]
- ];
- buttons.forEach(([id,owned])=>{
-  const b=$(id);
-  b.disabled=owned;
-  b.textContent=owned?'✓ OWNED':'BUY';
+ [['buyRenovation',state.renovations],['buyStaff',state.staff],['buyRestaurant',state.restaurant],['buyPool',state.pool],['buyWing',state.wing]].forEach(([id,owned])=>{
+  $(id).disabled=owned;
+  $(id).textContent=owned?'✓ OWNED':'BUY';
  });
 }
 
-function mat(color,roughness=.7,metalness=0){
- return new THREE.MeshStandardMaterial({color,roughness,metalness});
+function mat(c,r=.7,m=0){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});}
+function box(parent,x,y,z,w,h,d,m){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
 }
-
-function box(parent,x,y,z,w,h,d,material){
- const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- mesh.receiveShadow=true;
- parent.add(mesh);
- return mesh;
-}
-
-function cylinder(parent,x,y,z,r1,r2,h,material){
- const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),material);
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- parent.add(mesh);
- return mesh;
+function cylinder(parent,x,y,z,r1,r2,h,m){
+ const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),m);
+ o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o;
 }
 
 function createWorld(){
@@ -253,314 +238,195 @@ function createWorld(){
 
  renderer=new THREE.WebGLRenderer({antialias:true});
  renderer.setSize(innerWidth,innerHeight);
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
  renderer.shadowMap.enabled=true;
  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.outputEncoding=THREE.sRGBEncoding;
  document.body.appendChild(renderer.domElement);
-
  clock=new THREE.Clock();
 
- materials.floor=mat(0x35383b,.3);
- materials.dark=mat(0x151a20,.35);
- materials.gold=mat(0xc5a15e,.3,.65);
- materials.marble=mat(0xc9c3b7,.25);
- materials.wall=mat(0x292d32,.9);
- materials.green=mat(0x254d3d);
- materials.glass=new THREE.MeshStandardMaterial({color:0x9ab9c5,transparent:true,opacity:.22,roughness:.1});
- materials.screen=new THREE.MeshStandardMaterial({color:0x152a2a,emissive:0x173b34,emissiveIntensity:.8});
+ const floor=mat(0x35383b,.3),dark=mat(0x151a20,.35),gold=mat(0xc5a15e,.3,.65);
+ const marble=mat(0xc9c3b7,.25),wall=mat(0x292d32,.9),green=mat(0x254d3d);
+ const glass=new THREE.MeshStandardMaterial({color:0x9ab9c5,transparent:true,opacity:.22,roughness:.1});
 
  scene.add(new THREE.HemisphereLight(0xffe6bd,0x293342,2));
  const sun=new THREE.DirectionalLight(0xffe2b4,2.1);
- sun.position.set(8,16,8);
- sun.castShadow=true;
- sun.shadow.mapSize.set(2048,2048);
- scene.add(sun);
+ sun.position.set(8,16,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 
- buildHotel();
- buildManagerComputer();
- buildOutside();
-}
+ box(scene,0,-.2,0,38,.4,40,floor);
+ box(scene,0,7,0,38,.35,40,dark);
+ box(scene,-19,3.3,0,.5,7,40,wall);
+ box(scene,19,3.3,0,.5,7,40,wall);
+ box(scene,0,3.3,-20,38,7,.5,wall);
+ box(scene,0,3.3,20,38,7,.5,wall);
 
-function buildHotel(){
- // Floor and ceiling
- box(scene,0,-.2,0,38,.4,40,materials.floor);
- box(scene,0,7,0,38,.35,40,materials.dark);
+ for(let x=-16;x<=16;x+=4)box(scene,x,.015,0,.035,.025,38,gold);
 
- // Walls
- box(scene,-19,3.3,0,.5,7,40,materials.wall);
- box(scene,19,3.3,0,.5,7,40,materials.wall);
- box(scene,0,3.3,-20,38,7,.5,materials.wall);
- box(scene,0,3.3,20,38,7,.5,materials.wall);
-
- // Gold floor lines
- for(let x=-16;x<=16;x+=4){
-  box(scene,x,.015,0,.035,.025,38,materials.gold);
- }
-
- // Entrance doors
- box(scene,-1.1,2,19.7,.08,4,.12,materials.gold);
- box(scene,1.1,2,19.7,.08,4,.12,materials.gold);
- box(scene,0,4,19.7,2.3,.08,.12,materials.gold);
- const door1=box(scene,-.52,2,19.6,1,.04,.06,materials.glass);
- const door2=box(scene,.52,2,19.6,1,.04,.06,materials.glass);
+ // Entrance
+ box(scene,-1.1,2,19.7,.08,4,.12,gold);
+ box(scene,1.1,2,19.7,.08,4,.12,gold);
+ box(scene,0,4,19.7,2.3,.08,.12,gold);
+ box(scene,-.52,2,19.6,1,.04,.06,glass);
+ box(scene,.52,2,19.6,1,.04,.06,glass);
 
  // Reception
- box(scene,0,.65,-2,7,1.3,1.4,materials.dark);
- box(scene,0,1.34,-2,7.2,.12,1.55,materials.marble);
- box(scene,0,1.43,-2,.06,.05,1.5,materials.gold);
- for(let x=-3;x<=3;x+=1.5){
-  box(scene,x,2.4,-2,.04,1.8,.04,materials.gold);
- }
+ box(scene,0,.65,-2,7,1.3,1.4,dark);
+ box(scene,0,1.34,-2,7.2,.12,1.55,marble);
+ box(scene,0,1.43,-2,.06,.05,1.5,gold);
+ for(let x=-3;x<=3;x+=1.5)box(scene,x,2.4,-2,.04,1.8,.04,gold);
+ box(scene,0,3.8,-2,5,.65,.12,dark);
+ box(scene,0,3.8,-1.92,4.8,.04,.03,gold);
 
- // Reception sign
- box(scene,0,3.8,-2,5,.65,.12,materials.dark);
- box(scene,0,3.8,-1.92,4.8,.04,.03,materials.gold);
-
- // Sofas
+ // Lounge
  for(let z of [3,7]){
   box(scene,-7,.45,z,4,.7,1.6,mat(0x5b4636));
   box(scene,-7,.9,z-.72,4,.9,.16,mat(0x72583e));
   box(scene,7,.45,z,4,.7,1.6,mat(0x35444b));
   box(scene,7,.9,z-.72,4,.9,.16,mat(0x455b60));
  }
-
- // Tables
- for(let x of [-7,7]){
-  cylinder(scene,x,.8,5,.7,.7,.12,materials.gold);
-  cylinder(scene,x,.4,5,.09,.09,.7,materials.dark);
- }
-
- // Plants
  for(let x of [-15,15,-11,11]){
   cylinder(scene,x,.5,13,.65,.5,1,mat(0x8c704d));
   for(let i=0;i<5;i++){
-   const leaf=new THREE.Mesh(new THREE.SphereGeometry(.55,10,8),materials.green);
+   const leaf=new THREE.Mesh(new THREE.SphereGeometry(.55,10,8),green);
    leaf.position.set(x+(Math.random()-.5),1.6+Math.random(),13+(Math.random()-.5));
-   leaf.scale.set(.5,1,.5);
-   scene.add(leaf);
+   leaf.scale.set(.5,1,.5);scene.add(leaf);
   }
  }
-
- // Lights
  for(let x=-15;x<=15;x+=5){
-  const light=new THREE.PointLight(0xffdca0,1.1,13);
-  light.position.set(x,5.9,0);
-  scene.add(light);
-  box(scene,x,6.7,0,1.5,.08,1.5,materials.gold);
+  const l=new THREE.PointLight(0xffdca0,1.1,13);l.position.set(x,5.9,0);scene.add(l);
+  box(scene,x,6.7,0,1.5,.08,1.5,gold);
  }
 
- // Restaurant area
- restaurantGroup=new THREE.Group();
- scene.add(restaurantGroup);
- box(restaurantGroup,-11,.1,-11,10,.2,7,materials.marble);
+ // Restaurant
+ restaurantGroup=new THREE.Group();scene.add(restaurantGroup);
+ box(restaurantGroup,-11,.1,-11,10,.2,7,marble);
  for(let x of [-14,-11,-8]){
-  cylinder(restaurantGroup,x,.85,-11,.8,.8,.15,materials.gold);
-  cylinder(restaurantGroup,x,.4,-11,.12,.12,.8,materials.dark);
-  for(let dx of [-1,1]){
-   box(restaurantGroup,x+dx,.45,-11, .65,.8,.65,mat(0x574331));
-  }
+  cylinder(restaurantGroup,x,.85,-11,.8,.8,.15,gold);
+  cylinder(restaurantGroup,x,.4,-11,.12,.12,.8,dark);
  }
  restaurantGroup.visible=state.restaurant;
 
- // Pool area
- poolGroup=new THREE.Group();
- scene.add(poolGroup);
- box(poolGroup,11,.05,-12,9,.15,7,materials.marble);
- const water=new THREE.Mesh(
-  new THREE.BoxGeometry(6,.12,4),
-  new THREE.MeshStandardMaterial({color:0x238baf,metalness:.25,roughness:.15,emissive:0x063348})
- );
- water.position.set(11,.2,-12);
- poolGroup.add(water);
- for(let x of [7,15]){
-  box(poolGroup,x,.6,-12,.2,1.2,7,materials.gold);
- }
+ // Pool
+ poolGroup=new THREE.Group();scene.add(poolGroup);
+ box(poolGroup,11,.05,-12,9,.15,7,marble);
+ const water=new THREE.Mesh(new THREE.BoxGeometry(6,.12,4),new THREE.MeshStandardMaterial({color:0x238baf,metalness:.25,roughness:.15,emissive:0x063348}));
+ water.position.set(11,.2,-12);poolGroup.add(water);
  poolGroup.visible=state.pool;
 
- // Expansion wing
- expansionGroup=new THREE.Group();
- scene.add(expansionGroup);
- box(expansionGroup,0,.05,-16,12,.15,5,materials.marble);
+ // Expansion
+ expansionGroup=new THREE.Group();scene.add(expansionGroup);
+ box(expansionGroup,0,.05,-16,12,.15,5,marble);
  for(let x of [-4,0,4]){
-  box(expansionGroup,x,1.5,-17,2.5,3,.12,materials.dark);
-  box(expansionGroup,x,1.5,-16.92,2.1,2.5,.04,materials.glass);
+  box(expansionGroup,x,1.5,-17,2.5,3,.12,dark);
+  box(expansionGroup,x,1.5,-16.92,2.1,2.5,.04,glass);
  }
  expansionGroup.visible=state.wing;
+
+ buildManagerComputer(gold,dark);
 }
 
-function buildManagerComputer(){
- const desk=new THREE.Group();
- desk.position.set(12,0,7);
- scene.add(desk);
-
- // Desk
- box(desk,0,1.05,0,3.4,.18,1.5,materials.dark);
- box(desk,0,.52,-.55,.14,1,.14,materials.gold);
- box(desk,-1.5,.52,.55,.14,1,.14,materials.gold);
- box(desk,1.5,.52,.55,.14,1,.14,materials.gold);
-
- // Monitor facing the player approaching from +z
- box(desk,0,1.95,-.35,1.8,1.15,.12,materials.gold);
- box(desk,0,1.95,-.27,1.65,1,.08,materials.dark);
- box(desk,0,1.95,-.215,1.52,.86,.025,materials.screen);
- box(desk,0,1.42,-.35,.18,.55,.18,materials.gold);
- box(desk,0,1.18,-.35,.8,.08,.5,materials.dark);
-
- // Keyboard
+function buildManagerComputer(gold,dark){
+ const desk=new THREE.Group();desk.position.set(12,0,7);scene.add(desk);
+ box(desk,0,1.05,0,3.4,.18,1.5,dark);
+ box(desk,0,.52,-.55,.14,1,.14,gold);
+ box(desk,-1.5,.52,.55,.14,1,.14,gold);
+ box(desk,1.5,.52,.55,.14,1,.14,gold);
+ box(desk,0,1.95,-.35,1.8,1.15,.12,gold);
+ box(desk,0,1.95,-.27,1.65,1,.08,dark);
+ box(desk,0,1.95,-.215,1.52,.86,.025,new THREE.MeshStandardMaterial({color:0x152a2a,emissive:0x173b34,emissiveIntensity:.8}));
+ box(desk,0,1.42,-.35,.18,.55,.18,gold);
+ box(desk,0,1.18,-.35,.8,.08,.5,dark);
  box(desk,0,1.17,.35,1.2,.06,.38,mat(0x333a43));
-
- // Chair
- cylinder(desk,0,.65,2.1,.55,.55,.18,materials.dark);
+ cylinder(desk,0,.65,2.1,.55,.55,.18,dark);
  box(desk,0,1.2,2.55,1.1,1.1,.2,mat(0x393e45));
- cylinder(desk,0,.12,2.1,.12,.12,.9,materials.gold);
-
- // Terminal marker light
+ cylinder(desk,0,.12,2.1,.12,.12,.9,gold);
  const light=new THREE.PointLight(0xd9b46f,1.5,5);
- light.position.set(12,2.7,6.5);
- scene.add(light);
-}
-
-function buildOutside(){
- // Simple city silhouettes visible through entrance
- for(let i=0;i<12;i++){
-  const h=5+Math.random()*12;
-  const b=box(scene,-24+i*4,h/2,27,3,h,3,mat(0x303a45));
-  b.castShadow=false;
-  for(let y=2;y<h-1;y+=2){
-   const win=box(scene,-24+i*4,y,25.45, .35,.45,.04,mat(0x8c7951));
-  }
- }
+ light.position.set(12,2.7,6.5);scene.add(light);
 }
 
 function createGuest(){
  const group=new THREE.Group();
  const colors=[0x334c64,0x654b3e,0x455d4a,0x51466a,0x8a6c45];
- const clothing=mat(colors[Math.floor(Math.random()*colors.length)]);
- const body=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,1,12),clothing);
- body.position.y=1;
- group.add(body);
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,1,12),mat(colors[Math.floor(Math.random()*colors.length)]));
+ body.position.y=1;group.add(body);
  const head=new THREE.Mesh(new THREE.SphereGeometry(.25,12,10),mat(0xd2a77e));
- head.position.y=1.7;
- group.add(head);
+ head.position.y=1.7;group.add(head);
  group.position.set((Math.random()-.5)*8,0,17);
- scene.add(group);
- guests.push({group,phase:'arriving',wait:0});
+ scene.add(group);guests.push({group,phase:'arriving'});
 }
 
 function updateGuests(dt){
- for(const guest of guests){
-  if(guest.phase==='arriving'){
-   guest.group.position.z-=dt*1.1;
-   if(guest.group.position.z<4.2) guest.phase='waiting';
-  }else if(guest.phase==='leaving'){
-   guest.group.position.z+=dt*2;
-   if(guest.group.position.z>21){
-    scene.remove(guest.group);
-    guest.remove=true;
-   }
+ for(const g of guests){
+  if(g.phase==='arriving'){
+   g.group.position.z-=dt*1.1;
+   if(g.group.position.z<4.2)g.phase='waiting';
+  }else if(g.phase==='leaving'){
+   g.group.position.z+=dt*2;
+   if(g.group.position.z>21){scene.remove(g.group);g.remove=true;}
   }
  }
  guests=guests.filter(g=>!g.remove);
 }
 
 function checkIn(){
- const guest=guests.find(g=>g.phase==='waiting');
- if(!guest){
-  notify('No guests are waiting at reception.');
-  return;
- }
- guest.phase='leaving';
+ const g=guests.find(x=>x.phase==='waiting');
+ if(!g){notify('No guests are waiting at reception.');return;}
+ g.phase='leaving';
  const reward=state.renovations?450:250;
- state.money+=reward;
- state.served++;
- state.reputation+=1;
- save();
- updateHUD();
- notify('Guest checked in! +'+money(reward));
+ state.money+=reward;state.served++;state.reputation++;
+ save();updateHUD();notify('Guest checked in! +'+money(reward));
 }
 
 function buy(cost,key,message){
- if(state[key]){notify('Already purchased.');return;}
- if(state.money<cost){notify('Not enough money!');return;}
- state.money-=cost;
- state[key]=true;
+ if(state[key])return notify('Already purchased.');
+ if(state.money<cost)return notify('Not enough money!');
+ state.money-=cost;state[key]=true;
  if(key==='renovations')state.reputation+=.5;
- if(key==='restaurant'){
-  restaurantGroup.visible=true;
- }
- if(key==='pool'){
-  poolGroup.visible=true;
- }
- if(key==='wing'){
-  expansionGroup.visible=true;
-  state.rooms+=5;
- }
- state.level++;
- save();
- updateHUD();
- notify(message);
+ if(key==='restaurant')restaurantGroup.visible=true;
+ if(key==='pool')poolGroup.visible=true;
+ if(key==='wing'){expansionGroup.visible=true;state.rooms+=5;}
+ state.level++;save();updateHUD();notify(message);
 }
 
 function buyStaff(){
- if(state.staff){notify('Reception staff already hired.');return;}
- if(state.money<1200){notify('Not enough money!');return;}
- state.money-=1200;
- state.staff=true;
- state.level++;
- save();
- updateHUD();
- notify('Reception staff hired!');
+ if(state.staff)return notify('Staff already hired.');
+ if(state.money<1200)return notify('Not enough money!');
+ state.money-=1200;state.staff=true;state.level++;
+ save();updateHUD();notify('Reception staff hired!');
 }
 
 function openComputer(){
  computerOpen=true;
  $('computerScreen').style.display='flex';
- $('prompt').style.display='none';
- if(document.pointerLockElement)document.exitPointerLock();
+ $('mobileControls').style.display='none';
+ mouseLook=false;
+ lookTouch=null;
 }
 
 function closeComputer(){
  computerOpen=false;
  $('computerScreen').style.display='none';
- if(started){
-  renderer.domElement.requestPointerLock();
- }
+ if(started&&isMobile())$('mobileControls').style.display='block';
 }
 
 function interact(){
  if(!started||computerOpen)return;
- const player=camera.position;
- const compDist=player.distanceTo(computerPosition);
- const deskDist=player.distanceTo(receptionPosition);
-
- if(compDist<3.6){
-  openComputer();
-  return;
- }
- if(deskDist<5.5){
-  checkIn();
-  return;
- }
+ const p=camera.position;
+ if(p.distanceTo(new THREE.Vector3(12,1.7,7))<3.6){openComputer();return;}
+ if(p.distanceTo(new THREE.Vector3(0,1.7,-2))<5.5){checkIn();return;}
  notify('Find the reception desk or manager computer.');
 }
 
 function updatePrompt(){
  if(!started||computerOpen)return;
  const p=camera.position;
- const compDist=p.distanceTo(computerPosition);
- const deskDist=p.distanceTo(receptionPosition);
- const prompt=$('prompt');
-
- if(compDist<3.6){
-  prompt.textContent='[ E ] OPEN HOTEL COMPUTER';
-  prompt.style.display='block';
- }else if(deskDist<5.5){
-  prompt.textContent='[ E ] CHECK IN GUEST';
-  prompt.style.display='block';
- }else{
-  prompt.style.display='none';
- }
+ if(p.distanceTo(new THREE.Vector3(12,1.7,7))<3.6){
+  $('prompt').textContent='[ E ] OPEN HOTEL COMPUTER';
+  $('prompt').style.display='block';
+ }else if(p.distanceTo(new THREE.Vector3(0,1.7,-2))<5.5){
+  $('prompt').textContent='[ E ] CHECK IN GUEST';
+  $('prompt').style.display='block';
+ }else $('prompt').style.display='none';
 }
 
 function updateEconomy(){
@@ -571,12 +437,7 @@ function updateEconomy(){
   if(state.restaurant)income+=40;
   if(state.pool)income+=25;
   if(state.wing)income+=15;
-  if(income>0){
-   state.money+=income;
-   save();
-   updateHUD();
-   notify('Hotel income +'+money(income));
-  }
+  if(income){state.money+=income;save();updateHUD();notify('Hotel income +'+money(income));}
  }
  if(now-lastGuest>(state.staff?5500:9000)){
   lastGuest=now;
@@ -585,63 +446,50 @@ function updateEconomy(){
 }
 
 function startGame(){
- if(typeof THREE==='undefined'){
-  alert('Three.js could not load. Check your internet connection and refresh.');
-  return;
- }
- if(!renderer){
-  createWorld();
-  animate();
- }
+ if(typeof THREE==='undefined'){alert('Three.js could not load. Check your internet connection and refresh.');return;}
+ if(!renderer){createWorld();animate();}
  started=true;
  $('startScreen').style.display='none';
- renderer.domElement.requestPointerLock();
+ if(isMobile())$('mobileControls').style.display='block';
  notify('Welcome to your hotel.');
 }
 
 function animate(){
  requestAnimationFrame(animate);
  if(!renderer)return;
-
  const dt=Math.min(clock.getDelta(),.05);
-
  if(started&&!computerOpen){
-  const speed=keys.Shift?9:5;
   const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
   const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
   const move=new THREE.Vector3();
-
   if(keys.KeyW)move.add(forward);
   if(keys.KeyS)move.sub(forward);
   if(keys.KeyD)move.add(right);
   if(keys.KeyA)move.sub(right);
-
+  move.x+=right.x*joystick.x+forward.x*(-joystick.y);
+  move.z+=right.z*joystick.x+forward.z*(-joystick.y);
   if(move.lengthSq()>0){
-   move.normalize().multiplyScalar(speed*dt);
+   move.normalize().multiplyScalar((keys.Shift||runTouch?9:5)*dt);
    camera.position.add(move);
   }
-
   camera.position.x=THREE.MathUtils.clamp(camera.position.x,-17.5,17.5);
   camera.position.z=THREE.MathUtils.clamp(camera.position.z,-18.5,18.5);
   camera.position.y=1.7;
-
-  updateGuests(dt);
-  updateEconomy();
-  updatePrompt();
+  updateGuests(dt);updateEconomy();updatePrompt();
  }
-
- if(renderer&&scene&&camera)renderer.render(scene,camera);
+ renderer.render(scene,camera);
 }
 
+// Buttons
 $('playButton').addEventListener('click',startGame);
 $('closeComputer').addEventListener('click',closeComputer);
-
 $('buyRenovation').addEventListener('click',()=>buy(900,'renovations','Luxury room renovation complete!'));
 $('buyStaff').addEventListener('click',buyStaff);
 $('buyRestaurant').addEventListener('click',()=>buy(1800,'restaurant','Restaurant is now open!'));
 $('buyPool').addEventListener('click',()=>buy(3000,'pool','Infinity pool unlocked!'));
 $('buyWing').addEventListener('click',()=>buy(4500,'wing','Hotel expansion complete!'));
 
+// Keyboard
 document.addEventListener('keydown',e=>{
  keys[e.code]=true;
  if(e.code==='KeyE'&&!e.repeat)interact();
@@ -649,22 +497,74 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('keyup',e=>keys[e.code]=false);
 
-document.addEventListener('mousemove',e=>{
- if(document.pointerLockElement&&started&&!computerOpen){
-  yaw-=e.movementX*.002;
-  pitch-=e.movementY*.002;
-  pitch=THREE.MathUtils.clamp(pitch,-1.35,1.35);
-  camera.rotation.set(pitch,yaw,0);
- }
+// PC mouse: click and drag to look. No Pointer Lock API.
+document.addEventListener('pointerdown',e=>{
+ if(!started||computerOpen||e.pointerType!=='mouse'||e.target.closest('button'))return;
+ mouseLook=true;lastMouseX=e.clientX;lastMouseY=e.clientY;
 });
-
-document.addEventListener('pointerlockchange',()=>{
- if(started&&!document.pointerLockElement&&!computerOpen){
-  $('startScreen').style.display='flex';
-  $('playButton').textContent='RESUME HOTEL';
- }
+document.addEventListener('pointermove',e=>{
+ if(!mouseLook||!started||computerOpen)return;
+ const dx=e.clientX-lastMouseX,dy=e.clientY-lastMouseY;
+ yaw-=dx*.004;
+ pitch=THREE.MathUtils.clamp(pitch-dy*.004,-1.35,1.35);
+ camera.rotation.set(pitch,yaw,0);
+ lastMouseX=e.clientX;lastMouseY=e.clientY;
 });
+document.addEventListener('pointerup',()=>mouseLook=false);
+document.addEventListener('pointercancel',()=>mouseLook=false);
 
+// Mobile joystick
+const joy=$('joystick'),stick=$('stick');
+function joystickMove(e){
+ const r=joy.getBoundingClientRect();
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let dx=e.clientX-cx,dy=e.clientY-cy;
+ const max=43,len=Math.hypot(dx,dy);
+ if(len>max){dx=dx/len*max;dy=dy/len*max;}
+ joystick.x=dx/max;joystick.y=dy/max;
+ stick.style.left=`calc(50% + ${dx}px)`;
+ stick.style.top=`calc(50% + ${dy}px)`;
+}
+joy.addEventListener('pointerdown',e=>{
+ e.preventDefault();joystick.active=true;joystick.id=e.pointerId;
+ joy.setPointerCapture(e.pointerId);joystickMove(e);
+});
+joy.addEventListener('pointermove',e=>{
+ if(joystick.active&&e.pointerId===joystick.id)joystickMove(e);
+});
+function resetJoystick(){
+ joystick.active=false;joystick.x=0;joystick.y=0;
+ stick.style.left='50%';stick.style.top='50%';
+}
+joy.addEventListener('pointerup',resetJoystick);
+joy.addEventListener('pointercancel',resetJoystick);
+
+// Mobile camera look
+$('lookArea').addEventListener('pointerdown',e=>{
+ if(!started||computerOpen)return;
+ lookTouch={id:e.pointerId,x:e.clientX,y:e.clientY};
+ $('lookArea').setPointerCapture(e.pointerId);
+});
+$('lookArea').addEventListener('pointermove',e=>{
+ if(!lookTouch||e.pointerId!==lookTouch.id)return;
+ const dx=e.clientX-lookTouch.x,dy=e.clientY-lookTouch.y;
+ yaw-=dx*.006;
+ pitch=THREE.MathUtils.clamp(pitch-dy*.006,-1.35,1.35);
+ camera.rotation.set(pitch,yaw,0);
+ lookTouch.x=e.clientX;lookTouch.y=e.clientY;
+});
+function stopLook(){lookTouch=null;}
+$('lookArea').addEventListener('pointerup',stopLook);
+$('lookArea').addEventListener('pointercancel',stopLook);
+
+// Mobile action buttons
+$('interactButton').addEventListener('pointerdown',e=>{e.preventDefault();interact();});
+$('runButton').addEventListener('pointerdown',e=>{e.preventDefault();runTouch=true;});
+$('runButton').addEventListener('pointerup',()=>runTouch=false);
+$('runButton').addEventListener('pointercancel',()=>runTouch=false);
+$('runButton').addEventListener('pointerleave',()=>runTouch=false);
+
+// Resize
 window.addEventListener('resize',()=>{
  if(!camera||!renderer)return;
  camera.aspect=innerWidth/innerHeight;
